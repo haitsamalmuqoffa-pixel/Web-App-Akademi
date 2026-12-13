@@ -1,0 +1,1360 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Akademi Taufiqul Mubtadiin — Platform Belajar Kitab Kuning Digital</title>
+  <meta name="description"
+    content="Satu ruang belajar kitab kuning modern: rekaman kajian sinkron PDF Arab berharakat, terjemah otomatis, Mind Map Tasyjir 5×5, Pencari Ibarat 8.600+ kitab Turath.io, dan Dasbor Belajar.">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+  <script>
+    try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch { }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="shared/theme.css">
+  <link rel="stylesheet" href="shared/app-shell.css">
+  <style>
+    .sec {
+      padding: 68px 0;
+    }
+
+    .sec--tight {
+      padding: 44px 0;
+    }
+
+    .sec-center {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 38px;
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+    }
+
+    /* 1. LIGHTWEIGHT VANCE-STYLE PRODUCT HERO */
+    .hero {
+      padding: 76px 0 42px;
+    }
+
+    .hero-center {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+      display: grid;
+      gap: 20px;
+      justify-items: center;
+    }
+
+    .hero-announce {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 15px 6px 11px;
+      border-radius: var(--r-pill);
+      background: var(--surface-1);
+      border: 1px solid var(--hairline-gold);
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-secondary);
+      transition: border-color 160ms ease, transform 160ms var(--ease-out);
+    }
+
+    .hero-announce:hover {
+      border-color: var(--brand-gold);
+      transform: translateY(-1px);
+      color: var(--ink);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .hero-pillars {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 18px;
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .hero-pillars span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-pillars i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--brand-gold);
+    }
+
+    /* 2. RUANG BELAJAR SINKRON + CLICK-TO-LOAD YOUTUBE FACADE */
+    .ws-demo-shell {
+      background: var(--frame-outer);
+      border: 1px solid var(--frame-outer-border);
+      border-radius: var(--r-xxl);
+      padding: 10px;
+      box-shadow: var(--shadow-bezel);
+    }
+
+    .ws-demo-browser {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--hairline-gold);
+      background: var(--surface-1);
+    }
+
+    .ws-demo-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--surface-card-top);
+      border-bottom: 1px solid var(--hairline);
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .mockup-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .mockup-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(233, 184, 90, 0.28);
+    }
+
+    .mockup-dots i:first-child {
+      background: #e9b85a;
+    }
+
+    .mockup-dots i:nth-child(2) {
+      background: rgba(233, 184, 90, 0.56);
+    }
+
+    .ws-demo-grid {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.28fr);
+    }
+
+    .ws-demo-left {
+      background: var(--surface-1);
+      border-right: 1px solid var(--hairline);
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    /* Zero-JS YouTube Facade Poster */
+    .ws-demo-yt-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid #6a5124;
+      background: #090908;
+    }
+
+    .ws-demo-yt-wrap iframe,
+    .ws-demo-yt-wrap #home-yt-host {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .yt-facade {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      padding: 0;
+      border: 0;
+      background: #0d0d0e;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .yt-facade img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.72;
+      transition: transform 280ms var(--ease-out), opacity 200ms ease;
+    }
+
+    .yt-facade:hover img {
+      transform: scale(1.03);
+      opacity: 0.86;
+    }
+
+    .yt-facade__scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 7, 8, 0.25) 0%, rgba(7, 7, 8, 0.72) 100%);
+    }
+
+    .yt-facade__play {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: var(--r-pill);
+      background: var(--cta-gold-bg);
+      color: #111111;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: var(--cta-gold-shadow);
+      transition: transform 160ms var(--ease-out);
+    }
+
+    .yt-facade:hover .yt-facade__play {
+      transform: scale(1.04);
+    }
+
+    .ws-demo-yt-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--hairline-soft);
+      font-size: 12px;
+    }
+
+    .ws-demo-chapters {
+      display: grid;
+      gap: 6px;
+    }
+
+    .ws-demo-chap {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-size: 13px;
+      transition: border-color 160ms ease, transform 140ms var(--ease-out);
+    }
+
+    .ws-demo-chap.is-now {
+      border-color: var(--hairline-gold-bright);
+      box-shadow: 0 0 0 2px var(--accent-ring);
+    }
+
+    .ws-demo-tasyjir {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--frame-outer);
+      border: 1px solid var(--hairline-soft);
+      display: grid;
+      gap: 8px;
+    }
+
+    .ws-svg-branch {
+      width: 100%;
+      height: 88px;
+      display: block;
+    }
+
+    .demo-node {
+      cursor: pointer;
+    }
+
+    .ws-demo-kitab {
+      background: var(--kitab-bg);
+      color: var(--kitab-ink);
+      padding: 18px;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .ws-demo-sheet {
+      background: var(--kitab-card);
+      border: 1px solid var(--kitab-border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      display: grid;
+      gap: 11px;
+    }
+
+    .ws-demo-hl {
+      padding: 13px 15px;
+      border-radius: 10px;
+      background: rgba(233, 184, 90, 0.16);
+      border: 1px solid rgba(181, 137, 46, 0.55);
+    }
+
+    .ws-demo-muf {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #f5ecd6;
+      color: #1b160d;
+      border: 1px solid rgba(181, 137, 46, 0.4);
+      font-size: 13px;
+    }
+
+    .ws-tasyjir-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .ws-node-pill {
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      font-size: 12px;
+      font-weight: 500;
+      background: #efe6d3;
+      color: #2b2114;
+      border: 1px solid rgba(166, 120, 30, 0.34);
+      cursor: pointer;
+      transition: background-color 160ms ease, color 160ms ease;
+    }
+
+    .ws-node-pill.is-now {
+      background: #111110;
+      color: #f9dc95;
+      border-color: #c99a4a;
+    }
+
+    /* 3. MOTION UI/UX BENTO + 4 ECOSYSTEM FEATURE CARDS */
+    .bento-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .spot-tile {
+      position: relative;
+      border-radius: var(--r-xl);
+      padding: 24px;
+      background: var(--hero-surface);
+      color: var(--hero-surface-ink);
+      border: 1px solid var(--hairline-gold);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      transition: border-color 180ms ease, transform 200ms var(--ease-out);
+    }
+
+    .spot-tile__head {
+      display: grid;
+      gap: 10px;
+    }
+
+    .spot-tile__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .spot-tile__tag {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brand-gold-soft);
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--semantic-gold-bg);
+      border: 1px solid rgba(229, 181, 87, 0.22);
+    }
+
+    .spot-tile h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .spot-tile p {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      line-height: 1.58;
+    }
+
+    .motion-stage {
+      flex: 1;
+      background: var(--hero-subpanel-bg);
+      border: 1px solid var(--hairline);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 11px;
+      overflow: hidden;
+    }
+
+    .motion-search-bar {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--hairline-gold);
+      overflow: hidden;
+      min-height: 42px;
+    }
+
+    .motion-typed {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+      min-height: 22px;
+    }
+
+    .motion-typed__text.is-ar {
+      font-family: var(--font-ar);
+      font-size: 17px;
+      font-weight: 400;
+      direction: rtl;
+      line-height: 1.2;
+    }
+
+    .motion-caret {
+      display: inline-block;
+      width: 1.5px;
+      height: 15px;
+      background: var(--brand-gold);
+      animation: caretBlink 800ms steps(2, end) infinite;
+      flex: none;
+    }
+
+    @keyframes caretBlink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    .motion-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .motion-chip {
+      padding: 5px 11px;
+      border-radius: 99px;
+      border: 1px solid var(--hairline);
+      background: var(--surface-1);
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      line-height: 1.2;
+      transition: all 150ms ease;
+    }
+
+    .motion-chip--ar {
+      font-family: var(--font-ar);
+      font-size: 14.5px;
+      padding: 3px 12px;
+      direction: rtl;
+    }
+
+    .motion-chip:hover {
+      border-color: var(--hairline-gold);
+      color: var(--ink);
+    }
+
+    .motion-chip.is-active {
+      background: var(--semantic-gold-bg);
+      border-color: var(--brand-gold);
+      color: var(--brand-gold-soft);
+      font-weight: 600;
+    }
+
+    .motion-ib-rows {
+      display: grid;
+      gap: 8px;
+    }
+
+    .motion-ib-row {
+      display: grid;
+      gap: 5px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--hairline-soft);
+      opacity: 0;
+      transform: translate3d(0, 7px, 0);
+      animation: rowSlideIn 320ms var(--ease-out) forwards;
+      animation-delay: var(--d, 0ms);
+    }
+
+    .motion-ib-row.is-top {
+      border-color: var(--hairline-gold);
+      background: rgba(229, 181, 87, 0.04);
+    }
+
+    @keyframes rowSlideIn {
+      to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+      }
+    }
+
+    .motion-ib-row__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.35;
+    }
+
+    .motion-ib-row__title {
+      min-width: 0;
+      color: var(--ink-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .motion-ib-row__title b {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .motion-ib-row__badge {
+      flex: none;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--brand-gold-soft);
+      padding: 2px 8px;
+      border-radius: 99px;
+      background: var(--semantic-gold-bg);
+      border: 1px solid rgba(229, 181, 87, 0.2);
+      white-space: nowrap;
+    }
+
+    .motion-ib-ar {
+      width: 100%;
+      font-family: var(--font-ar);
+      font-size: 16.5px;
+      color: var(--brand-gold-soft);
+      direction: rtl;
+      text-align: right;
+      display: block;
+      line-height: 1.65;
+    }
+
+    .mm-pal-row,
+    .mm-layout-ribbon {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mm-pal-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--surface-2);
+      color: var(--ink-muted);
+      border: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
+    }
+
+    .mm-pal-btn:hover {
+      border-color: var(--hairline-gold);
+      color: var(--ink);
+    }
+
+    .mm-pal-btn.is-active {
+      background: var(--semantic-gold-bg);
+      border-color: var(--brand-gold);
+      color: var(--brand-gold-soft);
+      font-weight: 600;
+    }
+
+    .mm-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex: none;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .mm-live-canvas {
+      border-radius: 12px;
+      padding: 13px 14px;
+      border: 1px solid var(--hairline-gold);
+      transition: background-color 300ms ease, border-color 300ms ease;
+    }
+
+    .mm-live-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      margin-bottom: 8px;
+    }
+
+    .mm-live-svg {
+      width: 100%;
+      height: 112px;
+      display: block;
+    }
+
+    .mm-live-svg path.is-flow {
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.3s linear infinite;
+    }
+
+    @keyframes flowDash {
+      from {
+        stroke-dashoffset: 24;
+      }
+
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    .mm-layout-tag {
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      background: var(--surface-2);
+      border: 1px solid var(--hairline-soft);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+
+    .mm-layout-tag:hover {
+      border-color: var(--hairline-gold);
+      color: var(--ink);
+    }
+
+    .mm-layout-tag.is-active {
+      background: var(--semantic-gold-bg);
+      border-color: var(--hairline-gold);
+      color: var(--brand-gold-soft);
+      font-weight: 600;
+    }
+
+    .mm-export-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--hairline-soft);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--ink-secondary);
+    }
+
+    .spot-tile__foot {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* 4 Ecosystem Feature Cards (Ringan, Jernih & Seragam) */
+    .eco-feat-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .eco-feat-card {
+      background: var(--surface-1);
+      border: 1px solid var(--hairline);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 160ms ease, transform 180ms var(--ease-out), background-color 160ms ease;
+    }
+
+    .eco-feat-card:hover {
+      border-color: var(--hairline-gold);
+      transform: translateY(-2px);
+      background: var(--surface-2);
+    }
+
+    .eco-feat-card__body {
+      display: grid;
+      gap: 0;
+      align-content: start;
+    }
+
+    .eco-feat-card h4 {
+      margin: 14px 0 6px;
+      font-family: var(--font-serif);
+      font-size: 18.5px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .eco-feat-card p {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      color: var(--ink-muted);
+      line-height: 1.56;
+    }
+
+    .eco-feat-card__cta {
+      padding-top: 12px;
+      border-top: 1px solid var(--hairline-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--brand-gold-soft);
+    }
+
+    .eco-feat-card:hover .eco-feat-card__cta {
+      color: var(--brand-gold);
+    }
+
+    /* 4. COMPACT HORIZONTAL LIVE CLASS STRIP (Bukan di atas & tidak besar) */
+    .live-strip {
+      background: var(--grad-gold);
+      border: 1px solid var(--hairline-gold);
+      border-radius: var(--r-xl);
+      padding: 20px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .live-strip__info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1 1 380px;
+      min-width: 0;
+    }
+
+    .live-strip__cover {
+      width: 62px;
+      height: 82px;
+      flex: none;
+      border-radius: 9px;
+      background: var(--surface-1);
+      border: 1px solid var(--hairline-gold);
+      padding: 5px;
+      display: grid;
+      place-items: center;
+    }
+
+    .live-strip__cover img {
+      max-height: 70px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .live-strip__info h2 {
+      margin: 5px 0 4px;
+      font-family: var(--font-serif);
+      font-size: clamp(20px, 2.2vw, 24px);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .live-strip__meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .live-strip__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    @media (max-width: 1024px) {
+      .ws-demo-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .ws-demo-left {
+        border-right: 0;
+        border-bottom: 1px solid var(--hairline);
+      }
+
+      .eco-feat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 810px) {
+      .bento-2x2 {
+        grid-template-columns: 1fr;
+      }
+
+      .sec {
+        padding: 50px 0;
+      }
+
+      .hero {
+        padding: 48px 0 28px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .eco-feat-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .live-strip {
+        padding: 18px;
+      }
+
+      .live-strip__actions {
+        width: 100%;
+      }
+
+      .live-strip__actions .f-btn {
+        flex: 1;
+      }
+
+      .ws-demo-kitab,
+      .ws-demo-sheet {
+        padding: 14px;
+      }
+
+      #demo-pdf-ar {
+        font-size: 19px !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="atm-public-header"></div>
+
+  <main id="top">
+    <!-- 1. LIGHTWEIGHT VANCE-STYLE PRODUCT HERO -->
+    <section class="hero" aria-label="Pengenalan Web App Akademi">
+      <div class="f-wrap">
+        <div class="hero-center">
+          <a class="hero-announce" href="#kelas-live" data-hero-enter="fade" style="--r-delay:40ms">
+            <span class="v-live-dot" data-loop="blink"></span>
+            <span>Kelas Live Terbaru: Khataman Risalah Jami'ah dibuka</span>
+            <span data-icon="arrow-right" data-icon-size="13"></span>
+          </a>
+
+          <h1 class="f-display-xl" data-word-reveal>
+            Satu ruang belajar untuk mengkaji <em>kitab kuning</em> secara runtut.
+          </h1>
+
+          <p class="f-subhead" style="max-width:58ch;--r-delay:340ms" data-hero-enter>
+            Platform digital Akademi Taufiqul Mubtadiin yang menyatukan video kajian, PDF kitab Arab berharakat,
+            terjemah otomatis, Mind Map Tasyjir, dan pencari ibarat 8.600+ kitab Turath.io.
+          </p>
+
+          <div class="hero-cta-row" data-hero-enter style="--r-delay:440ms">
+            <a class="f-btn f-btn--primary f-btn--lg" href="belajar.html">
+              <span>Coba Ruang Belajar</span>
+              <span data-icon="arrow-right" data-icon-size="16"></span>
+            </a>
+            <a class="f-btn f-btn--secondary f-btn--lg" href="katalog.html">
+              Lihat Katalog Kelas
+            </a>
+          </div>
+
+          <div class="hero-pillars" data-hero-enter="fade" style="--r-delay:520ms">
+            <span><i></i>Video ↔ PDF Sinkron</span>
+            <span><i></i>Tasyjir 5 Gaya</span>
+            <span><i></i>Pencari Ibaroh Turath.io</span>
+            <span><i></i>Dasbor Belajar &amp; E-Sertifikat</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. FITUR UTAMA 1: RUANG BELAJAR SINKRON (YOUTUBE CLICK-TO-LOAD FACADE) -->
+    <section class="sec sec--tight" id="ruang-belajar" aria-labelledby="ruang-h">
+      <div class="f-wrap">
+        <div class="sec-center">
+          <span class="f-eyebrow" data-reveal="fade">Fitur 01 · Ruang Belajar Sinkron</span>
+          <h2 id="ruang-h" class="f-display-lg" data-word-reveal-scroll>Video, PDF Arab, dan Tasyjir <em>dalam satu
+              layar</em>.</h2>
+          <p class="f-subhead" data-reveal style="--r-delay:110ms">Simak kajian kitab bersama sorotan matan Arab,
+            terjemah Indonesia, mufradat kunci, dan cabang Tasyjir yang otomatis mengikuti menit pembahasan.</p>
+        </div>
+
+        <div class="ws-demo-shell" data-reveal="scale" style="--r-delay:70ms">
+          <div class="ws-demo-browser" id="ws-demo-box">
+            <div class="ws-demo-topbar">
+              <span class="mockup-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Sampel Ruang Belajar · Matan Risalah Jami'ah</span>
+              <span class="f-badge f-badge--live" id="demo-sync-pill">Sinkronisasi Otomatis</span>
+            </div>
+
+            <div class="ws-demo-grid">
+              <div class="ws-demo-left">
+                <div class="ws-demo-yt-wrap" id="home-yt-wrap">
+                  <div id="home-yt-host"></div>
+                  <button type="button" class="yt-facade" id="yt-facade-btn"
+                    aria-label="Putar sampel video kajian YouTube">
+                    <img src="https://i.ytimg.com/vi/ktsWBxqe66I/hqdefault.jpg" alt="Sampel Kajian Risalah Jami'ah"
+                      loading="lazy">
+                    <span class="yt-facade__scrim" aria-hidden="true"></span>
+                    <span class="yt-facade__play">
+                      <span data-icon="play" data-icon-size="14"></span>
+                      <span>Putar Sampel Kajian</span>
+                    </span>
+                  </button>
+                </div>
+
+                <div class="ws-demo-yt-meta">
+                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
+                    <span class="f-badge f-badge--live" id="home-yt-badge">Bab 01 · Mukadimah</span>
+                    <span class="f-mono" style="font-size:11.5px;color:var(--brand-gold-soft)" id="home-yt-ts">00:00 ·
+                      Hal. 1</span>
+                  </div>
+                  <a class="f-link" href="https://www.youtube.com/watch?v=ktsWBxqe66I" target="_blank"
+                    rel="noopener noreferrer" style="font-size:11.5px">YouTube &nearr;</a>
+                </div>
+
+                <div class="ws-demo-chapters" id="demo-chapters" role="tablist" aria-label="Pilih segmen kajian">
+                  <button class="ws-demo-chap is-now" type="button" data-demo-idx="0"><span><b>00:00</b> · Mukadimah
+                      &amp; Tujuan Kitab</span><span class="f-mono"
+                      style="font-size:11.5px;color:var(--brand-gold-soft)">Hal. 1</span></button>
+                  <button class="ws-demo-chap" type="button" data-demo-idx="1"><span><b>06:01</b> · Rukun Iman (6
+                      Pokok)</span><span class="f-mono" style="font-size:11.5px;color:var(--brand-gold-soft)">Hal.
+                      2</span></button>
+                  <button class="ws-demo-chap" type="button" data-demo-idx="2"><span><b>13:41</b> · Rukun Islam (5
+                      Pokok)</span><span class="f-mono" style="font-size:11.5px;color:var(--brand-gold-soft)">Hal.
+                      3</span></button>
+                  <button class="ws-demo-chap" type="button" data-demo-idx="3"><span><b>21:21</b> · Fardhu Wudhu &amp;
+                      Niat</span><span class="f-mono" style="font-size:11.5px;color:var(--brand-gold-soft)">Hal.
+                      4</span></button>
+                </div>
+
+                <div class="ws-demo-tasyjir">
+                  <div
+                    style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--ink-muted)">
+                    <span>TASYJIR SINKRON</span>
+                    <span class="f-mono" style="color:var(--brand-gold-soft)" id="demo-node-label">Cabang Aktif
+                      #1</span>
+                  </div>
+                  <svg class="ws-svg-branch" viewBox="0 0 360 88" aria-hidden="true">
+                    <path id="br-0" d="M180 26 C180 44, 46 44, 46 60" fill="none" stroke="#c99a4a" stroke-opacity="0.3"
+                      stroke-width="1.5" />
+                    <path id="br-1" d="M180 26 C180 44, 136 44, 136 60" fill="none" stroke="#c99a4a"
+                      stroke-opacity="0.3" stroke-width="1.5" />
+                    <path id="br-2" d="M180 26 C180 44, 224 44, 224 60" fill="none" stroke="#c99a4a"
+                      stroke-opacity="0.3" stroke-width="1.5" />
+                    <path id="br-3" d="M180 26 C180 44, 314 44, 314 60" fill="none" stroke="#c99a4a"
+                      stroke-opacity="0.3" stroke-width="1.5" />
+                    <rect x="116" y="4" width="128" height="22" rx="6" fill="#191918" stroke="#c99a4a"
+                      stroke-width="1.2" />
+                    <text x="180" y="19" text-anchor="middle" fill="#f9dc95" font-size="10.5" font-weight="600">Risalah
+                      Jami'ah</text>
+                    <g class="demo-node" data-demo-idx="0">
+                      <rect id="nd-0" x="8" y="60" width="76" height="22" rx="6" fill="#191918" stroke="#2b2a28" /><text
+                        x="46" y="75" text-anchor="middle" fill="#fafafa" font-size="10">Mukadimah</text>
+                    </g>
+                    <g class="demo-node" data-demo-idx="1">
+                      <rect id="nd-1" x="98" y="60" width="76" height="22" rx="6" fill="#191918" stroke="#2b2a28" />
+                      <text x="136" y="75" text-anchor="middle" fill="#fafafa" font-size="10">Iman</text>
+                    </g>
+                    <g class="demo-node" data-demo-idx="2">
+                      <rect id="nd-2" x="186" y="60" width="76" height="22" rx="6" fill="#191918" stroke="#2b2a28" />
+                      <text x="224" y="75" text-anchor="middle" fill="#fafafa" font-size="10">Islam</text>
+                    </g>
+                    <g class="demo-node" data-demo-idx="3">
+                      <rect id="nd-3" x="276" y="60" width="76" height="22" rx="6" fill="#191918" stroke="#2b2a28" />
+                      <text x="314" y="75" text-anchor="middle" fill="#fafafa" font-size="10">Wudhu</text>
+                    </g>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="ws-demo-kitab">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+                  <span class="f-badge" style="background:#111110;color:#f9dc95;border-color:#c99a4a"
+                    id="demo-pdf-badge">Matan Risalah Jami'ah · Hal. 1 / 6</span>
+                  <span class="f-mono" style="font-size:12px;color:#5c5342">Mode Arab + Terjemah Otomatis</span>
+                </div>
+                <div class="ws-demo-sheet">
+                  <div class="ws-demo-hl" id="demo-pdf-hl">
+                    <p class="ar-text" id="demo-pdf-ar" style="font-size:22px;margin:0;color:#111110"></p>
+                  </div>
+                  <p id="demo-pdf-id" style="margin:0;font-size:14px;color:#2b231d;line-height:1.6"></p>
+                  <div class="ws-demo-muf" id="demo-pdf-muf"></div>
+                  <div class="ws-tasyjir-bar" id="demo-pills">
+                    <button class="ws-node-pill is-now" type="button" data-demo-idx="0">المقدمة · Mukadimah</button>
+                    <button class="ws-node-pill" type="button" data-demo-idx="1">أركان الإيمان · Rukun Iman</button>
+                    <button class="ws-node-pill" type="button" data-demo-idx="2">أركان الإسلام · Rukun Islam</button>
+                    <button class="ws-node-pill" type="button" data-demo-idx="3">فروض الوضوء · Fardhu Wudhu</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:center;margin-top:26px;--r-delay:100ms" data-reveal>
+          <a class="f-btn f-btn--primary f-btn--lg" href="belajar.html">
+            <span>Buka Ruang Belajar</span>
+            <span data-icon="arrow-right" data-icon-size="16"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. FITUR UTAMA 2: PERANGKAT BELAJAR (MOTION UI/UX + 4 FITUR EKOSISTEM WEB) -->
+    <section class="sec" id="fitur" aria-labelledby="fitur-h">
+      <div class="f-wrap">
+        <div class="sec-center">
+          <span class="f-eyebrow" data-reveal="fade">Fitur 02 · Perangkat Belajar &amp; Ekosistem</span>
+          <h2 id="fitur-h" class="f-display-lg" data-word-reveal-scroll>Dirancang khusus untuk <em>kitab kuning</em>.
+          </h2>
+          <p class="f-subhead" data-reveal style="--r-delay:110ms">Seluruh perangkat penunjang belajar—dari verifikasi
+            ibarat hingga peta konsep dan pustaka kitab—terhubung dalam satu akun.</p>
+        </div>
+
+        <div class="bento-2x2" data-stagger="scale-up">
+          <!-- MOTION UI/UX 1: TURATH.IO -->
+          <article class="spot-tile" id="motion-turath-card">
+            <div class="spot-tile__head">
+              <div class="spot-tile__top">
+                <span class="v-icon-clean" aria-hidden="true"><span data-icon="search"
+                    data-icon-size="18"></span></span>
+                <span class="spot-tile__tag">Pencari Ibaroh</span>
+              </div>
+              <h3>Pencari Ibaroh 8.600+ Kitab Turath.io</h3>
+              <p>Cari teks Arab tanpa harakat atau kata kunci Latin/Indonesia untuk memeriksa nama kitab, jilid, dan
+                halaman aslinya.</p>
+            </div>
+
+            <div class="motion-stage" aria-live="polite">
+              <div class="motion-search-bar">
+                <span class="motion-typed">
+                  <span style="color:var(--brand-gold);display:inline-flex" data-icon="search"
+                    data-icon-size="15"></span>
+                  <span id="mt-typed-text" class="motion-typed__text">niat wudhu</span>
+                  <i class="motion-caret" aria-hidden="true"></i>
+                </span>
+                <span class="f-badge f-badge--live" style="font-size:11px;flex:none"><i class="v-live-dot"
+                    data-loop="blink"></i> Turath.io Live</span>
+              </div>
+              <div class="motion-chip-row" id="mt-chips" role="tablist">
+                <button type="button" class="motion-chip is-active" data-mt-idx="0">niat wudhu</button>
+                <button type="button" class="motion-chip motion-chip--ar" data-mt-idx="1">شروط الصلاة</button>
+                <button type="button" class="motion-chip" data-mt-idx="2">al-umuru bi maqasidiha</button>
+              </div>
+              <div class="motion-ib-rows" id="mt-results"></div>
+            </div>
+
+            <div class="spot-tile__foot">
+              <a class="f-btn f-btn--secondary f-btn--sm" href="ibarat.html">
+                <span>Coba Pencari Ibaroh</span>
+                <span data-icon="arrow-right" data-icon-size="14"></span>
+              </a>
+            </div>
+          </article>
+
+          <!-- MOTION UI/UX 2: TASYJIR MIND MAP -->
+          <article class="spot-tile" id="motion-tasyjir-card">
+            <div class="spot-tile__head">
+              <div class="spot-tile__top">
+                <span class="v-icon-clean" aria-hidden="true"><span data-icon="network"
+                    data-icon-size="18"></span></span>
+                <span class="spot-tile__tag">Peta Konsep 5×5</span>
+              </div>
+              <h3>Tasyjir Mind Map Otomatis</h3>
+              <p>Klik cabang Tasyjir untuk melompat ke menit video dan halaman PDF terkait, lalu unduh dalam PNG 2x,
+                SVG, atau PDF A4.</p>
+            </div>
+
+            <div class="motion-stage">
+              <div class="mm-pal-row" id="mm-motion-pals" role="tablist">
+                <button type="button" class="mm-pal-btn is-active" data-mpal="obsidian_gold">
+                  <span class="mm-swatch" style="background:#e5b557"></span>
+                  <span>Obsidian Gold</span>
+                </button>
+                <button type="button" class="mm-pal-btn" data-mpal="dark_gold">
+                  <span class="mm-swatch" style="background:#9a7422"></span>
+                  <span>Dark Gold</span>
+                </button>
+                <button type="button" class="mm-pal-btn" data-mpal="klasik_kitab">
+                  <span class="mm-swatch" style="background:#f6eedb"></span>
+                  <span>Klasik Kitab</span>
+                </button>
+                <button type="button" class="mm-pal-btn" data-mpal="clean_print">
+                  <span class="mm-swatch" style="background:#ffffff"></span>
+                  <span>Clean Print</span>
+                </button>
+              </div>
+              <div class="mm-live-canvas" id="mm-live-canvas">
+                <div class="mm-live-head">
+                  <strong id="mm-live-layout-label" style="color:var(--brand-gold)">Tasyjir Klasik</strong>
+                  <span id="mm-live-ts-label" class="f-num" style="opacity:0.8">Sinkron · 06:01 · Hal. 2</span>
+                </div>
+                <svg class="mm-live-svg" id="mm-live-svg" viewBox="0 0 380 106" aria-hidden="true"></svg>
+              </div>
+              <div class="mm-layout-ribbon" id="mm-motion-layouts" role="tablist">
+                <button type="button" class="mm-layout-tag is-active" data-mlay="0">Tasyjir Klasik</button>
+                <button type="button" class="mm-layout-tag" data-mlay="1">Horizontal RTL</button>
+                <button type="button" class="mm-layout-tag" data-mlay="2">Radial</button>
+                <button type="button" class="mm-layout-tag" data-mlay="3">Timeline</button>
+                <button type="button" class="mm-layout-tag" data-mlay="4">Matriks</button>
+              </div>
+              <div class="mm-export-strip">
+                <span>Ekspor siap cetak dengan watermark Akademi</span>
+                <span style="color:var(--brand-gold-soft);font-weight:700;white-space:nowrap">PNG · SVG · PDF</span>
+              </div>
+            </div>
+
+            <div class="spot-tile__foot">
+              <a class="f-btn f-btn--secondary f-btn--sm" href="belajar.html">
+                <span>Buka Tasyjir Interaktif</span>
+                <span data-icon="arrow-right" data-icon-size="14"></span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- 4 Kartu Ringkas Fitur Web Akademi Lainnya -->
+        <div class="eco-feat-grid" data-stagger="lift">
+          <a class="eco-feat-card" href="katalog.html">
+            <div class="eco-feat-card__body">
+              <span class="v-icon-clean"><span data-icon="book-open" data-icon-size="18"></span></span>
+              <h4>Kurikulum Berjenjang</h4>
+              <p>Jalur Ta'sis (8 kitab fondasi), Tatwir (3 kitab induk), dan 5 kelas Tematik aplikatif.</p>
+            </div>
+            <span class="eco-feat-card__cta"><span>Buka Katalog</span><span data-icon="arrow-right"
+                data-icon-size="14"></span></span>
+          </a>
+          <a class="eco-feat-card" href="pustaka.html">
+            <div class="eco-feat-card__body">
+              <span class="v-icon-clean"><span data-icon="bookmark" data-icon-size="18"></span></span>
+              <h4>Pustaka PDF &amp; Bookmark</h4>
+              <p>Unduh kitab PDF Arab dan simpan penanda halaman, catatan faidah, serta ibarat favorit.</p>
+            </div>
+            <span class="eco-feat-card__cta"><span>Buka Pustaka</span><span data-icon="arrow-right"
+                data-icon-size="14"></span></span>
+          </a>
+          <a class="eco-feat-card" href="dashboard.html">
+            <div class="eco-feat-card__body">
+              <span class="v-icon-clean"><span data-icon="layout-dashboard" data-icon-size="18"></span></span>
+              <h4>Dasbor Belajar Terpadu</h4>
+              <p>Lanjutkan menit terakhir video, pantau progres per jenjang, dan akses tautan Live Zoom.</p>
+            </div>
+            <span class="eco-feat-card__cta"><span>Masuk Portal</span><span data-icon="arrow-right"
+                data-icon-size="14"></span></span>
+          </a>
+          <a class="eco-feat-card" href="kelas-saya.html">
+            <div class="eco-feat-card__body">
+              <span class="v-icon-clean"><span data-icon="award" data-icon-size="18"></span></span>
+              <h4>E-Sertifikat Khataman</h4>
+              <p>Syahadah digital otomatis setelah menuntaskan seluruh sesi kajian kitab di kelas Anda.</p>
+            </div>
+            <span class="eco-feat-card__cta"><span>Lihat Kelas Saya</span><span data-icon="arrow-right"
+                data-icon-size="14"></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PENAWARAN KELAS LIVE RINGKAS (COMPACT HORIZONTAL STRIP — BUKAN DI ATAS & TIDAK BESAR) -->
+    <section class="sec sec--tight" id="kelas-live" aria-labelledby="live-offer-h">
+      <div class="f-wrap">
+        <div class="live-strip" data-reveal="lift">
+          <div class="live-strip__info">
+            <div class="live-strip__cover">
+              <img src="shared/kitab-covers/khataman-risalah-jamiah.png" alt="Kitab Risalah Jami'ah" loading="lazy">
+            </div>
+            <div style="min-width:0">
+              <span class="f-badge f-badge--live"><span class="v-live-dot" data-loop="blink"></span> Live Zoom ·
+                Angkatan Terbaru</span>
+              <h2 id="live-offer-h">Kelas Khataman Kitab Risalah Jami'ah</h2>
+              <div class="live-strip__meta">
+                <span>1 – 10 Ramadhan (9 – 19 Feb 2027)</span>
+                <span>·</span>
+                <span>Setiap Hari 15.40 – 17.00 WIB</span>
+                <span>·</span>
+                <span>10 Sesi + Rekaman Selamanya</span>
+                <span>·</span>
+                <span style="display:inline-flex;align-items:baseline;gap:6px">
+                  <del style="color:var(--ink-subtle);font-size:12px">Rp 70.000</del>
+                  <strong id="live-quota-inline" style="color:var(--brand-gold)">Rp 49.000 · Sisa 58 kursi</strong>
+                </span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:8px;font-size:12.5px;color:var(--ink-secondary)">
+                <div style="display:inline-flex;align-items:center;gap:8px">
+                  <img src="shared/ustadz-setyo-nugroho.webp" alt="Ust. Muhammad Setyo Nugroho, Lc., M.H." style="width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:center 18%;border:1px solid var(--brand-gold)">
+                  <span>Pengajar: <strong style="color:var(--ink)">Ust. Muhammad Setyo Nugroho, Lc., M.H.</strong> (Pengasuh Akademi)</span>
+                </div>
+                <span id="live-countdown-inline" style="padding:4px 10px;border-radius:99px;background:var(--surface-1);border:1px solid var(--hairline-gold);font-size:12px;font-variant-numeric:tabular-nums">Mulai dalam <strong style="color:var(--brand-gold)">--h : --j : --m : --d</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="live-strip__actions">
+            <a class="f-btn f-btn--secondary" href="detail-kelas.html?slug=khataman-risalah-jamiah">Lihat Silabus</a>
+            <a class="f-btn f-btn--primary" id="live-checkout-btn" href="https://lynk.id/taufiqulmubtadiin/v452m4xv4l40/checkout" target="_blank" rel="noopener noreferrer">
+              <span>Daftar Sekarang</span>
+              <span data-icon="arrow-right" data-icon-size="15"></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. TANYA JAWAB RINGKAS (FAQ AKORDEON) -->
+    <section class="sec sec--tight" id="faq" aria-labelledby="faq-h">
+      <div class="f-wrap">
+        <div class="sec-center">
+          <span class="f-eyebrow" data-reveal="fade">Tanya Jawab</span>
+          <h2 id="faq-h" class="f-display-lg" data-word-reveal-scroll>Pertanyaan seputar <em>fitur &amp; kelas</em></h2>
+        </div>
+        <div class="v-faq" data-stagger="lift">
+          <div class="v-faq-item">
+            <button class="v-faq-btn" type="button" aria-expanded="true">
+              <span>Bagaimana cara kerja sinkronisasi video, PDF Arab, dan Tasyjir?</span>
+              <span class="v-faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="v-faq-body">
+              <div class="v-faq-body__inner">Saat video diputar, halaman PDF Arab otomatis berpindah dan menyorot
+                paragraf yang sedang dibahas sekaligus menyalakan cabang Tasyjir terkait. Klik cabang mana saja untuk
+                melompat langsung ke menit video tersebut.</div>
+            </div>
+          </div>
+          <div class="v-faq-item">
+            <button class="v-faq-btn" type="button" aria-expanded="false">
+              <span>Bisakah mencari ibarat fikih dan hadis tanpa keyboard Arab?</span>
+              <span class="v-faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="v-faq-body">
+              <div class="v-faq-body__inner">Bisa. Pencari Ibarat mendukung kata kunci Latin atau Bahasa Indonesia
+                (misalnya <em>niat wudhu</em> atau <em>syarat shalat</em>) dan otomatis memetakannya ke rujukan 8.600+
+                kitab Turath.io.</div>
+            </div>
+          </div>
+          <div class="v-faq-item">
+            <button class="v-faq-btn" type="button" aria-expanded="false">
+              <span>Apakah rekaman kajian, PDF, dan Tasyjir bisa diakses selamanya?</span>
+              <span class="v-faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="v-faq-body">
+              <div class="v-faq-body__inner">Ya. Setelah terdaftar di kelas Live Zoom maupun Kelas Rekaman, akses video
+                HD, kitab PDF Arab, catatan pribadi, dan ekspor Tasyjir (PNG, SVG, PDF) tetap terbuka selamanya di
+                Dasbor Belajar.</div>
+            </div>
+          </div>
+          <div class="v-faq-item">
+            <button class="v-faq-btn" type="button" aria-expanded="false">
+              <span>Bagaimana cara mendaftar Kelas Khataman Risalah Jami'ah?</span>
+              <span class="v-faq-plus" aria-hidden="true">+</span>
+            </button>
+            <div class="v-faq-body">
+              <div class="v-faq-body__inner">Klik tombol Daftar Sekarang di atas atau pilih program di halaman Katalog
+                Kelas, lengkapi data peserta dan metode pembayaran (QRIS, Virtual Account, atau E-Wallet), lalu akses
+                Zoom &amp; Ruang Belajar langsung aktif.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="atm-public-footer"></div>
+
+  <script type="module" src="shared/home-demo.js"></script>
+</body>
+
+</html>

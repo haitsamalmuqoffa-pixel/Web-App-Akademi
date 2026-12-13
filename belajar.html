@@ -1,0 +1,1578 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ruang Belajar Sinkron — Akademi Taufiqul Mubtadiin</title>
+<meta name="description" content="Ruang belajar sinkron tiga panel: video rekaman kajian, PDF kitab Arab dengan terjemah otomatis, dan Tasyjir Mind Map interaktif 5 gaya dan 5 tema.">
+<meta name="theme-color" content="#090909">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+<style>
+  body { overflow-x: hidden; }
+  /* Unified 52px Focus Study Topbar (Replaces 122px double navbar!) */
+  .ws-topbar {
+    position: sticky; top: 0; z-index: 50;
+    min-height: 54px;
+    padding: 8px 16px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--hairline);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .ws-topbar__left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+  .ws-topbar__right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .ws-sync-dot {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; color: var(--status-success);
+    padding: 4px 9px; border-radius: 99px; background: var(--status-success-bg);
+  }
+  .ws-sync-dot i { width: 6px; height: 6px; border-radius: 50%; background: var(--status-success); }
+  .ws-mobile-tabs { display: none; }
+
+  .ws-shell {
+    display: grid;
+    grid-template-columns: var(--ws-left, 46%) 5px minmax(0, 1fr);
+    height: calc(100vh - 54px);
+    min-height: 600px;
+  }
+  .ws-shell[data-layout="split"] .ws-left-col { grid-template-rows: 1fr; }
+  .ws-shell[data-layout="split"] #panel-mindmap,
+  .ws-shell[data-layout="split"] #drag-h { display: none; }
+  .ws-shell[data-layout="video"] { grid-template-columns: 60% 5px minmax(0, 1fr); }
+  .ws-shell[data-layout="video"] .ws-left-col { grid-template-rows: 1fr; }
+  .ws-shell[data-layout="video"] #panel-mindmap,
+  .ws-shell[data-layout="video"] #drag-h { display: none; }
+  .ws-shell[data-layout="focus"] { grid-template-columns: 1fr; }
+  .ws-shell[data-layout="focus"] .ws-left-col,
+  .ws-shell[data-layout="focus"] #drag-v { display: none; }
+
+  /* Stitch Floating Bottom Action Pill inside Kitab Reader */
+  #panel-pdf { position: relative; }
+  .ws-floating-actions {
+    position: sticky;
+    bottom: 14px;
+    margin: 14px auto 0;
+    width: fit-content;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px;
+    border-radius: var(--r-pill);
+    background: var(--surface-1);
+    border: 1px solid var(--hairline-gold);
+    box-shadow: var(--shadow-float);
+  }
+  .ws-return-ustadz {
+    position: fixed;
+    left: 50%;
+    bottom: 74px;
+    transform: translateX(-50%);
+    z-index: 44;
+    display: none;
+    box-shadow: var(--shadow-float);
+  }
+  .ws-return-ustadz.is-shown { display: inline-flex; }
+
+  .ws-dropdown { position: relative; display: inline-block; }
+  .ws-dropdown__menu {
+    position: absolute; right: 0; top: calc(100% + 6px); z-index: 40;
+    min-width: 152px; padding: 5px;
+    background: var(--surface-1); border: 1px solid var(--hairline);
+    border-radius: 10px; box-shadow: var(--shadow-float);
+    display: grid; gap: 2px;
+  }
+  .ws-dropdown__menu button {
+    width: 100%; justify-content: flex-start;
+  }
+  .ws-note-row {
+    padding: 12px 14px; border-radius: 10px;
+    background: var(--surface-2); border: 1px solid var(--hairline-soft);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .ws-note-row p { margin: 0 0 4px; font-size: 13.5px; line-height: 1.5; }
+  .ws-note-row small { font-size: 11.5px; color: var(--ink-subtle); }
+  .ws-left-col {
+    display: grid;
+    grid-template-rows: var(--ws-top, 56%) 6px minmax(0, 1fr);
+    min-height: 0;
+    border-right: 1px solid var(--hairline);
+  }
+  .ws-divider-v {
+    background: var(--hairline);
+    cursor: col-resize;
+    transition: background 140ms;
+  }
+  .ws-divider-h {
+    background: var(--hairline);
+    cursor: row-resize;
+    transition: background 140ms;
+  }
+  .ws-divider-v:hover, .ws-divider-h:hover { background: var(--accent-blue); }
+
+  .ws-panel {
+    display: flex; flex-direction: column; min-height: 0; min-width: 0;
+    background: var(--canvas);
+  }
+  .ws-panel__head {
+    flex: none;
+    padding: 10px 14px;
+    background: var(--surface-1);
+    border-bottom: 1px solid var(--hairline);
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 13px;
+  }
+  .ws-panel__head strong {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  .ws-panel__body {
+    flex: 1; min-height: 0; overflow: auto; padding: 14px;
+  }
+
+  /* Video Stage (Vance Double-Bezel Dark-Gold Frame) */
+  .video-stage {
+    position: relative;
+    background: var(--frame-outer);
+    border: 1px solid var(--frame-outer-border);
+    border-radius: var(--r-xl);
+    padding: 12px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    box-shadow: var(--shadow-bezel);
+  }
+  .video-screen {
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(65% 75% at 50% 0%, rgba(233, 184, 90, 0.2) 0%, transparent 70%), linear-gradient(180deg, #141413 0%, #0a0a09 100%);
+    color: #fafafa;
+    border: 1px solid #6a5124;
+    border-radius: 14px;
+    padding: 18px 20px;
+    min-height: 138px;
+    display: flex; flex-direction: column; justify-content: center; gap: 8px;
+    box-shadow: inset 0 1px 0 rgba(249, 220, 149, 0.24);
+  }
+  .video-screen::before {
+    content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #f9dc95 50%, transparent 100%);
+  }
+  /* Real YouTube 16:9 Cinema Container inside Panel 1 */
+  .yt-embed-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 300px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #6a5124;
+    background: #050505;
+    box-shadow: inset 0 1px 0 rgba(249, 220, 149, 0.24), 0 12px 28px rgba(0, 0, 0, 0.55);
+  }
+  .yt-embed-wrap iframe,
+  .yt-embed-wrap #yt-player-host {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .yt-meta-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--hairline-soft);
+    font-size: 12px;
+  }
+
+  .video-controls { display: grid; gap: 10px; }
+  .scrub-wrap {
+    display: flex; align-items: center; gap: 10px;
+    font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);
+  }
+  .scrub-wrap input[type="range"] { flex: 1; accent-color: var(--accent-blue); cursor: pointer; }
+  .chapter-strip { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .chap-btn {
+    padding: 6px 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 500; cursor: pointer;
+    border: 1px solid var(--hairline); background: var(--surface-1); color: var(--ink-muted);
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+  .chap-btn:hover { color: var(--ink); border-color: var(--accent-blue); }
+  .chap-btn.is-active {
+    background: var(--cta-gold-bg);
+    border-color: rgba(251, 227, 166, 0.55);
+    color: #111111;
+    font-weight: 600;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 14px rgba(233, 184, 90, 0.24);
+  }
+
+  /* Mind Map Canvas */
+  .mm-canvas-wrap {
+    flex: 1; min-height: 240px; overflow: auto;
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    position: relative;
+    padding: 16px;
+    transition: background-color 200ms ease;
+  }
+  .mm-svg { display: block; margin: 0 auto; transform-origin: top center; transition: transform 180ms var(--ease-out); }
+  .mm-node-group { cursor: pointer; }
+  .mm-node-group rect { transition: fill 200ms ease, stroke 200ms ease, stroke-width 180ms ease; }
+  .mm-node-group.is-active rect { filter: drop-shadow(0 0 8px rgba(233, 184, 90, 0.35)); }
+  @media (hover: hover) and (pointer: fine) {
+    .mm-node-group:hover rect { stroke-width: 2.2; }
+    .mm-matrix-card:hover { transform: translateY(-1px); }
+  }
+  .mm-matrix { display: grid; gap: 10px; }
+  .mm-matrix-card {
+    border-radius: 10px; padding: 12px 14px; cursor: pointer;
+    border: 1px solid transparent; transition: border-color 180ms ease, background-color 180ms ease, transform 180ms var(--ease-out);
+  }
+
+  /* PDF Reader — Warm Kitab Paper Surface (legible in both dark & light themes) */
+  .pdf-page-sheet {
+    background: var(--kitab-bg);
+    color: var(--kitab-ink);
+    border: 1px solid var(--kitab-border);
+    border-radius: var(--r-xl);
+    padding: 20px;
+    display: grid; gap: 14px;
+    box-shadow: var(--shadow-card);
+  }
+  .pdf-seg {
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid rgba(138, 97, 18, 0.2);
+    background: var(--kitab-card);
+    color: var(--kitab-ink);
+    cursor: pointer;
+    transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+  }
+  .pdf-seg:hover { border-color: rgba(166, 120, 30, 0.55); }
+  .pdf-seg.is-active {
+    border: 1.5px solid #c9921e;
+    background: #fff9e8;
+    box-shadow: 0 0 0 3px rgba(212, 174, 84, 0.2);
+  }
+  .pdf-seg__grid { display: grid; gap: 14px; }
+  .pdf-seg__grid.is-split {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+    align-items: start;
+  }
+  .pdf-seg__ar {
+    font-family: var(--font-ar);
+    direction: rtl; text-align: right;
+    line-height: 2.02;
+    font-size: var(--ar-size, 24px);
+    color: #16110e;
+    margin: 0;
+  }
+  .pdf-seg__id {
+    font-size: 14.5px; line-height: 1.65; color: #362e26;
+    padding-right: 14px;
+    border-right: 1px solid rgba(138, 97, 18, 0.22);
+    margin: 0;
+  }
+  .pdf-seg__grid.is-split .pdf-seg__ar { order: 2; }
+  .pdf-seg__grid.is-split .pdf-seg__id { order: 1; }
+  .pdf-seg__meta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 10px; font-size: 12px; color: var(--kitab-muted);
+  }
+  .kitab-mini-btn {
+    padding: 4px 10px; border-radius: var(--r-pill); font-size: 11.5px; font-weight: 500;
+    border: 1px solid rgba(138, 97, 18, 0.3); background: #f8f1df; color: #473415;
+    cursor: pointer; transition: background-color 140ms ease, border-color 140ms ease;
+  }
+  .kitab-mini-btn:hover { background: #efe1be; border-color: #a6781e; }
+
+  /* Translate / Mufradat Popover (Gold & Black · Smooth Anchored Reveal) */
+  .mufradat-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: #f5ecd6;
+    border: 1px solid rgba(181, 137, 46, 0.45);
+    color: #1a140c;
+    display: grid; gap: 8px;
+    transform-origin: top center;
+    animation: mufReveal 210ms var(--ease-out) both;
+  }
+  @keyframes mufReveal {
+    from { opacity: 0; transform: translate3d(0, -5px, 0) scale(0.985); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mufradat-box { animation: none; }
+    .mm-node-group.is-active rect { filter: none; }
+  }
+  .muf-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .muf-chip {
+    padding: 4px 10px; border-radius: var(--r-pill);
+    background: #ffffff; border: 1px solid rgba(181, 137, 46, 0.36);
+    font-size: 13px; color: #1c160d;
+  }
+  .muf-chip b { font-family: var(--font-ar); font-size: 17px; color: #7a5610; margin-left: 6px; }
+
+  .ws-ctrl-select {
+    min-height: 32px; padding: 0 10px; font-size: 12.5px;
+  }
+  .ws-ctrl-btn {
+    min-height: 32px; padding: 0 11px; font-size: 12px;
+  }
+
+  @media (max-width: 1024px) {
+    .ws-shell { grid-template-columns: 44% 6px minmax(0, 1fr); }
+    .ws-bar { padding: 10px 14px; }
+    #lesson-select { max-width: 100%; }
+  }
+  @media (max-width: 960px) {
+    .ws-mobile-tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
+      padding: 8px 12px; background: var(--surface-1); border-bottom: 1px solid var(--hairline);
+    }
+    .ws-shell {
+      display: block; height: auto; min-height: calc(100vh - 180px);
+    }
+    .ws-left-col { display: block; border-right: 0; }
+    .ws-divider-v, .ws-divider-h { display: none; }
+    .ws-panel[data-mob-hidden="true"] { display: none; }
+    .pdf-seg__grid.is-split { grid-template-columns: 1fr; }
+    .pdf-seg__id { border-right: 0; padding-right: 0; border-top: 1px solid rgba(138, 97, 18, 0.22); padding-top: 10px; }
+    .pdf-seg__grid.is-split .pdf-seg__ar { order: 1; }
+    .pdf-seg__grid.is-split .pdf-seg__id { order: 2; }
+  }
+  @media (max-width: 560px) {
+    .ws-bar__left { width: 100%; }
+    #lesson-select { width: 100%; min-width: 0; }
+    .pdf-page-sheet { padding: 12px; }
+    .pdf-seg { padding: 14px; }
+    .pdf-seg__ar { font-size: clamp(19px, 5.2vw, var(--ar-size, 24px)); }
+    .ws-hide-xs { display: none; }
+  }
+</style>
+</head>
+<body class="is-app-shell">
+<!-- UNIFIED 52PX FOCUS STUDY TOPBAR -->
+<header class="ws-topbar">
+  <div class="ws-topbar__left">
+    <a class="f-btn f-btn--ghost f-btn--sm" id="ws-back-link" href="index.html" title="Kembali">
+      <span data-icon="arrow-left" data-icon-size="15"></span>
+      <span class="ws-hide-xs">Kembali</span>
+    </a>
+    <img src="shared/logo-akademi-mark.png" alt="Akademi Taufiqul Mubtadiin" style="width:24px;height:24px;object-fit:contain" class="ws-hide-xs">
+    <select class="f-select ws-ctrl-select" id="lesson-select" aria-label="Pilih sesi kajian" style="max-width:340px">
+      <option value="lsn_risalah_jamiah_01">Risalah Jami'ah — Sesi 01 (Kajian YouTube · Habib Muhammad Al-Habsyi)</option>
+      <option value="lsn_sullam_taufiq_01">Sullam Taufiq — Sesi 01: Kewajiban Mukallaf &amp; Thaharah</option>
+      <option value="lsn_al_hikam_01">Al-Hikam — Sesi 01: Bersandar kepada Rahmat Allah</option>
+    </select>
+    <span class="ws-sync-dot ws-hide-xs" id="sync-latency-badge"><i></i>Tersinkron</span>
+  </div>
+
+  <div class="ws-topbar__right">
+    <div class="f-tabs ws-hide-xs" id="ws-layout-tabs" role="tablist" aria-label="Mode tampilan panel" style="padding:2px">
+      <button class="f-tab" type="button" data-layout-mode="video" style="min-height:28px;padding:0 10px;font-size:12px">Fokus Video</button>
+      <button class="f-tab" type="button" data-layout-mode="focus" style="min-height:28px;padding:0 10px;font-size:12px">Fokus Baca</button>
+      <button class="f-tab is-active" type="button" data-layout-mode="3panel" style="min-height:28px;padding:0 10px;font-size:12px">Seimbang</button>
+    </div>
+    <button class="f-btn f-btn--ghost f-btn--sm" type="button" id="open-notes-drawer" title="Catatan pribadi sesi ini">
+      <span data-icon="note" data-icon-size="14"></span>
+      <span class="ws-hide-xs">Catatan</span>
+    </button>
+    <button class="f-btn f-btn--ghost f-btn--sm" type="button" id="open-turath-drawer" title="Verifikasi ibarat di Turath.io">
+      <span data-icon="search" data-icon-size="14"></span>
+      <span class="ws-hide-xs">Cek Ibarat</span>
+    </button>
+    <button class="f-btn f-btn--secondary f-btn--sm" type="button" id="btn-complete-lesson" title="Tandai sesi ini selesai">
+      <span data-icon="check-circle" data-icon-size="14"></span>
+      <span>Selesai</span>
+    </button>
+    <button class="f-icon-btn" type="button" data-theme-toggle aria-label="Ganti tema gelap/terang"></button>
+  </div>
+</header>
+
+<!-- MOBILE TAB SWITCH (Stitch 4-Tab Workspace: PDF · Mind Map · Bab · Catatan) -->
+<div class="ws-mobile-tabs" id="mob-tabs">
+  <button class="f-tab is-active" type="button" data-mob="video">Video &amp; Bab</button>
+  <button class="f-tab" type="button" data-mob="pdf">PDF</button>
+  <button class="f-tab" type="button" data-mob="mindmap">Mind Map</button>
+  <button class="f-tab" type="button" data-mob="notes">Catatan</button>
+</div>
+
+<!-- 3-PANEL RESIZABLE WORKSPACE -->
+<div class="ws-shell" id="ws-shell">
+  <div class="ws-left-col" id="ws-left-col">
+    <!-- PANEL 1: VIDEO REKAMAN / YOUTUBE SINKRON -->
+    <section class="ws-panel" id="panel-video" aria-label="Panel Video Kajian Sinkron">
+      <div class="ws-panel__head">
+        <strong id="vid-panel-title">Panel 1 · Video Kajian (YouTube Sinkron)</strong>
+        <div style="display:flex;gap:6px;align-items:center">
+          <select class="f-select ws-ctrl-select" id="speed-select" aria-label="Kecepatan putar">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.5x</option>
+            <option value="2">2.0x</option>
+          </select>
+          <a class="f-btn f-btn--secondary ws-ctrl-btn" id="btn-open-yt" href="https://www.youtube.com/watch?v=ktsWBxqe66I" target="_blank" rel="noopener noreferrer">YouTube &nearr;</a>
+        </div>
+      </div>
+      <div class="ws-panel__body">
+        <div class="video-stage">
+          <!-- Real YouTube Player Mount (active when lesson.video.youtube_id exists) -->
+          <div class="yt-embed-wrap" id="yt-embed-wrap">
+            <div id="yt-player-host"></div>
+          </div>
+
+          <!-- Active Segment Sync Strip (for YouTube mode) -->
+          <div class="yt-meta-strip" id="yt-meta-strip">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+              <span class="f-badge f-badge--live" id="yt-chapter-badge">Muqaddimah &amp; Tujuan Kitab</span>
+              <span class="f-mono" style="color:var(--brand-gold-soft)" id="yt-page-indicator">PDF Hal. 1 / 6</span>
+            </div>
+            <span style="color:var(--ink-muted)" id="yt-source-caption">Sampel Kajian · Habib Muhammad Al-Habsyi</span>
+          </div>
+
+          <!-- Built-in Slide Stage Fallback (used for lessons without YouTube ID or offline mode) -->
+          <div class="video-screen is-hidden" id="fallback-video-screen">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+              <span class="f-badge f-badge--glass" id="vid-chapter-badge">Bab Aktif</span>
+              <span class="f-mono" style="font-size:12px;color:#f0d68c" id="vid-page-indicator">PDF Hal. 1</span>
+            </div>
+            <p class="ar-text" id="vid-slide-ar" style="font-size:21px;margin:4px 0 0;color:#ffffff"></p>
+            <p id="vid-slide-id" style="margin:0;font-size:13px;color:rgba(255,255,255,0.82)"></p>
+          </div>
+
+          <div class="video-controls">
+            <div class="scrub-wrap">
+              <button class="f-btn f-btn--primary ws-ctrl-btn" type="button" id="btn-play" style="min-width:74px">Putar</button>
+              <span id="vid-curr">00:00</span>
+              <input type="range" id="vid-scrub" min="0" max="2576" value="0" aria-label="Garis waktu video">
+              <span id="vid-dur">42:56</span>
+            </div>
+          </div>
+        </div>
+        <div class="chapter-strip" id="chapter-strip"></div>
+      </div>
+    </section>
+
+    <div class="ws-divider-h" id="drag-h" title="Seret untuk mengubah tinggi panel"></div>
+
+    <!-- PANEL 2: AUTOMATED TIMESTAMPED MIND MAP (TASYJIR INTERAKTIF) -->
+    <section class="ws-panel" id="panel-mindmap" aria-label="Panel Tasyjir Mind Map Interaktif">
+      <div class="ws-panel__head">
+        <strong>Panel 2 · Tasyjir Interaktif</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+          <select class="f-select ws-ctrl-select" id="mm-style" aria-label="Gaya layout Mind Map">
+            <option value="tasyjir_classic">1. Tasyjir Klasik (TB)</option>
+            <option value="horizontal_rtl">2. Horizontal RTL</option>
+            <option value="radial_hub">3. Radial Hub</option>
+            <option value="timeline_flow">4. Sequential Timeline</option>
+            <option value="structured_matrix">5. Structured Matrix</option>
+          </select>
+          <select class="f-select ws-ctrl-select" id="mm-palette" aria-label="Tema warna Mind Map">
+            <option value="obsidian_gold">Obsidian Gold</option>
+            <option value="royal_burgundy">Royal Burgundy</option>
+            <option value="parchment_kitab">Klasik Kitab</option>
+            <option value="midnight_emerald">Midnight Emerald</option>
+            <option value="clean_print">Clean Print</option>
+          </select>
+          <button class="f-icon-btn f-icon-btn--ghost" type="button" id="mm-zoom-out" aria-label="Perkecil" title="Perkecil">
+            <span data-icon="minus" data-icon-size="14"></span>
+          </button>
+          <button class="f-icon-btn f-icon-btn--ghost" type="button" id="mm-zoom-in" aria-label="Perbesar" title="Perbesar">
+            <span data-icon="plus" data-icon-size="14"></span>
+          </button>
+          <div class="ws-dropdown" id="mm-export-dd">
+            <button class="f-btn f-btn--secondary ws-ctrl-btn" type="button" id="mm-export-trigger" aria-expanded="false">
+              <span data-icon="download" data-icon-size="13"></span>
+              <span>Unduh</span>
+              <span data-icon="chevron-down" data-icon-size="13"></span>
+            </button>
+            <div class="ws-dropdown__menu is-hidden" id="mm-export-menu">
+              <button class="f-btn f-btn--ghost ws-ctrl-btn" type="button" id="exp-png">Gambar PNG 2x</button>
+              <button class="f-btn f-btn--ghost ws-ctrl-btn" type="button" id="exp-svg">Vektor SVG</button>
+              <button class="f-btn f-btn--ghost ws-ctrl-btn" type="button" id="exp-pdf">Cetak PDF A4</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ws-panel__body" style="display:flex;flex-direction:column">
+        <div class="mm-canvas-wrap" id="mm-canvas-wrap"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="ws-divider-v" id="drag-v" title="Seret untuk mengubah lebar panel"></div>
+
+  <!-- PANEL 3: PDF READER SINKRON + TERJEMAH OTOMATIS -->
+  <section class="ws-panel" id="panel-pdf" aria-label="Panel PDF Reader Sinkron dan Terjemah Otomatis">
+    <div class="ws-panel__head">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <strong id="pdf-header-title">Panel 3 · Kitab PDF</strong>
+        <span class="f-badge f-badge--blue" id="pdf-page-badge">Hal. 1 / 6</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
+        <button class="f-btn f-btn--ghost ws-ctrl-btn" type="button" id="toggle-autofollow" style="color:var(--brand-gold)">Auto-Sync: ON</button>
+        <select class="f-select ws-ctrl-select" id="translate-mode" aria-label="Mode terjemah">
+          <option value="split">Arab + Terjemah</option>
+          <option value="click">Arab Saja (Klik Terjemah)</option>
+        </select>
+        <button class="f-btn f-btn--ghost ws-ctrl-btn" type="button" id="toggle-harakat" title="Tampilkan atau sembunyikan harakat Arab">Harakat: ON</button>
+        <button class="f-btn f-btn--ghost ws-ctrl-btn" type="button" id="font-dec" aria-label="Kecilkan font Arab" title="Kecilkan huruf ([)">A-</button>
+        <button class="f-btn f-btn--ghost ws-ctrl-btn" type="button" id="font-inc" aria-label="Besarkan font Arab" title="Besarkan huruf (])">A+</button>
+        <button class="f-btn f-btn--secondary ws-ctrl-btn" type="button" id="btn-bookmark" title="Simpan halaman (B)">
+          <span data-icon="bookmark" data-icon-size="13"></span>
+          <span>Simpan</span>
+        </button>
+      </div>
+    </div>
+    <div class="ws-panel__body" id="pdf-scroll-body">
+      <div class="pdf-page-sheet" id="pdf-pages-container"></div>
+      <div class="ws-floating-actions" role="toolbar" aria-label="Aksi cepat pembaca kitab">
+        <button class="f-btn f-btn--primary ws-ctrl-btn" type="button" id="pill-translate" style="border-radius:99px">
+          <span data-icon="sparkles" data-icon-size="13"></span><span>Terjemahkan</span>
+        </button>
+        <button class="f-btn f-btn--secondary ws-ctrl-btn" type="button" id="pill-ibarat" style="border-radius:99px">
+          <span data-icon="search" data-icon-size="13"></span><span>Cek Ibarat</span>
+        </button>
+        <button class="f-btn f-btn--secondary ws-ctrl-btn" type="button" id="pill-save" style="border-radius:99px">
+          <span data-icon="bookmark" data-icon-size="13"></span><span>Simpan</span>
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<button type="button" class="f-btn f-btn--primary f-btn--pill ws-return-ustadz" id="btn-return-ustadz">
+  <span data-icon="play-circle" data-icon-size="15"></span>
+  <span>Kembali ke posisi ustadz</span>
+</button>
+
+<!-- TURATH.IO SIDE DRAWER -->
+<div class="f-backdrop" id="turath-drawer" role="dialog" aria-modal="true" aria-labelledby="td-title">
+  <div class="f-drawer">
+    <div class="f-drawer__head">
+      <div>
+        <span class="f-badge f-badge--blue">Integrasi Turath.io · 8.600+ Kitab</span>
+        <h2 id="td-title" style="margin:8px 0 2px;font-family:var(--font-display);font-size:20px;font-weight:600">Verifikasi Ibarat Cepat</h2>
+        <p style="margin:0;font-size:13px;color:var(--ink-muted)">Cek rujukan fikih, hadis, tafsir, dan tasawuf tanpa meninggalkan ruang belajar.</p>
+      </div>
+      <button class="f-btn f-btn--secondary f-btn--sm" type="button" id="td-close">Tutup</button>
+    </div>
+    <div style="display:flex;gap:8px">
+      <input class="f-input" id="td-query" type="search" placeholder="Teks Arab atau kata kunci Indonesia..." style="flex:1">
+      <button class="f-btn f-btn--primary" type="button" id="td-search-btn">Cari</button>
+    </div>
+    <div id="td-results" style="display:grid;gap:12px"></div>
+    <a class="f-btn f-btn--secondary" href="ibarat.html">Buka Halaman Pencari Ibarat Penuh &rarr;</a>
+  </div>
+</div>
+
+<!-- PERSONAL STUDY NOTES SIDE DRAWER -->
+<div class="f-backdrop" id="notes-drawer" role="dialog" aria-modal="true" aria-labelledby="nd-title">
+  <div class="f-drawer">
+    <div class="f-drawer__head">
+      <div>
+        <span class="eyebrow">Catatan Faidah Belajar</span>
+        <h2 id="nd-title" style="margin:4px 0 2px;font-family:var(--font-serif);font-size:20px;font-weight:500">Catatan Pribadi Sesi Ini</h2>
+        <p style="margin:0;font-size:13px;color:var(--ink-muted)">Tersimpan otomatis ke database bersama penanda menit video.</p>
+      </div>
+      <button class="f-icon-btn f-icon-btn--ghost" type="button" id="nd-close" aria-label="Tutup">
+        <span data-icon="x" data-icon-size="16"></span>
+      </button>
+    </div>
+    <form id="note-form" style="display:grid;gap:10px">
+      <textarea class="f-textarea" id="note-input" rows="3" required placeholder="Tulis faidah penjelasan Ustadz, syarah kata, atau pertanyaan..."></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span class="f-caption" id="note-ts-preview">Penanda waktu: 00:00</span>
+        <button class="f-btn f-btn--primary f-btn--sm" type="submit" id="note-submit-btn">Simpan Catatan</button>
+      </div>
+    </form>
+    <div id="nd-list" style="display:grid;gap:10px"></div>
+  </div>
+</div>
+
+<div class="f-toast" id="toast" role="status"></div>
+
+<nav class="f-mobile-bar" aria-label="Navigasi seluler">
+  <a href="index.html"><span>Beranda</span></a>
+  <a href="katalog.html"><span>Rekaman</span></a>
+  <a href="belajar.html" class="is-active"><span>Belajar</span></a>
+  <a href="dashboard.html"><span>Dasbor</span></a>
+</nav>
+
+<script type="module">
+import './shared/theme.js';
+import { iconSvg, hydrateIcons } from './shared/icons.js';
+import { LESSON_PAYLOADS, LOCAL_IBARAT_INDEX, normalizeArabic, LATIN_TO_ARABIC_MAP, formatTime, loadState, saveState } from './shared/data.js';
+import { api, escapeHtml } from './shared/api.js';
+import { getStudyPrefs, arabicSizeToPx, fetchCurrentUser } from './shared/shell.js';
+
+const PALETTES = {
+  obsidian_gold:    { name: 'Obsidian Gold',    bg: '#0F0E0E', card: '#1A1716', line: '#C8A24A', active: '#C8A24A', activeFill: '#2C2211', text: '#F3EFE6', muted: '#9E9589' },
+  royal_burgundy:   { name: 'Royal Burgundy',   bg: '#22090F', card: '#3A1019', line: '#E5C77B', active: '#E5C77B', activeFill: '#5A1927', text: '#F7F1E8', muted: '#C8AEB4' },
+  parchment_kitab:  { name: 'Klasik Kitab',     bg: '#F6EEDB', card: '#EDE1C6', line: '#8C6A2F', active: '#8C6A2F', activeFill: '#DFCFA9', text: '#2C1E14', muted: '#6E5A45' },
+  midnight_emerald: { name: 'Midnight Emerald', bg: '#0B1F1A', card: '#122E27', line: '#C8A24A', active: '#C8A24A', activeFill: '#1B463B', text: '#EAF2EE', muted: '#95B5A9' },
+  clean_print:      { name: 'Clean Print',      bg: '#FFFFFF', card: '#F8F7F4', line: '#333333', active: '#9A7422', activeFill: '#EFE6D0', text: '#141414', muted: '#595959' }
+};
+
+let state = loadState();
+const studyPrefs = getStudyPrefs();
+const urlParams = new URLSearchParams(location.search);
+const urlLesson = urlParams.get('lesson');
+const urlTimestamp = Number(urlParams.get('t') || 0);
+let currentLessonId = LESSON_PAYLOADS[urlLesson] ? urlLesson : 'lsn_risalah_jamiah_01';
+let lesson = LESSON_PAYLOADS[currentLessonId];
+let currentTime = urlTimestamp > 0 ? urlTimestamp : (state.playbackPos?.[currentLessonId] || 0);
+let isPlaying = false;
+let playTimer = null;
+let playbackRate = 1;
+let autoFollow = true;
+let showHarakat = studyPrefs.showHarakat !== false;
+let translateMode = 'split';
+let arFontSize = arabicSizeToPx(studyPrefs.arabicSize);
+let mmStyle = lesson.mindmap.default_style;
+let mmPaletteKey = lesson.mindmap.default_palette;
+let mmZoom = 1;
+let selectedSegId = null;
+let lastAnimatedSegId = null;
+let lastAnimatedNodeId = null;
+let ytPlayer = null;
+let ytReady = false;
+let ytModeActive = false;
+let pendingAutoPlay = false;
+let ytSyncPoll = null;
+let ytApiLoaded = false;
+
+/* Load YouTube IFrame Player API cleanly once */
+function loadYouTubeAPI() {
+  return new Promise(resolve => {
+    if (window.YT && window.YT.Player) { resolve(true); return; }
+    if (!ytApiLoaded) {
+      ytApiLoaded = true;
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => {
+        if (typeof prev === 'function') prev();
+        resolve(true);
+      };
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      tag.onerror = () => resolve(false);
+      document.head.appendChild(tag);
+      // Graceful fallback timeout if offline
+      setTimeout(() => { if (!(window.YT && window.YT.Player)) resolve(false); }, 6000);
+    } else {
+      const check = setInterval(() => {
+        if (window.YT && window.YT.Player) { clearInterval(check); resolve(true); }
+      }, 200);
+      setTimeout(() => { clearInterval(check); resolve(false); }, 6000);
+    }
+  });
+}
+
+function stopYtSyncPoll() {
+  if (ytSyncPoll) { clearInterval(ytSyncPoll); ytSyncPoll = null; }
+}
+
+function startYtSyncPoll() {
+  stopYtSyncPoll();
+  ytSyncPoll = setInterval(() => {
+    if (!ytPlayer || !ytReady || typeof ytPlayer.getCurrentTime !== 'function') return;
+    const t = Math.floor(ytPlayer.getCurrentTime() || 0);
+    if (t === currentTime) return;
+    const prevSeg = getActiveSegment(currentTime).segment_id;
+    const prevNode = getActiveNodeId(currentTime);
+    currentTime = Math.max(0, Math.min(lesson.video.duration_sec, t));
+    state.playbackPos = { ...(state.playbackPos || {}), [currentLessonId]: currentTime };
+    saveState(state);
+    renderVideoUI();
+    if (getActiveSegment(currentTime).segment_id !== prevSeg) renderPDF();
+    if (getActiveNodeId(currentTime) !== prevNode) renderMindMap();
+  }, 300);
+}
+
+function setVideoModeUI(hasYT) {
+  ytModeActive = Boolean(hasYT);
+  document.getElementById('yt-embed-wrap').classList.toggle('is-hidden', !hasYT);
+  document.getElementById('yt-meta-strip').classList.toggle('is-hidden', !hasYT);
+  document.getElementById('fallback-video-screen').classList.toggle('is-hidden', hasYT);
+  document.getElementById('vid-panel-title').textContent = hasYT
+    ? 'Panel 1 · Video Kajian (YouTube Sinkron)'
+    : 'Panel 1 · Video Rekaman (Simulasi Slide)';
+  const ytLink = document.getElementById('btn-open-yt');
+  if (hasYT && lesson.video.youtube_url) {
+    ytLink.href = lesson.video.youtube_url;
+    ytLink.classList.remove('is-hidden');
+    document.getElementById('yt-source-caption').textContent = `Sampel Kajian · ${lesson.video.source_channel || lesson.teacher}`;
+  } else {
+    ytLink.classList.add('is-hidden');
+  }
+}
+
+async function mountYouTubeForLesson() {
+  stopYtSyncPoll();
+  if (playTimer) { clearInterval(playTimer); playTimer = null; }
+  isPlaying = false;
+  document.getElementById('btn-play').textContent = 'Putar';
+
+  const ytId = lesson.video?.youtube_id;
+  if (!ytId) {
+    if (ytPlayer && ytReady && typeof ytPlayer.pauseVideo === 'function') {
+      try { ytPlayer.pauseVideo(); } catch {}
+    }
+    setVideoModeUI(false);
+    return;
+  }
+
+  setVideoModeUI(true);
+  const ok = await loadYouTubeAPI();
+  if (!ok) {
+    setVideoModeUI(false);
+    showToast('Mode offline: beralih ke pemutar slide kitab sinkron.');
+    return;
+  }
+
+  if (ytPlayer && ytReady && typeof ytPlayer.cueVideoById === 'function') {
+    ytPlayer.cueVideoById({ videoId: ytId, startSeconds: currentTime });
+    return;
+  }
+
+  const playerVars = { rel: 0, modestbranding: 1, playsinline: 1, enablejsapi: 1 };
+  if (location.origin && location.origin.startsWith('http')) {
+    playerVars.origin = location.origin;
+  }
+
+  ytPlayer = new window.YT.Player('yt-player-host', {
+    videoId: ytId,
+    width: '100%',
+    height: '100%',
+    playerVars,
+    events: {
+      onReady: e => {
+        ytReady = true;
+        if (playTimer) { clearInterval(playTimer); playTimer = null; }
+        const realDur = Math.floor(e.target.getDuration?.() || 0);
+        if (realDur > 60) {
+          lesson.video.duration_sec = realDur;
+          document.getElementById('vid-dur').textContent = formatTime(realDur);
+          document.getElementById('vid-scrub').max = realDur;
+        }
+        if (currentTime > 0) e.target.seekTo(currentTime, true);
+        e.target.setPlaybackRate?.(playbackRate);
+        if (pendingAutoPlay && ytModeActive) {
+          pendingAutoPlay = false;
+          e.target.playVideo?.();
+        }
+      },
+      onStateChange: e => {
+        const S = window.YT.PlayerState;
+        if (e.data === S.PLAYING) {
+          isPlaying = true;
+          document.getElementById('btn-play').textContent = 'Jeda';
+          startYtSyncPoll();
+        } else if (e.data === S.PAUSED || e.data === S.ENDED) {
+          isPlaying = false;
+          document.getElementById('btn-play').textContent = 'Putar';
+          stopYtSyncPoll();
+        }
+      },
+      onError: () => {
+        setVideoModeUI(false);
+        showToast('Video YouTube tidak dapat dimuat — beralih ke mode slide sinkron.');
+      }
+    }
+  });
+}
+
+const prefersReduced = () => window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function animateEl(el, yPx = 6, scaleFrom = 1, duration = 200) {
+  if (!el || !el.animate) return;
+  el.getAnimations().forEach(a => a.cancel());
+  if (prefersReduced()) {
+    el.animate([{ opacity: 0.45 }, { opacity: 1 }], { duration: 150, easing: 'ease' });
+    return;
+  }
+  el.animate(
+    [
+      { opacity: 0.28, transform: `translate3d(0, ${yPx}px, 0) scale(${scaleFrom})` },
+      { opacity: 1, transform: 'translate3d(0, 0, 0) scale(1)' }
+    ],
+    { duration, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'both' }
+  );
+}
+
+const toastEl = document.getElementById('toast');
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('is-show');
+  setTimeout(() => toastEl.classList.remove('is-show'), 2600);
+}
+
+function getActiveSegment(t) {
+  return lesson.sync_segments.find(s => t >= s.start_sec && t <= s.end_sec) || lesson.sync_segments[0];
+}
+
+function flattenNodes(node, depth = 0, out = []) {
+  out.push({ ...node, depth });
+  (node.children || []).forEach(ch => flattenNodes(ch, depth + 1, out));
+  return out;
+}
+
+function getActiveNodeId(t) {
+  const flat = flattenNodes(lesson.mindmap.root);
+  let best = flat[0];
+  for (const n of flat) {
+    if (n.timestamp_sec <= t && n.timestamp_sec >= best.timestamp_sec) best = n;
+  }
+  return best.id;
+}
+
+function renderVideoUI() {
+  const seg = getActiveSegment(currentTime);
+  const segChanged = seg.segment_id !== lastAnimatedSegId;
+  document.getElementById('vid-curr').textContent = formatTime(currentTime);
+  document.getElementById('vid-dur').textContent = formatTime(lesson.video.duration_sec);
+  const scrub = document.getElementById('vid-scrub');
+  scrub.max = lesson.video.duration_sec;
+  scrub.value = currentTime;
+  document.getElementById('vid-chapter-badge').textContent = seg.chapter;
+  document.getElementById('vid-page-indicator').textContent = `PDF Hal. ${seg.pdf_page} / ${lesson.pdf.total_pages}`;
+  document.getElementById('yt-chapter-badge').textContent = seg.chapter;
+  document.getElementById('yt-page-indicator').textContent = `PDF Hal. ${seg.pdf_page} / ${lesson.pdf.total_pages}`;
+  const slideAr = document.getElementById('vid-slide-ar');
+  const slideId = document.getElementById('vid-slide-id');
+  slideAr.textContent = seg.arabic_text;
+  slideId.textContent = seg.translation_id;
+  if (segChanged && lastAnimatedSegId !== null) {
+    animateEl(slideAr, 6, 1, 210);
+    animateEl(slideId, 4, 1, 220);
+  }
+  lastAnimatedSegId = seg.segment_id;
+
+  document.querySelectorAll('#chapter-strip .chap-btn').forEach(b => {
+    b.classList.toggle('is-active', b.dataset.seg === seg.segment_id);
+  });
+}
+
+function renderChapters() {
+  document.getElementById('chapter-strip').innerHTML = lesson.sync_segments.map(s => `
+    <button class="chap-btn" type="button" data-seg="${s.segment_id}" data-ts="${s.start_sec}">
+      ${formatTime(s.start_sec)} · ${s.chapter}
+    </button>
+  `).join('');
+}
+
+function renderPDF() {
+  const activeSeg = getActiveSegment(currentTime);
+  document.getElementById('pdf-header-title').textContent = `Panel 3 · ${lesson.pdf.kitab_title}`;
+  document.getElementById('pdf-page-badge').textContent = `Hal. ${activeSeg.pdf_page} / ${lesson.pdf.total_pages}`;
+  document.documentElement.style.setProperty('--ar-size', `${arFontSize}px`);
+
+  const container = document.getElementById('pdf-pages-container');
+  container.innerHTML = lesson.sync_segments.map(seg => {
+    const isAct = seg.segment_id === activeSeg.segment_id;
+    const showPopover = selectedSegId === seg.segment_id;
+    const isSplit = translateMode === 'split';
+    return `
+      <article class="pdf-seg ${isAct ? 'is-active' : ''}" id="pdf-${seg.segment_id}" data-seg-id="${seg.segment_id}">
+        <div class="pdf-seg__meta">
+          <span><b>Hal. ${seg.pdf_page}</b> · ${seg.chapter}</span>
+          <div style="display:flex;gap:6px">
+            <button class="kitab-mini-btn" type="button" data-check-turath="${encodeURIComponent(seg.turath_query)}">Cek Turath.io</button>
+          </div>
+        </div>
+        <div class="pdf-seg__grid ${isSplit ? 'is-split' : ''}">
+          <p class="pdf-seg__ar">${showHarakat ? seg.arabic_text : String(seg.arabic_text || '').replace(/[\u064B-\u065F\u0670]/g, '')}</p>
+          ${isSplit ? `<p class="pdf-seg__id"><strong style="display:block;font-size:11.5px;color:#8a6112;margin-bottom:4px">Terjemah Otomatis (ID)</strong>${seg.translation_id}</p>` : ''}
+        </div>
+        ${showPopover ? `
+          <div class="mufradat-box">
+            <div style="display:flex;justify-content:space-between;align-items:center">
+              <strong style="font-size:12.5px;color:#7a5610">Terjemah &amp; Mufradat Kunci</strong>
+              <span style="font-size:11.5px;color:#5c513e">Keyakinan AI: ${Math.round(seg.ai_confidence * 100)}%</span>
+            </div>
+            ${!isSplit ? `<p style="margin:0;font-size:14px">${seg.translation_id}</p>` : ''}
+            <div class="muf-list">
+              ${(seg.mufradat || []).map(m => `<span class="muf-chip"><b>${m.ar}</b> — ${m.id}</span>`).join('')}
+            </div>
+          </div>` : ''}
+      </article>
+    `;
+  }).join('');
+
+  if (autoFollow) {
+    const activeEl = document.getElementById(`pdf-${activeSeg.segment_id}`);
+    if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+/* Mind Map SVG & Matrix Renderer (5 Layout Presets x 5 Color Palettes) */
+function buildMindMapSVG() {
+  const pal = PALETTES[mmPaletteKey];
+  const activeId = getActiveNodeId(currentTime);
+  const root = lesson.mindmap.root;
+  const flat = flattenNodes(root);
+
+  let width = 760, height = 430;
+  let edges = [];
+  let nodes = [];
+
+  if (mmStyle === 'tasyjir_classic') {
+    const levels = [[], [], []];
+    flat.forEach(n => (levels[Math.min(n.depth, 2)]).push(n));
+    width = 760; height = 420;
+    const yPos = [48, 175, 310];
+    const pos = new Map();
+    levels.forEach((lvl, d) => {
+      const gap = width / (lvl.length + 1);
+      lvl.forEach((n, i) => {
+        pos.set(n.id, { x: gap * (i + 1), y: yPos[d], w: d === 0 ? 220 : 176, h: 64, node: n });
+      });
+    });
+    function linkTree(parent) {
+      const p = pos.get(parent.id);
+      (parent.children || []).forEach(ch => {
+        const c = pos.get(ch.id);
+        if (p && c) {
+          const midY = (p.y + p.h / 2 + c.y - c.h / 2) / 2;
+          edges.push(`M ${p.x} ${p.y + p.h / 2} C ${p.x} ${midY}, ${c.x} ${midY}, ${c.x} ${c.y - c.h / 2}`);
+        }
+        linkTree(ch);
+      });
+    }
+    linkTree(root);
+    nodes = [...pos.values()];
+  } else if (mmStyle === 'horizontal_rtl') {
+    const levels = [[], [], []];
+    flat.forEach(n => (levels[Math.min(n.depth, 2)]).push(n));
+    width = 820; height = 420;
+    const xPos = [690, 420, 145];
+    const pos = new Map();
+    levels.forEach((lvl, d) => {
+      const gap = height / (lvl.length + 1);
+      lvl.forEach((n, i) => {
+        pos.set(n.id, { x: xPos[d], y: gap * (i + 1), w: 200, h: 62, node: n });
+      });
+    });
+    function linkRTL(parent) {
+      const p = pos.get(parent.id);
+      (parent.children || []).forEach(ch => {
+        const c = pos.get(ch.id);
+        if (p && c) {
+          const midX = (p.x - p.w / 2 + c.x + c.w / 2) / 2;
+          edges.push(`M ${p.x - p.w / 2} ${p.y} C ${midX} ${p.y}, ${midX} ${c.y}, ${c.x + c.w / 2} ${c.y}`);
+        }
+        linkRTL(ch);
+      });
+    }
+    linkRTL(root);
+    nodes = [...pos.values()];
+  } else if (mmStyle === 'radial_hub') {
+    width = 740; height = 460;
+    const cx = width / 2, cy = height / 2;
+    const others = flat.slice(1);
+    const pos = new Map();
+    pos.set(root.id, { x: cx, y: cy, w: 196, h: 66, node: root });
+    others.forEach((n, idx) => {
+      const angle = (idx / Math.max(1, others.length)) * Math.PI * 2 - Math.PI / 2;
+      const rx = 248, ry = 158;
+      const x = cx + Math.cos(angle) * rx;
+      const y = cy + Math.sin(angle) * ry;
+      pos.set(n.id, { x, y, w: 174, h: 58, node: n });
+      edges.push(`M ${cx} ${cy} Q ${(cx + x) / 2} ${cy}, ${x} ${y}`);
+    });
+    nodes = [...pos.values()];
+  } else {
+    width = 760; height = Math.max(320, flat.length * 76 + 60);
+    flat.forEach((n, idx) => {
+      const x = 380;
+      const y = 52 + idx * 72;
+      nodes.push({ x, y, w: 460, h: 54, node: n, step: idx + 1 });
+      if (idx > 0) edges.push(`M ${x} ${y - 72 + 27} L ${x} ${y - 27}`);
+    });
+  }
+
+  const esc = s => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const svgParts = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height + 34}" width="${width}" height="${height + 34}" class="mm-svg" id="mm-svg-el" style="transform:scale(${mmZoom})">`,
+    `<rect width="100%" height="100%" fill="${pal.bg}" rx="10"/>`,
+    edges.map(d => `<path d="${d}" fill="none" stroke="${pal.line}" stroke-opacity="0.55" stroke-width="1.6"/>`).join(''),
+    nodes.map(item => {
+      const n = item.node;
+      const isAct = n.id === activeId;
+      const x0 = item.x - item.w / 2;
+      const y0 = item.y - item.h / 2;
+      const stroke = isAct ? pal.active : pal.line;
+      const sw = isAct ? 2.4 : 1;
+      const fill = isAct ? pal.activeFill : pal.card;
+      const label = item.step ? `${item.step}. ${n.label_id}` : n.label_id;
+      return `
+        <g class="mm-node-group ${isAct ? 'is-active' : ''}" data-node-ts="${n.timestamp_sec}" data-node-page="${n.pdf_page}">
+          <rect x="${x0}" y="${y0}" width="${item.w}" height="${item.h}" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>
+          <text x="${item.x}" y="${y0 + 26}" text-anchor="middle" fill="${pal.text}" font-family="Amiri, Georgia, serif" font-size="17" font-weight="700">${esc(n.label_ar)}</text>
+          <text x="${item.x}" y="${y0 + 47}" text-anchor="middle" fill="${pal.muted}" font-family="Hanken Grotesk, sans-serif" font-size="12" font-weight="${isAct ? 600 : 500}">${esc(label)}</text>
+        </g>`;
+    }).join(''),
+    `<text x="${width / 2}" y="${height + 20}" text-anchor="middle" fill="${pal.muted}" font-family="Inter, sans-serif" font-size="11" opacity="0.85">Akademi Taufiqul Mubtadiin — Menyelaraskan Iman, Islam, dan Ihsan</text>`,
+    `</svg>`
+  ];
+  return { svg: svgParts.join(''), width, height: height + 34 };
+}
+
+function renderMindMap(animateLayout = false) {
+  const wrap = document.getElementById('mm-canvas-wrap');
+  const pal = PALETTES[mmPaletteKey];
+  wrap.style.background = pal.bg;
+  const activeId = getActiveNodeId(currentTime);
+
+  if (mmStyle === 'structured_matrix') {
+    const flat = flattenNodes(lesson.mindmap.root);
+    wrap.innerHTML = `<div class="mm-matrix">${flat.map((n, i) => {
+      const isAct = n.id === activeId;
+      return `
+        <div class="mm-matrix-card" data-node-ts="${n.timestamp_sec}" data-node-page="${n.pdf_page}"
+             style="margin-left:${n.depth * 18}px;background:${isAct ? pal.activeFill : pal.card};border-color:${isAct ? pal.active : pal.line};color:${pal.text}">
+          <p class="ar-text" style="margin:0 0 4px;font-size:20px;color:${pal.text}">${n.label_ar}</p>
+          <strong style="display:block;font-size:13.5px;font-weight:500;color:${pal.muted}">${i + 1}. ${n.label_id}</strong>
+        </div>`;
+    }).join('')}</div>`;
+    if (animateLayout) animateEl(wrap.firstElementChild, 4, 0.985, 220);
+    lastAnimatedNodeId = activeId;
+    return;
+  }
+
+  const { svg } = buildMindMapSVG();
+  wrap.innerHTML = svg;
+  if (animateLayout) {
+    animateEl(wrap.firstElementChild, 4, 0.98, 220);
+  } else if (activeId !== lastAnimatedNodeId && lastAnimatedNodeId !== null) {
+    const actGroup = wrap.querySelector('.mm-node-group.is-active');
+    if (actGroup) animateEl(actGroup, 0, 1, 200);
+  }
+  lastAnimatedNodeId = activeId;
+}
+
+let progressSaveTimer = null;
+function scheduleProgressSync() {
+  if (progressSaveTimer) clearTimeout(progressSaveTimer);
+  progressSaveTimer = setTimeout(() => {
+    api.saveProgress(currentLessonId, currentTime);
+  }, 1400);
+}
+
+function seekTo(sec, syncPlayer = true, autoPlayYT = false) {
+  const prevTime = currentTime;
+  currentTime = Math.max(0, Math.min(lesson.video.duration_sec, Math.floor(sec)));
+  state.playbackPos = { ...(state.playbackPos || {}), [currentLessonId]: currentTime };
+  saveState(state);
+  scheduleProgressSync();
+  if (syncPlayer && prevTime - currentTime >= 10) {
+    api.trackEvent({ lesson_id: currentLessonId, event_type: 'rewind', video_timestamp: currentTime });
+  }
+  if (syncPlayer && ytModeActive && lesson.video?.youtube_id) {
+    if (ytPlayer && ytReady && typeof ytPlayer.seekTo === 'function') {
+      ytPlayer.seekTo(currentTime, true);
+      if (autoPlayYT && typeof ytPlayer.playVideo === 'function') ytPlayer.playVideo();
+    } else if (autoPlayYT) {
+      pendingAutoPlay = true;
+    }
+  }
+  renderVideoUI();
+  renderPDF();
+  renderMindMap();
+}
+
+function togglePlay() {
+  if (ytModeActive && lesson.video?.youtube_id) {
+    if (ytPlayer && ytReady && typeof ytPlayer.playVideo === 'function') {
+      if (isPlaying) ytPlayer.pauseVideo();
+      else ytPlayer.playVideo();
+    } else {
+      pendingAutoPlay = true;
+      showToast('Menyiapkan pemutar YouTube...');
+    }
+    return;
+  }
+  isPlaying = !isPlaying;
+  document.getElementById('btn-play').textContent = isPlaying ? 'Jeda' : 'Putar';
+  if (playTimer) clearInterval(playTimer);
+  if (isPlaying) {
+    playTimer = setInterval(() => {
+      if (currentTime >= lesson.video.duration_sec) { togglePlay(); return; }
+      seekTo(currentTime + Math.max(1, Math.round(playbackRate)), false);
+    }, 1000);
+  }
+}
+
+function logExport(format) {
+  state.downloadedMaps.unshift({
+    title: lesson.mindmap.root.label_id,
+    style: mmStyle,
+    palette: mmPaletteKey,
+    format,
+    date: new Date().toISOString().slice(0, 10)
+  });
+  saveState(state);
+  api.logMindMapExport({
+    lessonId: currentLessonId,
+    title: lesson.mindmap.root.label_id,
+    style: mmStyle,
+    palette: mmPaletteKey,
+    format
+  });
+  showToast(`Tasyjir (${format}) berhasil diunduh dengan tema ${PALETTES[mmPaletteKey].name}.`);
+}
+
+// Export SVG / PNG 2x / PDF
+document.getElementById('exp-svg').addEventListener('click', () => {
+  const prevStyle = mmStyle;
+  if (mmStyle === 'structured_matrix') mmStyle = 'tasyjir_classic';
+  const { svg } = buildMindMapSVG();
+  mmStyle = prevStyle;
+  const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `tasyjir-${lesson.lesson_id}-${mmPaletteKey}.svg`;
+  a.click();
+  logExport('SVG');
+});
+
+document.getElementById('exp-png').addEventListener('click', () => {
+  const prevStyle = mmStyle;
+  if (mmStyle === 'structured_matrix') mmStyle = 'tasyjir_classic';
+  const { svg, width, height } = buildMindMapSVG();
+  mmStyle = prevStyle;
+  const img = new Image();
+  const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  img.onload = () => {
+    const scale = 2;
+    const canvas = document.createElement('canvas');
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    const ctx = canvas.getContext('2d');
+    ctx.scale(scale, scale);
+    ctx.drawImage(img, 0, 0);
+    URL.revokeObjectURL(url);
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = `tasyjir-${lesson.lesson_id}-${mmPaletteKey}-2x.png`;
+    a.click();
+    logExport('PNG 2x');
+  };
+  img.src = url;
+});
+
+document.getElementById('exp-pdf').addEventListener('click', () => {
+  const prevStyle = mmStyle;
+  if (mmStyle === 'structured_matrix') mmStyle = 'tasyjir_classic';
+  const { svg } = buildMindMapSVG();
+  mmStyle = prevStyle;
+  const w = window.open('', '_blank', 'width=960,height=720');
+  if (w) {
+    w.document.write(`<!doctype html><html><head><title>Tasyjir ${lesson.title}</title><style>body{margin:24px;font-family:sans-serif;text-align:center}svg{max-width:100%;height:auto}</style></head><body>${svg}<script>window.onload=()=>window.print()<\/script></body></html>`);
+    w.document.close();
+  }
+  logExport('PDF A4');
+});
+
+// Event Wiring
+document.getElementById('btn-play').addEventListener('click', togglePlay);
+document.getElementById('vid-scrub').addEventListener('input', e => seekTo(Number(e.target.value), true, false));
+document.getElementById('speed-select').addEventListener('change', e => {
+  playbackRate = Number(e.target.value);
+  if (ytPlayer && ytReady && typeof ytPlayer.setPlaybackRate === 'function') {
+    ytPlayer.setPlaybackRate(playbackRate);
+  }
+});
+
+async function loadLessonFromServer(id) {
+  const res = await api.getLesson(id);
+  if (res.ok && res.data?.lesson_id) {
+    LESSON_PAYLOADS[id] = res.data;
+    lesson = res.data;
+    mmStyle = lesson.mindmap.default_style;
+    mmPaletteKey = lesson.mindmap.default_palette;
+    document.getElementById('mm-style').value = mmStyle;
+    document.getElementById('mm-palette').value = mmPaletteKey;
+    renderChapters();
+    const startSec = typeof res.data.resume_sec === 'number' ? res.data.resume_sec : (state.playbackPos?.[id] || 0);
+    seekTo(startSec, false);
+    mountYouTubeForLesson();
+    return true;
+  }
+  return false;
+}
+
+document.getElementById('lesson-select').addEventListener('change', async e => {
+  if (isPlaying) togglePlay();
+  currentLessonId = e.target.value;
+  const loaded = await loadLessonFromServer(currentLessonId);
+  if (!loaded && LESSON_PAYLOADS[currentLessonId]) {
+    lesson = LESSON_PAYLOADS[currentLessonId];
+    mmStyle = lesson.mindmap.default_style;
+    mmPaletteKey = lesson.mindmap.default_palette;
+    document.getElementById('mm-style').value = mmStyle;
+    document.getElementById('mm-palette').value = mmPaletteKey;
+    renderChapters();
+    seekTo(state.playbackPos?.[currentLessonId] || 0, false);
+    mountYouTubeForLesson();
+  }
+});
+
+document.getElementById('chapter-strip').addEventListener('click', e => {
+  const btn = e.target.closest('.chap-btn');
+  if (btn) seekTo(Number(btn.dataset.ts), true, true);
+});
+
+document.getElementById('mm-style').addEventListener('change', e => { mmStyle = e.target.value; renderMindMap(true); });
+document.getElementById('mm-palette').addEventListener('change', e => { mmPaletteKey = e.target.value; renderMindMap(true); });
+document.getElementById('mm-zoom-in').addEventListener('click', () => { mmZoom = Math.min(1.4, mmZoom + 0.1); renderMindMap(); });
+document.getElementById('mm-zoom-out').addEventListener('click', () => { mmZoom = Math.max(0.7, mmZoom - 0.1); renderMindMap(); });
+
+document.getElementById('mm-canvas-wrap').addEventListener('click', e => {
+  const nodeEl = e.target.closest('[data-node-ts]');
+  if (nodeEl) {
+    seekTo(Number(nodeEl.dataset.nodeTs), true, true);
+    showToast(`Video & PDF disinkronkan ke ${nodeEl.dataset.nodePage ? 'PDF Hal. ' + nodeEl.dataset.nodePage : 'bab terkait'}.`);
+  }
+});
+
+document.getElementById('toggle-autofollow').addEventListener('click', e => {
+  autoFollow = !autoFollow;
+  e.target.textContent = autoFollow ? 'Auto-Sync: ON' : 'Auto-Sync: OFF';
+  e.target.style.borderColor = autoFollow ? 'var(--accent-blue)' : 'var(--hairline)';
+  e.target.style.color = autoFollow ? 'var(--accent-blue)' : 'var(--ink-muted)';
+});
+
+document.getElementById('translate-mode').addEventListener('change', e => { translateMode = e.target.value; renderPDF(); });
+document.getElementById('font-inc').addEventListener('click', () => { arFontSize = Math.min(32, arFontSize + 2); renderPDF(); });
+document.getElementById('font-dec').addEventListener('click', () => { arFontSize = Math.max(18, arFontSize - 2); renderPDF(); });
+
+document.getElementById('btn-bookmark').addEventListener('click', async () => {
+  const seg = getActiveSegment(currentTime);
+  const bm = {
+    lessonId: currentLessonId,
+    page: seg.pdf_page,
+    label: `${lesson.pdf.kitab_title} — Hal. ${seg.pdf_page} (${seg.chapter})`,
+    ts: seg.start_sec
+  };
+  state.bookmarks.unshift(bm);
+  saveState(state);
+  await api.addBookmark(bm);
+  showToast(`Halaman ${seg.pdf_page} tersimpan permanen di Pustaka Dasbor.`);
+});
+
+document.getElementById('pdf-pages-container').addEventListener('click', e => {
+  const turBtn = e.target.closest('[data-check-turath]');
+  if (turBtn) {
+    api.trackEvent({ lesson_id: currentLessonId, event_type: 'turath', video_timestamp: currentTime });
+    openTurathDrawer(decodeURIComponent(turBtn.dataset.checkTurath));
+    return;
+  }
+  const segEl = e.target.closest('.pdf-seg');
+  if (segEl) {
+    const nextSel = selectedSegId === segEl.dataset.segId ? null : segEl.dataset.segId;
+    selectedSegId = nextSel;
+    if (nextSel) {
+      api.trackEvent({ lesson_id: currentLessonId, event_type: 'translate', video_timestamp: currentTime, metadata: { segment_id: nextSel } });
+    }
+    renderPDF();
+  }
+});
+
+// Turath.io Quick Drawer inside Workspace (backed by live /api/ibarat/search proxy!)
+const tdDrawer = document.getElementById('turath-drawer');
+async function runQuickTurath(q) {
+  const raw = (q || '').trim();
+  const resEl = document.getElementById('td-results');
+  let list = [];
+  const apiRes = await api.searchIbarat(raw, 'all');
+  if (apiRes.ok && apiRes.data?.results?.length) {
+    list = apiRes.data.results.slice(0, 4);
+  } else {
+    const mapped = LATIN_TO_ARABIC_MAP[raw.toLowerCase()] || raw;
+    const norm = normalizeArabic(mapped);
+    const hits = LOCAL_IBARAT_INDEX.filter(item =>
+      !norm || normalizeArabic(item.arabic).includes(norm) ||
+      item.keywords.some(k => k.includes(raw.toLowerCase())) ||
+      item.book_title.toLowerCase().includes(raw.toLowerCase()) ||
+      item.translation_id.toLowerCase().includes(raw.toLowerCase())
+    ).slice(0, 4);
+    list = hits.length ? hits : LOCAL_IBARAT_INDEX.slice(0, 3);
+  }
+
+  resEl.innerHTML = list.map(r => `
+    <div class="f-card" style="padding:16px">
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;align-items:center">
+        <strong style="font-size:14px">${r.book_title}</strong>
+        <span class="f-badge">Jil. ${r.volume || 1} / Hal. ${r.page}</span>
+      </div>
+      <p class="ar-text" style="font-size:19px;margin:0 0 8px;padding:10px 12px;border-radius:10px;background:var(--kitab-bg);color:var(--kitab-ink);border:1px solid var(--kitab-border)">${r.arabic}</p>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--ink-muted)">${r.translation_id}</p>
+      <a class="f-link" href="https://app.turath.io/book/${r.book_id}?page=${r.page}" target="_blank" rel="noopener">Buka Sumber Asli di Turath.io &nearr;</a>
+    </div>
+  `).join('');
+}
+
+function openTurathDrawer(query = '') {
+  document.getElementById('td-query').value = query;
+  runQuickTurath(query);
+  tdDrawer.classList.add('is-open');
+}
+document.getElementById('open-turath-drawer').addEventListener('click', () => openTurathDrawer(getActiveSegment(currentTime).turath_query));
+document.getElementById('td-close').addEventListener('click', () => tdDrawer.classList.remove('is-open'));
+tdDrawer.addEventListener('click', e => { if (e.target === tdDrawer) tdDrawer.classList.remove('is-open'); });
+document.getElementById('td-search-btn').addEventListener('click', () => runQuickTurath(document.getElementById('td-query').value));
+
+// Resizable Split Dividers (Desktop)
+const shell = document.getElementById('ws-shell');
+const leftCol = document.getElementById('ws-left-col');
+let draggingV = false, draggingH = false;
+document.getElementById('drag-v').addEventListener('mousedown', () => { draggingV = true; });
+document.getElementById('drag-h').addEventListener('mousedown', () => { draggingH = true; });
+window.addEventListener('mouseup', () => { draggingV = false; draggingH = false; });
+window.addEventListener('mousemove', e => {
+  if (draggingV) {
+    const pct = Math.max(30, Math.min(68, (e.clientX / window.innerWidth) * 100));
+    shell.style.setProperty('--ws-left', `${pct.toFixed(1)}%`);
+  }
+  if (draggingH) {
+    const r = leftCol.getBoundingClientRect();
+    const pct = Math.max(28, Math.min(68, ((e.clientY - r.top) / r.height) * 100));
+    leftCol.style.setProperty('--ws-top', `${pct.toFixed(1)}%`);
+  }
+});
+
+// Mobile Tabs
+function setMobTab(tab) {
+  document.querySelectorAll('#mob-tabs .f-tab').forEach(b => b.classList.toggle('is-active', b.dataset.mob === tab));
+  const isMob = window.innerWidth <= 960;
+  document.getElementById('panel-video').dataset.mobHidden = isMob && tab !== 'video' ? 'true' : 'false';
+  document.getElementById('panel-pdf').dataset.mobHidden = isMob && tab !== 'pdf' ? 'true' : 'false';
+  document.getElementById('panel-mindmap').dataset.mobHidden = isMob && tab !== 'mindmap' ? 'true' : 'false';
+}
+document.querySelectorAll('#mob-tabs .f-tab').forEach(b => b.addEventListener('click', () => setMobTab(b.dataset.mob)));
+window.addEventListener('resize', () => setMobTab(document.querySelector('#mob-tabs .is-active')?.dataset.mob || 'video'));
+
+// Desktop Focus Layout Presets (3 Panel | Video + Kitab | Fokus Kitab)
+document.getElementById('ws-layout-tabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-layout-mode]');
+  if (!btn) return;
+  const mode = btn.dataset.layoutMode;
+  document.querySelectorAll('#ws-layout-tabs .f-tab').forEach(b => b.classList.toggle('is-active', b === btn));
+  if (mode === '3panel') delete shell.dataset.layout;
+  else shell.dataset.layout = mode;
+});
+
+// Unified Mind Map Export Dropdown
+const mmExportMenu = document.getElementById('mm-export-menu');
+const mmExportTrigger = document.getElementById('mm-export-trigger');
+mmExportTrigger.addEventListener('click', e => {
+  e.stopPropagation();
+  const nextHidden = !mmExportMenu.classList.contains('is-hidden');
+  mmExportMenu.classList.toggle('is-hidden', nextHidden);
+  mmExportTrigger.setAttribute('aria-expanded', String(!nextHidden));
+});
+document.addEventListener('click', () => {
+  mmExportMenu.classList.add('is-hidden');
+  mmExportTrigger.setAttribute('aria-expanded', 'false');
+});
+
+// Mark Lesson Complete (LMS Feature -> updates progress to 100% + auto-issues certificate!)
+document.getElementById('btn-complete-lesson').addEventListener('click', async e => {
+  const btn = e.currentTarget;
+  btn.classList.add('is-loading');
+  btn.disabled = true;
+  const res = await api.completeLesson(currentLessonId);
+  btn.classList.remove('is-loading');
+  btn.disabled = false;
+  if (res.ok) {
+    btn.classList.remove('f-btn--secondary');
+    btn.style.color = 'var(--status-success)';
+    btn.style.borderColor = 'var(--status-success)';
+    showToast(res.data?.certificate_no
+      ? `Sesi tuntas 100%! E-Sertifikat ${res.data.certificate_no} siap di Dasbor.`
+      : 'Sesi ditandai selesai (100%).');
+  } else {
+    showToast(res.error || 'Sesi ditandai selesai secara lokal.');
+  }
+});
+
+// Personal Study Notes Drawer (CRUD via /api/notes)
+const notesDrawer = document.getElementById('notes-drawer');
+async function loadLessonNotes() {
+  const res = await api.getNotes(currentLessonId);
+  const listEl = document.getElementById('nd-list');
+  const rows = res.ok && Array.isArray(res.data?.notes) ? res.data.notes : [];
+  listEl.innerHTML = rows.map(n => `
+    <div class="ws-note-row">
+      <div>
+        <p>${escapeHtml(n.content)}</p>
+        <small>Menit ${formatTime(n.timestamp_sec)} · ${escapeHtml((n.created_at || '').slice(0, 10))}</small>
+      </div>
+      <button class="f-icon-btn f-icon-btn--ghost" type="button" data-ws-del-note="${escapeHtml(n.id)}" aria-label="Hapus catatan">${iconSvg('trash', 14)}</button>
+    </div>
+  `).join('') || '<div class="app-empty">Belum ada catatan pada sesi ini.</div>';
+}
+document.getElementById('open-notes-drawer').addEventListener('click', () => {
+  document.getElementById('note-ts-preview').textContent = `Penanda waktu: ${formatTime(currentTime)}`;
+  notesDrawer.classList.add('is-open');
+  loadLessonNotes();
+});
+document.getElementById('nd-close').addEventListener('click', () => notesDrawer.classList.remove('is-open'));
+notesDrawer.addEventListener('click', e => { if (e.target === notesDrawer) notesDrawer.classList.remove('is-open'); });
+document.getElementById('note-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const content = document.getElementById('note-input').value.trim();
+  if (!content) return;
+  const btn = document.getElementById('note-submit-btn');
+  btn.classList.add('is-loading');
+  btn.disabled = true;
+  const res = await api.createNote({
+    lesson_id: currentLessonId,
+    segment_id: getActiveSegment(currentTime)?.segment_id || '',
+    timestamp_sec: currentTime,
+    content
+  });
+  btn.classList.remove('is-loading');
+  btn.disabled = false;
+  if (res.ok) {
+    document.getElementById('note-input').value = '';
+    await loadLessonNotes();
+    showToast('Catatan faidah tersimpan.');
+  } else showToast(res.error || 'Gagal menyimpan catatan.');
+});
+document.getElementById('nd-list').addEventListener('click', async e => {
+  const del = e.target.closest('[data-ws-del-note]');
+  if (!del) return;
+  await api.deleteNote(del.dataset.wsDelNote);
+  await loadLessonNotes();
+  showToast('Catatan dihapus.');
+});
+
+// Instant Keyboard Shortcuts (Zero Animation per Emil Kowalski principle!)
+document.addEventListener('keydown', e => {
+  const tag = (document.activeElement?.tagName || '').toLowerCase();
+  if (tag === 'input' || tag === 'textarea' || tag === 'select' || document.querySelector('.f-backdrop.is-open')) return;
+  if (e.code === 'Space') { e.preventDefault(); document.getElementById('btn-play')?.click(); }
+  else if (e.key === 'j' || e.key === 'J') { seekTo(Math.max(0, currentTime - 10)); }
+  else if (e.key === 'l' || e.key === 'L') { seekTo(Math.min(lesson.video.duration_sec, currentTime + 10)); }
+  else if (e.key === 'b' || e.key === 'B') { document.getElementById('btn-bookmark')?.click(); }
+  else if (e.key === '[') { document.getElementById('font-dec')?.click(); }
+  else if (e.key === ']') { document.getElementById('font-inc')?.click(); }
+});
+
+hydrateIcons();
+
+// Init + Hydrate Live Lessons List & Selected Lesson from Backend SQLite
+const harakatBtn = document.getElementById('toggle-harakat');
+if (harakatBtn) {
+  harakatBtn.textContent = `Harakat: ${showHarakat ? 'ON' : 'OFF'}`;
+  harakatBtn.addEventListener('click', () => {
+    showHarakat = !showHarakat;
+    harakatBtn.textContent = `Harakat: ${showHarakat ? 'ON' : 'OFF'}`;
+    renderPDF();
+  });
+}
+
+// Stitch Floating Reader Action Pill & Return-to-Ustadz Pill
+document.getElementById('pill-translate')?.addEventListener('click', () => {
+  const seg = getActiveSegment(currentTime);
+  selectedSegId = selectedSegId === seg.segment_id ? null : seg.segment_id;
+  renderPDF();
+});
+document.getElementById('pill-ibarat')?.addEventListener('click', () => {
+  openTurathDrawer(getActiveSegment(currentTime).turath_query);
+});
+document.getElementById('pill-save')?.addEventListener('click', () => {
+  document.getElementById('btn-bookmark')?.click();
+});
+
+const returnUstadzBtn = document.getElementById('btn-return-ustadz');
+const pdfScrollBody = document.getElementById('pdf-scroll-body');
+pdfScrollBody?.addEventListener('scroll', () => {
+  const activeEl = document.getElementById(`pdf-${getActiveSegment(currentTime).segment_id}`);
+  if (!activeEl || !returnUstadzBtn) return;
+  const r = activeEl.getBoundingClientRect();
+  const offscreen = r.bottom < 80 || r.top > window.innerHeight - 60;
+  returnUstadzBtn.classList.toggle('is-shown', offscreen);
+});
+returnUstadzBtn?.addEventListener('click', () => {
+  autoFollow = true;
+  const afBtn = document.getElementById('toggle-autofollow');
+  if (afBtn) afBtn.textContent = 'Auto-Sync: ON';
+  const activeEl = document.getElementById(`pdf-${getActiveSegment(currentTime).segment_id}`);
+  activeEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  returnUstadzBtn.classList.remove('is-shown');
+});
+
+// Handle 4th mobile tab ("Catatan") opening Personal Notes Drawer
+document.getElementById('mob-tabs')?.addEventListener('click', e => {
+  const btn = e.target.closest('[data-mob="notes"]');
+  if (!btn) return;
+  document.getElementById('open-notes-drawer')?.click();
+});
+
+document.getElementById('lesson-select').value = currentLessonId;
+document.getElementById('mm-style').value = mmStyle;
+document.getElementById('mm-palette').value = mmPaletteKey;
+renderChapters();
+seekTo(currentTime, false);
+mountYouTubeForLesson();
+setMobTab('video');
+
+(async () => {
+  // Smart back destination: logged-in users return to Kelas Saya; guests return to referrer or Beranda
+  const backLink = document.getElementById('ws-back-link');
+  const curUser = await fetchCurrentUser();
+  if (backLink) {
+    if (curUser) {
+      backLink.href = 'kelas-saya.html';
+      backLink.title = 'Kembali ke Kelas Saya';
+    } else if (document.referrer && document.referrer.startsWith(location.origin) && !document.referrer.includes('belajar.html')) {
+      backLink.href = document.referrer;
+    } else {
+      backLink.href = 'index.html';
+      backLink.title = 'Kembali ke Beranda';
+    }
+  }
+  const listRes = await api.getLessons();
+  if (listRes.ok && listRes.data?.lessons?.length) {
+    const sel = document.getElementById('lesson-select');
+    const existing = new Set([...sel.options].map(o => o.value));
+    for (const l of listRes.data.lessons) {
+      if (!existing.has(l.id)) {
+        const opt = document.createElement('option');
+        opt.value = l.id;
+        opt.textContent = l.title;
+        sel.appendChild(opt);
+      }
+    }
+    if (urlLesson && [...sel.options].some(o => o.value === urlLesson)) {
+      currentLessonId = urlLesson;
+      sel.value = urlLesson;
+    }
+  }
+  await loadLessonFromServer(currentLessonId);
+})();
+</script>
+</body>
+</html>

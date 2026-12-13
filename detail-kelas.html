@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detail Kelas Kajian — Akademi Taufiqul Mubtadiin</title>
+<meta name="description" content="Silabus lengkap, fasilitas belajar, pratinjau ruang belajar sinkron, dan pendaftaran kelas kitab kuning Akademi Taufiqul Mubtadiin.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+<style>
+  .dk-main { padding: 28px 0 90px; }
+  .dk-crumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--ink-muted);
+    margin-bottom: 20px;
+  }
+  .dk-crumb a:hover { color: var(--brand-gold); }
+  .dk-crumb strong { color: var(--ink); font-weight: 600; }
+
+  .dk-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+    gap: 28px;
+    align-items: start;
+  }
+  .dk-left { display: grid; gap: 24px; }
+  .dk-title {
+    margin: 10px 0 12px;
+    font-family: var(--font-serif);
+    font-size: clamp(28px, 3.8vw, 44px);
+    font-weight: 500;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .dk-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    margin-top: 14px;
+  }
+  .dk-meta-row span { display: inline-flex; align-items: center; gap: 6px; }
+
+  .dk-highlights {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+  .dk-hl-card {
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: 15px;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+  }
+  .dk-hl-card h3 { margin: 2px 0 0; font-size: 14.5px; font-weight: 600; }
+  .dk-hl-card p { margin: 0; font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
+
+  /* Syllabus Accordion */
+  .syl-list { display: grid; gap: 10px; }
+  .syl-item {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .syl-item.is-open { border-color: var(--hairline-gold); }
+  .syl-head {
+    width: 100%;
+    padding: 15px 18px;
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: left;
+    font-size: 14.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .syl-body {
+    display: none;
+    border-top: 1px solid var(--hairline-soft);
+  }
+  .syl-item.is-open .syl-body { display: grid; }
+  .syl-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--hairline-soft);
+    font-size: 13.5px;
+    color: var(--ink-secondary);
+  }
+  .syl-row:last-child { border-bottom: 0; }
+  .syl-row a { color: var(--ink); font-weight: 500; }
+  .syl-row a:hover { color: var(--brand-gold); }
+
+  /* Ustadz & Reviews */
+  .ustadz-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .ustadz-avatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 14px;
+    flex: none;
+    background: var(--semantic-gold-bg);
+    border: 1px solid var(--hairline-gold);
+    color: var(--brand-gold);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+  }
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .review-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: 18px;
+    display: grid;
+    gap: 10px;
+  }
+  .review-stars { color: var(--brand-gold); letter-spacing: 2px; font-size: 13px; }
+
+  /* Sticky Right Purchase Sidebar */
+  .dk-sidebar {
+    position: sticky;
+    top: 78px;
+    background: var(--surface-1);
+    border: 1px solid var(--hairline-gold);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-bezel);
+  }
+  .dk-sidebar__cover {
+    padding: 22px 18px;
+    background: radial-gradient(75% 70% at 50% 25%, rgba(229, 181, 87, 0.16), transparent 72%), linear-gradient(160deg, #1b1812 0%, #0d0d0f 100%);
+    display: flex;
+    justify-content: center;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .dk-sidebar__cover img {
+    height: 200px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.65));
+  }
+  .dk-sidebar__body { padding: 20px; display: grid; gap: 14px; }
+  .dk-price-row { display: flex; align-items: baseline; gap: 10px; }
+  .dk-price-main {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .dk-price-strike {
+    font-size: 14px;
+    color: var(--ink-subtle);
+    text-decoration: line-through;
+  }
+  .dk-countdown {
+    padding: 13px 14px;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    border: 1px solid var(--hairline-gold);
+    display: grid;
+    gap: 9px;
+  }
+  .dk-countdown__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .dk-countdown__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .dk-cd-cell {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: 9px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+  .dk-cd-cell strong {
+    display: block;
+    font-variant-numeric: tabular-nums;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--brand-gold);
+  }
+  .dk-cd-cell span {
+    display: block;
+    font-size: 10px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+  .dk-facility-list {
+    list-style: none;
+    margin: 0;
+    padding: 14px 0 0;
+    border-top: 1px solid var(--hairline-soft);
+    display: grid;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--ink-secondary);
+  }
+  .dk-facility-list li { display: flex; align-items: center; gap: 9px; }
+
+  /* Mobile Sticky Bottom CTA */
+  .dk-mobile-bar {
+    display: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 48;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--hairline-gold);
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media (max-width: 960px) {
+    .dk-grid { grid-template-columns: 1fr; }
+    .dk-sidebar { position: static; }
+    .dk-highlights { grid-template-columns: 1fr; }
+    .review-grid { grid-template-columns: 1fr; }
+    .dk-mobile-bar { display: flex; }
+  }
+</style>
+</head>
+<body>
+  <div id="atm-public-header"></div>
+
+  <main class="f-wrap dk-main">
+    <nav class="dk-crumb" aria-label="Breadcrumb">
+      <a href="index.html">Beranda</a>
+      <span>&rsaquo;</span>
+      <a href="katalog.html">Kelas</a>
+      <span>&rsaquo;</span>
+      <a id="dk-crumb-track" href="katalog.html">Kurikulum</a>
+      <span>&rsaquo;</span>
+      <strong id="dk-crumb-title">Memuat...</strong>
+    </nav>
+
+    <div class="dk-grid">
+      <!-- LEFT COLUMN -->
+      <div class="dk-left">
+        <section>
+          <span class="f-badge f-badge--gold" id="dk-track-badge">Kurikulum</span>
+          <h1 class="dk-title" id="dk-title">Memuat Program Kajian...</h1>
+          <p class="ar-text" id="dk-ar-title" style="margin:0 0 10px;font-size:24px;color:var(--brand-gold);text-align:left;direction:rtl"></p>
+          <p class="f-subhead" id="dk-synopsis"></p>
+          <div class="dk-meta-row" id="dk-meta-row"></div>
+        </section>
+
+        <!-- Tentang Kelas Ini -->
+        <section class="f-card">
+          <h2 style="margin:0 0 10px;font-family:var(--font-serif);font-size:24px;font-weight:500">Tentang Kelas Ini</h2>
+          <p id="dk-about-copy" style="margin:0;color:var(--ink-secondary);line-height:1.68;font-size:14.5px"></p>
+          <div class="dk-highlights">
+            <div class="dk-hl-card">
+              <span style="color:var(--brand-gold)" data-icon="book-open" data-icon-size="18"></span>
+              <h3>Bacaan Ibarat</h3>
+              <p>Pembacaan teks Arab berharakat beserta uraian mufradat dan kaidah kunci.</p>
+            </div>
+            <div class="dk-hl-card">
+              <span style="color:var(--brand-gold)" data-icon="sparkles" data-icon-size="18"></span>
+              <h3>Syarah &amp; Terjemah</h3>
+              <p>Terjemah otomatis tersimpan per paragraf yang selaras dengan syarah ustadz.</p>
+            </div>
+            <div class="dk-hl-card">
+              <span style="color:var(--brand-gold)" data-icon="layers" data-icon-size="18"></span>
+              <h3>Mind Map Bab</h3>
+              <p>Peta konsep Tasyjir otomatis 5 gaya layout yang dapat diunduh PNG/SVG/PDF.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Silabus & Kurikulum -->
+        <section>
+          <div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px">
+            <h2 style="margin:0;font-family:var(--font-serif);font-size:24px;font-weight:500">Silabus &amp; Kurikulum</h2>
+            <span class="f-caption" id="dk-syl-summary"></span>
+          </div>
+          <div class="syl-list" id="dk-syl-list"></div>
+        </section>
+
+        <!-- Profil Pengajar -->
+        <section class="f-card">
+          <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-size:24px;font-weight:500">Profil Pengajar &amp; Muallif</h2>
+          <div class="ustadz-box">
+            <div class="ustadz-avatar" style="width:72px;height:72px;overflow:hidden">
+              <img src="shared/ustadz-setyo-nugroho.webp" alt="Ust. Muhammad Setyo Nugroho, Lc., M.H." style="width:100%;height:100%;object-fit:cover;object-position:center 18%;display:block">
+            </div>
+            <div>
+              <h3 style="margin:0 0 3px;font-size:17px">Ust. Muhammad Setyo Nugroho, Lc., M.H.</h3>
+              <span style="font-size:13px;color:var(--brand-gold);font-weight:600;display:block;margin-bottom:4px">Pengasuh Akademi Taufiqul Mubtadiin</span>
+              <span style="font-size:12.5px;color:var(--ink-muted);display:block;margin-bottom:8px" id="dk-author-sub"></span>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);line-height:1.6">
+                Disampaikan dengan metode talaqqi kitab kuning bersanad yang memadukan ketelitian gramatika Arab, pemahaman istilah fikih/akidah klasik, serta aplikasi kontekstual keseharian peserta.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Ulasan Peserta -->
+        <section id="dk-reviews-section">
+          <h2 style="margin:0 0 14px;font-family:var(--font-serif);font-size:24px;font-weight:500">Ulasan Peserta</h2>
+          <div class="review-grid">
+            <article class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);line-height:1.6">“Penjelasan runtut, PDF Arab otomatis mengikuti menit video, dan Mind Map Tasyjirnya sangat membantu untuk muraja'ah sebelum sesi berikutnya.”</p>
+              <strong style="font-size:13px">Muhammad Ridwan — Peserta Angkatan Ta'sis</strong>
+            </article>
+            <article class="review-card">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);line-height:1.6">“Fitur cek ibarat langsung ke Turath.io memudahkan verifikasi rujukan kitab. Sangat direkomendasikan bagi penuntut ilmu pemula hingga lanjutan.”</p>
+              <strong style="font-size:13px">Siti Aminah — Mahasiswi Syariah</strong>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- RIGHT STICKY SIDEBAR -->
+      <aside class="dk-sidebar">
+        <div class="dk-sidebar__cover">
+          <img id="dk-cover" src="shared/kitab-covers/khataman-risalah-jamiah.png" alt="Cover Kitab">
+        </div>
+        <div class="dk-sidebar__body">
+          <div>
+            <div class="dk-price-row">
+              <span class="dk-price-main" id="dk-price">Rp 49.000</span>
+              <span class="dk-price-strike" id="dk-orig-price" hidden>Rp 70.000</span>
+            </div>
+            <span class="f-badge f-badge--gold" id="dk-save-badge" style="margin-top:6px" hidden>Hemat 30%</span>
+            <p class="f-caption" style="margin:8px 0 0">Akses selamanya ke seluruh rekaman video, PDF Arab, &amp; pembaruan materi.</p>
+          </div>
+
+          <div class="dk-countdown" id="dk-countdown-box" hidden aria-label="Hitung mundur 1 Ramadhan">
+            <div class="dk-countdown__head">
+              <span>Hitung Mundur 1 Ramadhan</span>
+              <span style="color:var(--brand-gold)">9 Feb 2027 · 15.40 WIB</span>
+            </div>
+            <div class="dk-countdown__grid">
+              <div class="dk-cd-cell"><strong id="dk-cd-d">00</strong><span>Hari</span></div>
+              <div class="dk-cd-cell"><strong id="dk-cd-h">00</strong><span>Jam</span></div>
+              <div class="dk-cd-cell"><strong id="dk-cd-m">00</strong><span>Menit</span></div>
+              <div class="dk-cd-cell"><strong id="dk-cd-s">00</strong><span>Detik</span></div>
+            </div>
+          </div>
+
+          <button type="button" class="f-btn f-btn--primary" id="dk-cta-register" style="width:100%">
+            <span>Daftar &amp; Bayar Sekarang</span>
+            <span data-icon="arrow-right" data-icon-size="15"></span>
+          </button>
+          <a class="f-btn f-btn--secondary" id="dk-cta-preview" href="belajar.html" style="width:100%">
+            <span data-icon="play-circle" data-icon-size="15"></span>
+            <span>Coba Pratinjau Gratis</span>
+          </a>
+
+          <ul class="dk-facility-list" id="dk-facilities"></ul>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div class="dk-mobile-bar">
+    <div>
+      <span class="f-caption" style="display:block;font-size:11px">Biaya Kelas</span>
+      <strong class="f-num" id="dk-mobile-price" style="font-size:17px;color:var(--brand-gold)">Rp 49.000</strong>
+    </div>
+    <button type="button" class="f-btn f-btn--primary" id="dk-mobile-register">Daftar Kelas</button>
+  </div>
+
+  <div id="atm-public-footer"></div>
+
+  <script type="module">
+    import { api, escapeHtml } from './shared/api.js';
+    import { EXTERNAL_CHECKOUT_LINKS, PROGRAMS, formatRupiah } from './shared/data.js';
+    import { iconSvg, hydrateIcons } from './shared/icons.js';
+    import { mountPublicHeader, mountPublicFooter } from './shared/shell.js';
+    import { openCheckoutDrawer } from './shared/checkout-drawer.js';
+    import { initMotion } from './shared/motion.js';
+
+    function buildSyllabusChapters(prog) {
+      const total = Number(prog.sessions || prog.sessions_count || 6);
+      const half = Math.max(2, Math.ceil(total / 2));
+      const lessonUrl = `belajar.html?lesson=${encodeURIComponent(prog.lessonId || prog.lesson_id || 'lsn_risalah_jamiah_01')}`;
+      return [
+        {
+          title: `Bab 1: Muqaddimah, Biografi Muallif & Pokok Pembahasan (${half} Sesi)`,
+          count: `${half} Sesi`,
+          sessions: [
+            { title: `1. Pengantar Kitab ${prog.title} & Manhaj Belajar`, duration: '24:15', preview: true, url: lessonUrl },
+            { title: `2. Pemetaan Istilah Kunci & Pembacaan Matan Arab`, duration: '31:40', preview: true, url: lessonUrl },
+            ...Array.from({ length: Math.max(0, half - 2) }, (_, i) => ({
+              title: `${i + 3}. Pendalaman Pasal Utama & Faidah Syarah (Bag. ${i + 1})`,
+              duration: '36:20',
+              preview: false
+            }))
+          ]
+        },
+        {
+          title: `Bab 2: Penerapan Hukum, Muraja'ah & Tasyjir Khataman (${Math.max(1, total - half)} Sesi)`,
+          count: `${Math.max(1, total - half)} Sesi`,
+          sessions: Array.from({ length: Math.max(1, total - half) }, (_, i) => ({
+            title: `${half + i + 1}. Studi Kasus, Tanya Jawab & Kesimpulan Mind Map`,
+            duration: '40:10',
+            preview: false
+          }))
+        }
+      ];
+    }
+
+    function renderProgram(prog) {
+      document.title = `${prog.title} — Akademi Taufiqul Mubtadiin`;
+      const trackLabel = prog.trackLabel || prog.track_label || 'Kajian';
+      const sessions = prog.sessions || prog.sessions_count || 6;
+      const cover = prog.coverImage || prog.cover_image || 'shared/kitab-covers/khataman-risalah-jamiah.png';
+      const lessonId = prog.lessonId || prog.lesson_id || 'lsn_risalah_jamiah_01';
+
+      document.getElementById('dk-crumb-track').textContent = trackLabel;
+      document.getElementById('dk-crumb-track').href = `katalog.html?track=${encodeURIComponent(prog.track || prog.curriculum_track || 'all')}`;
+      document.getElementById('dk-crumb-title').textContent = prog.title;
+      document.getElementById('dk-track-badge').textContent = `${trackLabel} · ${prog.status || 'Aktif'}`;
+      document.getElementById('dk-title').textContent = prog.title;
+      document.getElementById('dk-ar-title').textContent = prog.arabicTitle || prog.arabic_title || '';
+      document.getElementById('dk-synopsis').textContent = prog.synopsis || '';
+      document.getElementById('dk-about-copy').textContent =
+        `${prog.title} karya ${prog.author} disajikan secara terstruktur dalam ${sessions} pertemuan (${prog.formatDetail || prog.format_detail || prog.format}). Peserta memperoleh ruang belajar 3-panel yang menyinkronkan rekaman kajian, naskah PDF kitab Arab, terjemah otomatis, dan peta konsep Tasyjir.`;
+      document.getElementById('dk-author-sub').textContent = `Muallif Kitab: ${prog.author}`;
+
+      const isRisalah = prog.slug === 'khataman-risalah-jamiah' || prog.id === 'prg_risalah_jamiah';
+      const learnersCount = Number(prog.quotaFilled || prog.quota_filled || 120);
+      document.getElementById('dk-meta-row').innerHTML = `
+        ${isRisalah ? '' : `<span>${iconSvg('sparkles', 14)} <strong style="color:var(--ink)">4.9</strong> · Terverifikasi</span>`}
+        <span>${iconSvg('users', 14)} ${learnersCount}+ Peserta Terdaftar</span>
+        <span>${iconSvg('video', 14)} ${escapeHtml(String(sessions))} Sesi Kajian</span>
+        <span>${iconSvg('clock', 14)} ${escapeHtml(prog.schedule || prog.format || 'Akses Selamanya')}</span>
+      `;
+
+      const reviewsSection = document.getElementById('dk-reviews-section');
+      if (reviewsSection) reviewsSection.hidden = isRisalah;
+
+      const cdBox = document.getElementById('dk-countdown-box');
+      if (cdBox) {
+        cdBox.hidden = !isRisalah;
+        if (isRisalah && !window.__dkCdStarted) {
+          window.__dkCdStarted = true;
+          const startMs = new Date('2027-02-09T15:40:00+07:00').getTime();
+          const tick = () => {
+            const diff = Math.max(0, Math.floor((startMs - Date.now()) / 1000));
+            document.getElementById('dk-cd-d').textContent = String(Math.floor(diff / 86400)).padStart(2, '0');
+            document.getElementById('dk-cd-h').textContent = String(Math.floor((diff % 86400) / 3600)).padStart(2, '0');
+            document.getElementById('dk-cd-m').textContent = String(Math.floor((diff % 3600) / 60)).padStart(2, '0');
+            document.getElementById('dk-cd-s').textContent = String(diff % 60).padStart(2, '0');
+          };
+          tick();
+          setInterval(tick, 1000);
+        }
+      }
+
+      document.getElementById('dk-cover').src = cover;
+      document.getElementById('dk-cover').alt = prog.title;
+      document.getElementById('dk-price').textContent = formatRupiah(prog.price);
+      document.getElementById('dk-mobile-price').textContent = formatRupiah(prog.price);
+
+      const orig = prog.originalPrice || prog.original_price || (isRisalah ? 70000 : null);
+      if (orig && orig > prog.price) {
+        const pct = Math.round(((orig - prog.price) / orig) * 100);
+        const strikeEl = document.getElementById('dk-orig-price');
+        strikeEl.textContent = formatRupiah(orig);
+        strikeEl.hidden = false;
+        const saveEl = document.getElementById('dk-save-badge');
+        saveEl.textContent = `Hemat ${pct}%`;
+        saveEl.hidden = false;
+      }
+
+      document.getElementById('dk-cta-preview').href = `belajar.html?lesson=${encodeURIComponent(lessonId)}`;
+
+      document.getElementById('dk-facilities').innerHTML = [
+        `${sessions} Sesi Video HD & Audio Jernih`,
+        'PDF Kitab Arab Sinkron & Terjemah Otomatis',
+        'Mind Map Tasyjir 5 Gaya (Unduh PNG/SVG/PDF)',
+        'Akses Pencari Ibaroh & Grup WA Kelas',
+        'E-Sertifikat Syahadah Khataman Kitab'
+      ].map(f => `<li><span style="color:var(--brand-gold)">${iconSvg('check-circle', 15)}</span><span>${escapeHtml(f)}</span></li>`).join('');
+
+      const chapters = buildSyllabusChapters(prog);
+      document.getElementById('dk-syl-summary').textContent = `${chapters.length} Bab · ${sessions} Sesi Kajian`;
+      const sylList = document.getElementById('dk-syl-list');
+      sylList.innerHTML = chapters.map((ch, idx) => `
+        <div class="syl-item ${idx === 0 ? 'is-open' : ''}">
+          <button type="button" class="syl-head">
+            <span>${escapeHtml(ch.title)}</span>
+            <span style="display:inline-flex;align-items:center;gap:8px;color:var(--brand-gold);font-size:12.5px">
+              ${escapeHtml(ch.count)} ${iconSvg('chevron-down', 15)}
+            </span>
+          </button>
+          <div class="syl-body">
+            ${ch.sessions.map(s => `
+              <div class="syl-row">
+                <div style="display:flex;align-items:center;gap:10px">
+                  <span style="color:${s.preview ? 'var(--brand-gold)' : 'var(--ink-subtle)'}">${iconSvg(s.preview ? 'play-circle' : 'shield', 15)}</span>
+                  ${s.preview ? `<a href="${s.url}">${escapeHtml(s.title)}</a>` : `<span>${escapeHtml(s.title)}</span>`}
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex:none">
+                  ${s.preview ? `<a class="f-badge f-badge--gold" href="${s.url}">Pratinjau</a>` : ''}
+                  <span class="f-caption f-num">${escapeHtml(s.duration)}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      sylList.querySelectorAll('.syl-head').forEach(btn => {
+        btn.addEventListener('click', () => btn.closest('.syl-item')?.classList.toggle('is-open'));
+      });
+
+      const triggerCheckout = () => {
+        if (isRisalah && EXTERNAL_CHECKOUT_LINKS?.risalahJamiah) {
+          window.open(EXTERNAL_CHECKOUT_LINKS.risalahJamiah, '_blank', 'noopener,noreferrer');
+          return;
+        }
+        openCheckoutDrawer(prog);
+      };
+      document.getElementById('dk-cta-register').onclick = triggerCheckout;
+      document.getElementById('dk-mobile-register').onclick = triggerCheckout;
+    }
+
+    async function boot() {
+      const slug = new URLSearchParams(location.search).get('slug') || 'khataman-risalah-jamiah';
+      await mountPublicHeader({ activeNav: slug === 'khataman-risalah-jamiah' ? 'terbaru' : 'katalog' });
+      mountPublicFooter();
+      hydrateIcons();
+
+      let prog = PROGRAMS.find(p => p.slug === slug || p.id === slug) || PROGRAMS[0];
+      renderProgram(prog);
+      initMotion();
+
+      const res = await api.getPrograms();
+      if (res.ok && Array.isArray(res.data?.programs)) {
+        const live = res.data.programs.find(p => p.slug === slug || p.id === slug);
+        if (live) renderProgram(live);
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>

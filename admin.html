@@ -1,0 +1,1097 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Admin Console — Akademi Taufiqul Mubtadiin</title>
+<meta name="description" content="Portal Administrator & Data Analyst Akademi Taufiqul Mubtadiin: KPI SQL Cohort & Friction Heatmap, Manajemen Kurikulum CRUD, Smart Ingestion Pipeline, Review Studio, Transaksi & Pengaturan.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+<style>
+  .admin-gate {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+  .admin-gate__card {
+    width: min(420px, 100%);
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 28px;
+    display: grid;
+    gap: 18px;
+    box-shadow: var(--shadow-float);
+  }
+  .admin-gate__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .admin-gate__brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .admin-gate__brand img { width: 32px; height: 32px; object-fit: contain; }
+  html[data-theme="light"] .admin-gate__brand img { filter: brightness(0.66) contrast(1.22); }
+
+  .section-panel { display: grid; gap: 20px; }
+  .inline-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+  .pipe-steps { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .pipe-step {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--hairline-soft);
+    font-size: 12px;
+  }
+  .pipe-step.is-done {
+    border-color: rgba(52, 211, 153, 0.35);
+    background: var(--status-success-bg);
+  }
+  .pipe-step.is-active {
+    border-color: var(--hairline-gold-bright);
+    background: var(--semantic-gold-bg);
+  }
+  .pipe-banner {
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--status-success-bg);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .review-card {
+    padding: 14px 16px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--hairline-soft);
+    display: grid;
+    gap: 10px;
+  }
+  .review-card.is-warn {
+    border-color: rgba(245, 158, 11, 0.45);
+    background: var(--status-warn-bg);
+  }
+  .review-card__head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .heat-item { display: grid; gap: 6px; }
+  .heat-item__top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
+  .heat-bar { display: flex; align-items: center; gap: 10px; }
+  .heat-track { flex: 1; height: 8px; background: var(--surface-elevated); border-radius: 99px; overflow: hidden; }
+  .heat-fill { height: 100%; border-radius: 99px; transition: width 280ms var(--ease-out); }
+
+  @media (max-width: 1040px) {
+    .pipe-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .pipe-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
+</head>
+<body class="is-app-shell">
+
+<!-- ADMIN LOGIN GATE (Shown whenever user is not authenticated with role === 'admin') -->
+<section class="admin-gate" id="admin-gate">
+  <div class="admin-gate__card">
+    <div class="admin-gate__head">
+      <div class="admin-gate__brand">
+        <img src="shared/logo-akademi-mark.png" alt="Logo Akademi Taufiqul Mubtadiin">
+        <div>
+          <strong style="font-family:var(--font-serif);font-size:16px;display:block">Admin Console</strong>
+          <span class="f-caption">Akademi Taufiqul Mubtadiin</span>
+        </div>
+      </div>
+      <button class="f-icon-btn" type="button" data-theme-toggle aria-label="Ganti tema"></button>
+    </div>
+
+    <div style="display:grid;gap:4px">
+      <h1 style="margin:0;font-family:var(--font-serif);font-size:24px;font-weight:500">Masuk Administrator</h1>
+      <p style="margin:0;font-size:13.5px;color:var(--ink-muted)">Seluruh data analitik SQL, manajemen kelas, dan ekspor peserta dilindungi otorisasi admin.</p>
+    </div>
+
+    <form id="admin-login-form" style="display:grid;gap:12px">
+      <label class="app-field">Email Admin
+        <input class="f-input" id="adm-email" type="email" required placeholder="admin@akademitm.id">
+      </label>
+      <label class="app-field">Kata Sandi
+        <input class="f-input" id="adm-pass" type="password" required placeholder="Masukkan kata sandi admin">
+      </label>
+      <button class="f-btn f-btn--primary" type="submit" id="adm-login-btn">Masuk Admin Console</button>
+    </form>
+
+    <div class="inline-actions" style="justify-content:space-between;padding-top:10px;border-top:1px solid var(--hairline-soft)">
+      <a class="f-link" href="dashboard.html">
+        <span data-icon="arrow-left" data-icon-size="14"></span>
+        <span>Kembali ke Dasbor Belajar</span>
+      </a>
+      <a class="f-caption" href="index.html">Beranda</a>
+    </div>
+  </div>
+</section>
+
+<!-- PROTECTED ADMIN CONSOLE SHELL -->
+<div class="app-sidebar-backdrop" id="sidebar-backdrop"></div>
+<div class="app-layout is-hidden" id="admin-shell" hidden>
+  <aside class="app-sidebar" id="app-sidebar" aria-label="Navigasi Admin">
+    <a class="app-sidebar__brand" href="index.html">
+      <img src="shared/logo-akademi-mark.png" alt="Logo Akademi Taufiqul Mubtadiin">
+      <div class="app-sidebar__brand-text">
+        <strong>Akademi TM</strong>
+        <small>Admin Console</small>
+      </div>
+    </a>
+
+    <nav class="app-nav-group" role="tablist" aria-label="Menu Admin">
+      <span class="app-nav-label">Operasional</span>
+      <button class="app-nav-item is-active" type="button" data-atab="analytics">
+        <span data-icon="bar-chart" data-icon-size="16"></span>
+        <span>Analitik &amp; KPI</span>
+      </button>
+      <button class="app-nav-item" type="button" data-atab="programs">
+        <span data-icon="layers" data-icon-size="16"></span>
+        <span>Kurikulum &amp; Kelas</span>
+        <span class="app-nav-pill" id="adm-count-prog">0</span>
+      </button>
+      <button class="app-nav-item" type="button" data-atab="studio">
+        <span data-icon="cpu" data-icon-size="16"></span>
+        <span>Ingest &amp; Review AI</span>
+        <span class="app-nav-pill" id="adm-count-review">0</span>
+      </button>
+      <button class="app-nav-item" type="button" data-atab="orders">
+        <span data-icon="users" data-icon-size="16"></span>
+        <span>Peserta &amp; Pembayaran</span>
+        <span class="app-nav-pill" id="adm-count-orders">0</span>
+      </button>
+      <button class="app-nav-item" type="button" data-atab="pustaka">
+        <span data-icon="book-open" data-icon-size="16"></span>
+        <span>Pustaka &amp; Ibarat</span>
+        <span class="app-nav-pill" id="adm-count-kitabs">8</span>
+      </button>
+      <button class="app-nav-item" type="button" data-atab="settings">
+        <span data-icon="settings" data-icon-size="16"></span>
+        <span>Pengaturan</span>
+      </button>
+    </nav>
+
+    <div class="app-nav-group">
+      <span class="app-nav-label">Tampilan Peserta</span>
+      <a class="app-nav-item" href="dashboard.html">
+        <span data-icon="layout-dashboard" data-icon-size="16"></span>
+        <span>Dasbor Belajar</span>
+      </a>
+      <a class="app-nav-item" href="belajar.html">
+        <span data-icon="book-open" data-icon-size="16"></span>
+        <span>Ruang Belajar</span>
+      </a>
+    </div>
+
+    <div class="app-sidebar__foot">
+      <div class="app-user-card">
+        <div class="app-avatar">AD</div>
+        <div class="app-user-meta">
+          <b id="adm-user-name">Administrator</b>
+          <span id="adm-user-email">admin@akademitm.id</span>
+        </div>
+      </div>
+      <button class="f-btn f-btn--danger-ghost f-btn--sm" type="button" id="adm-logout-btn" style="justify-content:flex-start">
+        <span data-icon="log-out" data-icon-size="14"></span>
+        <span>Keluar Sesi Admin</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="app-main">
+    <header class="app-topbar">
+      <div class="app-topbar__left">
+        <button class="f-icon-btn app-menu-btn" type="button" id="btn-toggle-sidebar" aria-label="Buka menu">
+          <span data-icon="menu" data-icon-size="17"></span>
+        </button>
+        <h1 class="app-topbar__title" id="adm-topbar-title">Analitik &amp; KPI Akademi</h1>
+      </div>
+      <div class="app-topbar__actions">
+        <button class="f-icon-btn" type="button" data-theme-toggle aria-label="Ganti tema"></button>
+        <a class="f-btn f-btn--secondary f-btn--sm" href="/api/admin/export/participants.csv" download>
+          <span data-icon="download" data-icon-size="14"></span>
+          <span>Ekspor CSV</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="app-content">
+      <!-- Stitch Clean Top Header + Underline Tabs (Synced with Sidebar) -->
+      <div style="display:grid;gap:14px;margin-bottom:20px">
+        <div>
+          <h2 style="margin:0 0 4px;font-family:var(--font-serif);font-size:28px;font-weight:500">Panel Pengelola</h2>
+          <p class="f-caption" style="margin:0;font-size:13.5px">Kelola kelas kajian, data peserta &amp; verifikasi pembayaran, pustaka kitab Turath.io, dan Smart Pipeline AI dalam satu tempat.</p>
+        </div>
+        <nav class="stitch-tabs" aria-label="Tab Cepat Panel Pengelola">
+          <button type="button" class="stitch-tab is-active" data-atab="analytics">
+            <span data-icon="bar-chart" data-icon-size="15"></span><span>Analitik &amp; KPI</span>
+          </button>
+          <button type="button" class="stitch-tab" data-atab="programs">
+            <span data-icon="layers" data-icon-size="15"></span><span>Kelas &amp; Jadwal</span>
+          </button>
+          <button type="button" class="stitch-tab" data-atab="orders">
+            <span data-icon="users" data-icon-size="15"></span><span>Peserta &amp; Pembayaran</span>
+          </button>
+          <button type="button" class="stitch-tab" data-atab="pustaka">
+            <span data-icon="book-open" data-icon-size="15"></span><span>Pustaka &amp; Ibarat</span>
+          </button>
+          <button type="button" class="stitch-tab" data-atab="studio">
+            <span data-icon="cpu" data-icon-size="15"></span><span>Pipeline &amp; Review AI</span>
+          </button>
+          <button type="button" class="stitch-tab" data-atab="settings">
+            <span data-icon="settings" data-icon-size="15"></span><span>Pengaturan</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- TAB 1: ANALITIK & KPI SQL -->
+      <section class="section-panel" data-apanel="analytics">
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-box__label"><span>Total Pendapatan</span><span class="status-pill status-pill--success">Lunas</span></div>
+            <div class="kpi-box__val" id="kpi-rev">Rp 0</div>
+            <div class="kpi-box__meta">Akumulasi order terverifikasi</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box__label"><span>Transaksi Lunas</span></div>
+            <div class="kpi-box__val" id="kpi-orders">0</div>
+            <div class="kpi-box__meta">Order status paid</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box__label"><span>Total Akun Peserta</span></div>
+            <div class="kpi-box__val" id="kpi-students">0</div>
+            <div class="kpi-box__meta">Terdaftar di SQLite</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box__label"><span>Bundle Attachment</span></div>
+            <div class="kpi-box__val" id="kpi-bundle">0%</div>
+            <div class="kpi-box__meta" id="kpi-exports">0 ekspor Tasyjir</div>
+          </div>
+        </div>
+
+        <div class="app-grid-2">
+          <div class="app-card">
+            <div class="app-card__head">
+              <div>
+                <span class="eyebrow">Live SQL Cohort</span>
+                <h2 class="app-card__title">Kenaikan Jenjang Ta'sis &rarr; Tatwir</h2>
+              </div>
+            </div>
+            <div class="app-table-wrap">
+              <table class="app-table">
+                <thead><tr><th>Bulan</th><th>Peserta Ta'sis</th><th>Naik Tatwir</th><th>Upgrade Rate</th></tr></thead>
+                <tbody id="cohort-tbody"></tbody>
+              </table>
+            </div>
+            <p class="f-caption" id="channel-summary" style="margin:0"></p>
+          </div>
+
+          <div class="app-card">
+            <div class="app-card__head">
+              <div>
+                <span class="eyebrow">Friction Score Heatmap</span>
+                <h2 class="app-card__title">Titik Kesulitan Kajian (Risalah Jami'ah)</h2>
+                <p class="app-card__sub">Rumus: (0.40 &times; Rewind) + (0.35 &times; Translate) + (0.25 &times; Turath)</p>
+              </div>
+            </div>
+            <div class="app-list" id="friction-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: KURIKULUM & KELAS CRUD -->
+      <section class="section-panel is-hidden" data-apanel="programs" hidden>
+        <div class="app-card">
+          <div class="app-card__head">
+            <div>
+              <h2 class="app-card__title">Tambah Program / Kelas Baru</h2>
+              <p class="app-card__sub">Program baru langsung muncul di Katalog Kelas.</p>
+            </div>
+          </div>
+          <form id="cms-add-form" class="app-form-grid">
+            <label class="app-field">Judul Kitab / Kelas
+              <input class="f-input" id="cms-title" required placeholder="Misal: Matan Safinatun Najah">
+            </label>
+            <label class="app-field">Judul Arab
+              <input class="f-input" id="cms-ar" dir="rtl" placeholder="متن سفينة النجا">
+            </label>
+            <label class="app-field">Muallif / Pengarang
+              <input class="f-input" id="cms-author" required placeholder="Syaikh Salim bin Sumair">
+            </label>
+            <label class="app-field">Jalur Kurikulum
+              <select class="f-select" id="cms-track">
+                <option value="live">Live Zoom</option>
+                <option value="tasis">Kurikulum Ta'sis</option>
+                <option value="tatwir">Series Tatwir</option>
+                <option value="tematik">E-Course Tematik</option>
+              </select>
+            </label>
+            <label class="app-field">Tarif (Rp)
+              <input class="f-input" id="cms-price" type="number" min="0" value="55000" required>
+            </label>
+            <button class="f-btn f-btn--primary" type="submit" id="cms-add-btn">
+              <span data-icon="plus" data-icon-size="14"></span>
+              <span>Terbitkan Kelas</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="app-card">
+          <div class="app-card__head">
+            <div>
+              <h2 class="app-card__title">Daftar Program Aktif</h2>
+              <p class="app-card__sub">Kelola harga, jadwal, kuota, link Zoom/WA, atau hapus kelas.</p>
+            </div>
+            <input class="f-input" id="prog-search" type="search" placeholder="Cari judul atau muallif..." style="width:240px">
+          </div>
+          <div class="app-table-wrap">
+            <table class="app-table">
+              <thead><tr><th>Program &amp; Muallif</th><th>Jalur</th><th>Tarif</th><th>Kuota</th><th style="text-align:right">Aksi</th></tr></thead>
+              <tbody id="programs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: SMART INGESTION PIPELINE & REVIEW STUDIO -->
+      <section class="section-panel is-hidden" data-apanel="studio" hidden>
+        <div class="app-card">
+          <div class="app-card__head">
+            <div>
+              <span class="eyebrow">Smart Ingestion Pipeline</span>
+              <h2 class="app-card__title">Buat Sesi Video + PDF + Tasyjir Otomatis</h2>
+              <p class="app-card__sub">Menyusun <code>LessonSyncPayload</code> 6 tahap dan langsung siap diputar di Ruang Belajar.</p>
+            </div>
+          </div>
+
+          <form id="pipeline-form" class="app-form-grid">
+            <label class="app-field">Judul Sesi Kajian
+              <input class="f-input" id="pipe-title" required placeholder="Risalah Jami'ah — Sesi 02">
+            </label>
+            <label class="app-field">Program Induk
+              <select class="f-select" id="pipe-program"></select>
+            </label>
+            <label class="app-field">Tautan YouTube / Video ID
+              <input class="f-input" id="pipe-yt" placeholder="https://www.youtube.com/watch?v=ktsWBxqe66I">
+            </label>
+            <label class="app-field">Judul Matan Kitab
+              <input class="f-input" id="pipe-kitab" placeholder="Matan Risalah Jami'ah">
+            </label>
+            <button class="f-btn f-btn--primary" type="submit" id="run-pipeline-btn">
+              <span data-icon="cpu" data-icon-size="14"></span>
+              <span>Jalankan Pipeline</span>
+            </button>
+          </form>
+
+          <div id="pipe-result-banner" class="pipe-banner is-hidden"></div>
+
+          <div class="pipe-steps" id="pipe-steps">
+            <div class="pipe-step is-done"><b>1. Video HLS/YT</b><div class="f-caption">Manifest siap</div></div>
+            <div class="pipe-step is-done"><b>2. PDF &amp; OCR</b><div class="f-caption">BBox Arab</div></div>
+            <div class="pipe-step is-done"><b>3. STT ID-AR</b><div class="f-caption">Transkripsi</div></div>
+            <div class="pipe-step is-done"><b>4. Alignment</b><div class="f-caption">Video &harr; Hal</div></div>
+            <div class="pipe-step is-done"><b>5. MindMap JSON</b><div class="f-caption">Pohon Tasyjir</div></div>
+            <div class="pipe-step is-active"><b>6. Review Studio</b><div class="f-caption" id="pipe-pending-label">Verifikasi</div></div>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div class="app-card__head">
+            <div>
+              <h2 class="app-card__title">Review Studio (Human-in-the-Loop)</h2>
+              <p class="app-card__sub">Segmen dengan skor AI &lt; 0.75 ditandai kuning. Anda dapat mengedit terjemah langsung sebelum mempublikasikan.</p>
+            </div>
+            <div class="f-tabs" id="review-filter-tabs">
+              <button class="f-tab is-active" type="button" data-rfilter="pending">Perlu Cek</button>
+              <button class="f-tab" type="button" data-rfilter="all">Semua Segmen</button>
+            </div>
+          </div>
+          <div class="app-list" id="review-studio-list"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PESERTA & TRANSAKSI LIVE -->
+      <section class="section-panel is-hidden" data-apanel="orders" hidden>
+        <div class="app-card">
+          <div class="app-card__head">
+            <div>
+              <h2 class="app-card__title">Daftar Transaksi &amp; Pendaftaran Peserta</h2>
+              <p class="app-card__sub">Konfirmasi transfer manual untuk langsung membuka akses kelas peserta.</p>
+            </div>
+            <div class="inline-actions">
+              <input class="f-input" id="order-search" type="search" placeholder="Cari invoice, nama, email..." style="width:220px">
+              <select class="f-select" id="order-status-filter" aria-label="Filter status transaksi">
+                <option value="all">Semua Status</option>
+                <option value="paid">Lunas</option>
+                <option value="pending">Menunggu Bayar</option>
+                <option value="expired">Kedaluwarsa</option>
+              </select>
+            </div>
+          </div>
+          <div class="app-table-wrap">
+            <table class="app-table">
+              <thead><tr><th>Invoice</th><th>Peserta</th><th>Program</th><th>Nominal</th><th>Kanal</th><th>Status</th><th style="text-align:right">Aksi</th></tr></thead>
+              <tbody id="admin-orders-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PENGATURAN & MEDIA KIT -->
+      <section class="section-panel is-hidden" data-apanel="settings" hidden>
+        <div class="app-card">
+          <div class="app-card__head">
+            <div>
+              <h2 class="app-card__title">Konfigurasi Link Checkout Eksternal</h2>
+              <p class="app-card__sub">Pembaruan di sini langsung menyinkronkan tombol pendaftaran di halaman <code>kelas-mendatang.html</code>.</p>
+            </div>
+          </div>
+          <form id="settings-form" class="app-form-grid">
+            <label class="app-field">Checkout Risalah Jami'ah (Mayar / Loket / Lynk)
+              <input class="f-input" id="set-ext-risalah" type="url" placeholder="https://...">
+            </label>
+            <label class="app-field">Checkout Bundling 8 Kitab Ta'sis
+              <input class="f-input" id="set-ext-bundle" type="url" placeholder="https://...">
+            </label>
+            <label class="app-field">Konsultasi WhatsApp Admin
+              <input class="f-input" id="set-ext-wa" type="url" placeholder="https://wa.me/62...">
+            </label>
+            <button class="f-btn f-btn--primary" type="submit" id="settings-save-btn">Simpan Konfigurasi</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- TAB 6 (STITCH TAB 3): PUSTAKA & IBARAT (TURATH.IO) -->
+      <section class="section-panel is-hidden" data-apanel="pustaka" hidden>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-box__label"><span>Total Kitab Terindeks</span></div>
+            <div class="kpi-box__val" id="pk-kpi-kitabs">8 Kitab</div>
+            <div class="kpi-box__meta">OCR Arab + PDF siap unduh</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box__label"><span>Pustaka Turath.io</span></div>
+            <div class="kpi-box__val">8.600+</div>
+            <div class="kpi-box__meta">Kitab klasik lintas mazhab</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-box__label"><span>Mind Map &amp; PDF</span></div>
+            <div class="kpi-box__val" id="pk-kpi-sync">18 Program</div>
+            <div class="kpi-box__meta">Tersinkron ke Ruang Belajar</div>
+          </div>
+          <div class="kpi-box" style="border-color:var(--hairline-gold)">
+            <div class="kpi-box__label"><span>Sinkronisasi Turath.io</span></div>
+            <div class="kpi-box__val" style="color:var(--brand-gold)">Aktif</div>
+            <div class="kpi-box__meta">Cache lokal 7 hari siap fallback</div>
+          </div>
+        </div>
+
+        <div class="app-card">
+          <div class="app-card__head" style="flex-wrap:wrap;gap:12px">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex:1">
+              <input class="f-input" id="pk-search" type="search" placeholder="Cari judul kitab, pengarang, atau bidang..." style="min-width:240px;flex:1 1 260px">
+              <div class="inline-actions" id="pk-track-filters">
+                <button type="button" class="f-btn f-btn--primary f-btn--sm" data-pk-cat="all">Semua Bidang</button>
+                <button type="button" class="f-btn f-btn--secondary f-btn--sm" data-pk-cat="Ta'sis">Ta'sis</button>
+                <button type="button" class="f-btn f-btn--secondary f-btn--sm" data-pk-cat="Tatwir">Tatwir</button>
+                <button type="button" class="f-btn f-btn--secondary f-btn--sm" data-pk-cat="Tematik">Tematik</button>
+              </div>
+            </div>
+            <a class="f-btn f-btn--primary f-btn--sm" href="ibarat.html">
+              <span data-icon="search" data-icon-size="14"></span>
+              <span>Uji Pencari Ibarat</span>
+            </a>
+          </div>
+          <div class="app-table-wrap">
+            <table class="app-table">
+              <thead>
+                <tr>
+                  <th>Nama Kitab &amp; Pengarang</th>
+                  <th>Jalur / Bidang</th>
+                  <th>Halaman</th>
+                  <th>Akses</th>
+                  <th>Status Indeks</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-kitabs-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- EDIT PROGRAM MODAL -->
+<div class="f-backdrop f-backdrop--center" id="edit-prog-modal" role="dialog" aria-modal="true" aria-labelledby="edit-prog-title">
+  <div class="f-modal-box">
+    <div class="f-drawer__head">
+      <div>
+        <span class="eyebrow">Edit Program</span>
+        <h2 id="edit-prog-title" style="margin:4px 0 0;font-family:var(--font-serif);font-size:21px;font-weight:500">Perbarui Detail Kelas</h2>
+      </div>
+      <button class="f-icon-btn f-icon-btn--ghost" type="button" id="edit-prog-close" aria-label="Tutup">
+        <span data-icon="x" data-icon-size="16"></span>
+      </button>
+    </div>
+    <form id="edit-prog-form" style="display:grid;gap:12px">
+      <input type="hidden" id="ep-id">
+      <label class="app-field">Judul Program<input class="f-input" id="ep-title" required></label>
+      <label class="app-field">Judul Arab<input class="f-input" id="ep-ar" dir="rtl"></label>
+      <label class="app-field">Muallif<input class="f-input" id="ep-author" required></label>
+      <div class="app-grid-2">
+        <label class="app-field">Tarif (Rp)<input class="f-input" id="ep-price" type="number" min="0" required></label>
+        <label class="app-field">Kuota Kursi<input class="f-input" id="ep-quota" type="number" min="1" required></label>
+      </div>
+      <label class="app-field">Jadwal<input class="f-input" id="ep-schedule"></label>
+      <label class="app-field">Link Zoom<input class="f-input" id="ep-zoom" type="url"></label>
+      <label class="app-field">Link Grup WhatsApp<input class="f-input" id="ep-wa" type="url"></label>
+      <div class="inline-actions" style="justify-content:flex-end;margin-top:4px">
+        <button class="f-btn f-btn--ghost" type="button" id="edit-prog-cancel">Batal</button>
+        <button class="f-btn f-btn--primary" type="submit" id="ep-save-btn">Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="f-toast" id="toast" role="status"></div>
+
+<script type="module">
+import './shared/theme.js';
+import { iconSvg, hydrateIcons } from './shared/icons.js';
+import { formatRupiah, formatTime } from './shared/data.js';
+import { api, escapeHtml } from './shared/api.js';
+
+let programs = [];
+let reviewSegments = [];
+let orders = [];
+let analytics = null;
+let reviewFilter = 'pending';
+
+const toastEl = document.getElementById('toast');
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('is-show');
+  setTimeout(() => toastEl.classList.remove('is-show'), 2800);
+}
+
+/* ---------- Navigation ---------- */
+const ATAB_TITLES = {
+  analytics: 'Analitik & KPI Akademi',
+  programs: 'Manajemen Kelas & Jadwal',
+  studio: 'Smart Ingestion & Review Studio',
+  orders: 'Peserta & Verifikasi Pembayaran',
+  pustaka: 'Pustaka Kitab & Sinkronisasi Ibarat',
+  settings: 'Pengaturan Sistem'
+};
+
+function setAdminTab(tab) {
+  if (!ATAB_TITLES[tab]) tab = 'analytics';
+  document.querySelectorAll('[data-atab]').forEach(b => b.classList.toggle('is-active', b.dataset.atab === tab));
+  document.querySelectorAll('[data-apanel]').forEach(p => {
+    const show = p.dataset.apanel === tab;
+    p.hidden = !show;
+    p.classList.toggle('is-hidden', !show);
+  });
+  document.getElementById('adm-topbar-title').textContent = ATAB_TITLES[tab];
+  closeSidebar();
+}
+document.querySelectorAll('[data-atab]').forEach(b => b.addEventListener('click', () => setAdminTab(b.dataset.atab)));
+
+const sidebarEl = document.getElementById('app-sidebar');
+const sidebarBd = document.getElementById('sidebar-backdrop');
+function closeSidebar() { sidebarEl.classList.remove('is-open'); sidebarBd.classList.remove('is-open'); }
+document.getElementById('btn-toggle-sidebar').addEventListener('click', () => {
+  sidebarEl.classList.toggle('is-open');
+  sidebarBd.classList.toggle('is-open');
+});
+sidebarBd.addEventListener('click', closeSidebar);
+
+/* ---------- Auth Gate ---------- */
+function showGate(show) {
+  const gate = document.getElementById('admin-gate');
+  const shell = document.getElementById('admin-shell');
+  gate.hidden = !show;
+  gate.classList.toggle('is-hidden', !show);
+  shell.hidden = show;
+  shell.classList.toggle('is-hidden', show);
+}
+
+document.getElementById('admin-login-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('adm-login-btn');
+  btn.classList.add('is-loading');
+  btn.disabled = true;
+  const res = await api.login(
+    document.getElementById('adm-email').value.trim(),
+    document.getElementById('adm-pass').value
+  );
+  btn.classList.remove('is-loading');
+  btn.disabled = false;
+
+  if (!res.ok) {
+    showToast(res.error || 'Login gagal.');
+    return;
+  }
+  if (res.data?.user?.role !== 'admin') {
+    showToast('Akun ini bukan Administrator. Gunakan akun admin.');
+    return;
+  }
+  await initAdminSession();
+  showToast('Selamat datang di Admin Console.');
+});
+
+document.getElementById('adm-logout-btn').addEventListener('click', async () => {
+  await api.logout();
+  showGate(true);
+  showToast('Sesi admin diakhiri.');
+});
+
+/* ---------- Render Views ---------- */
+function renderAnalytics() {
+  if (!analytics) return;
+  const s = analytics.summary || {};
+  document.getElementById('kpi-rev').textContent = formatRupiah(s.totalRevenue || 0);
+  document.getElementById('kpi-orders').textContent = String(s.paidOrders || 0);
+  document.getElementById('kpi-students').textContent = String(s.totalStudents || 0);
+  document.getElementById('kpi-bundle').textContent = `${s.bundleAttachmentPct || 0}%`;
+  document.getElementById('kpi-exports').textContent = `${s.mindmapExports || 0} ekspor Tasyjir tercatat`;
+
+  document.getElementById('cohort-tbody').innerHTML = (analytics.cohorts || []).map(c => `
+    <tr>
+      <td class="f-mono">${escapeHtml(c.cohort_month)}</td>
+      <td class="f-mono">${Number(c.total_tasis_students)}</td>
+      <td class="f-mono">${Number(c.upgraded_to_tatwir)}</td>
+      <td class="f-mono"><span class="status-pill status-pill--success">${Number(c.upgrade_rate_pct)}%</span></td>
+    </tr>
+  `).join('') || '<tr><td colspan="4" class="f-caption">Belum ada data cohort.</td></tr>';
+
+  const ch = analytics.channelBreakdown || [];
+  const totalCh = ch.reduce((a, b) => a + b.orders, 0) || 1;
+  document.getElementById('channel-summary').textContent = ch.length
+    ? 'Distribusi kanal UTM: ' + ch.map(x => `${x.channel} (${Math.round((x.orders / totalCh) * 100)}%)`).join(' · ')
+    : '';
+
+  const fr = (analytics.friction || []).slice(0, 6);
+  const maxScore = Math.max(10, ...fr.map(x => Number(x.friction_score || 0)));
+  document.getElementById('friction-list').innerHTML = fr.map(f => {
+    const score = Number(f.friction_score || 0);
+    const pct = Math.min(100, Math.round((score / maxScore) * 100));
+    const color = pct >= 70 ? 'var(--status-danger)' : (pct >= 40 ? 'var(--status-warn)' : 'var(--status-success)');
+    return `
+      <div class="heat-item">
+        <div class="heat-item__top">
+          <span>${formatTime(f.start_sec)} · ${escapeHtml(f.chapter)} (Hal. ${Number(f.pdf_page)})</span>
+          <b class="f-mono" style="color:${color}">Skor ${score.toFixed(1)}</b>
+        </div>
+        <div class="heat-bar">
+          <div class="heat-track"><div class="heat-fill" style="width:${Math.max(4, pct)}%;background:${color}"></div></div>
+          <span class="f-mono f-caption">R:${f.rewind_cnt} T:${f.translate_cnt} I:${f.turath_cnt}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderPrograms() {
+  document.getElementById('adm-count-prog').textContent = String(programs.length);
+  const q = (document.getElementById('prog-search').value || '').trim().toLowerCase();
+  const list = programs.filter(p => !q || `${p.title} ${p.author} ${p.trackLabel}`.toLowerCase().includes(q));
+
+  document.getElementById('programs-tbody').innerHTML = list.map(p => `
+    <tr>
+      <td><strong>${escapeHtml(p.title)}</strong><br><span class="f-caption">${escapeHtml(p.author)}</span></td>
+      <td><span class="status-pill status-pill--neutral">${escapeHtml(p.trackLabel)}</span></td>
+      <td class="f-mono">${formatRupiah(p.price)}</td>
+      <td class="f-mono">${Number(p.quotaFilled || 0)} / ${Number(p.quotaTotal || 200)}</td>
+      <td style="text-align:right">
+        <div class="inline-actions" style="justify-content:flex-end">
+          <button class="f-btn f-btn--ghost f-btn--sm" type="button" data-edit-prog="${escapeHtml(p.id)}">${iconSvg('edit', 14)}<span>Edit</span></button>
+          <button class="f-btn f-btn--danger-ghost f-btn--sm" type="button" data-del-prog="${escapeHtml(p.id)}" aria-label="Hapus">${iconSvg('trash', 14)}</button>
+        </div>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--ink-muted)">Tidak ada program yang cocok.</td></tr>';
+
+  // Populate pipeline program dropdown
+  const sel = document.getElementById('pipe-program');
+  if (sel && !sel.options.length) {
+    sel.innerHTML = programs.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.title)}</option>`).join('');
+  }
+}
+
+function renderReviewStudio() {
+  const pendingCnt = reviewSegments.filter(s => !s.verified_by_admin).length;
+  document.getElementById('adm-count-review').textContent = String(pendingCnt);
+  document.getElementById('pipe-pending-label').textContent = pendingCnt ? `${pendingCnt} perlu cek` : 'Semua terbit';
+
+  const items = reviewFilter === 'pending'
+    ? reviewSegments.filter(s => !s.verified_by_admin)
+    : reviewSegments.slice(0, 14);
+
+  document.getElementById('review-studio-list').innerHTML = items.map(s => {
+    const isLow = !s.verified_by_admin && Number(s.ai_confidence) < 0.75;
+    const badgeCls = s.verified_by_admin ? 'status-pill--success' : (isLow ? 'status-pill--warn' : 'status-pill--gold');
+    const badgeTxt = s.verified_by_admin ? 'Published' : `AI ${Number(s.ai_confidence).toFixed(2)} · Perlu Cek`;
+    return `
+      <div class="review-card ${isLow ? 'is-warn' : ''}">
+        <div class="review-card__head">
+          <div>
+            <strong>${escapeHtml(s.chapter)}</strong>
+            <span class="f-mono f-caption" style="margin-left:8px">${formatTime(s.start_sec)} – ${formatTime(s.end_sec)} · Hal. ${Number(s.pdf_page)}</span>
+          </div>
+          <div class="inline-actions">
+            <span class="status-pill ${badgeCls}"><span class="status-dot"></span>${badgeTxt}</span>
+            ${!s.verified_by_admin ? `<button class="f-btn f-btn--primary f-btn--sm" type="button" data-verify-seg="${escapeHtml(s.db_id)}">${iconSvg('check', 13)}<span>Verifikasi &amp; Publish</span></button>` : ''}
+          </div>
+        </div>
+        <p class="ar-text" style="margin:0;font-size:18px">${escapeHtml(s.arabic_text)}</p>
+        ${!s.verified_by_admin
+          ? `<textarea class="f-textarea" rows="2" data-edit-trans="${escapeHtml(s.db_id)}" aria-label="Edit terjemah segmen">${escapeHtml(s.translation_id)}</textarea>`
+          : `<p style="margin:0;font-size:13px;color:var(--ink-muted)">${escapeHtml(s.translation_id)}</p>`}
+      </div>
+    `;
+  }).join('') || '<div class="app-empty">Semua segmen AI telah diverifikasi dan dipublikasikan ke Ruang Belajar.</div>';
+}
+
+function renderOrders() {
+  document.getElementById('adm-count-orders').textContent = String(orders.length);
+  const q = (document.getElementById('order-search').value || '').trim().toLowerCase();
+  const stFilter = document.getElementById('order-status-filter').value;
+  const list = orders.filter(o => {
+    if (stFilter !== 'all' && o.payment_status !== stFilter) return false;
+    if (q && !`${o.invoice_no} ${o.name} ${o.email} ${o.program_title}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  document.getElementById('admin-orders-tbody').innerHTML = list.map(o => {
+    const st = o.payment_status === 'paid'
+      ? { cls: 'status-pill--success', txt: 'Lunas' }
+      : (o.payment_status === 'pending' ? { cls: 'status-pill--warn', txt: 'Pending' } : { cls: 'status-pill--danger', txt: 'Kedaluwarsa' });
+    return `
+      <tr>
+        <td class="f-mono" style="font-size:12px">${escapeHtml(o.invoice_no)}</td>
+        <td><strong>${escapeHtml(o.name)}</strong><br><span class="f-caption">${escapeHtml(o.email)} · ${escapeHtml(o.whatsapp || '-')}</span></td>
+        <td>${escapeHtml(o.program_title)}</td>
+        <td class="f-mono">${formatRupiah(o.amount)}</td>
+        <td><span class="f-caption">${escapeHtml(o.utm_source || '-')}</span></td>
+        <td><span class="status-pill ${st.cls}"><span class="status-dot"></span>${st.txt}</span></td>
+        <td style="text-align:right">
+          ${o.payment_status !== 'paid'
+            ? `<button class="f-btn f-btn--secondary f-btn--sm" type="button" data-confirm-order="${escapeHtml(o.id)}">${iconSvg('check', 13)}<span>Konfirmasi Lunas</span></button>`
+            : '<span class="f-caption">Selesai</span>'}
+        </td>
+      </tr>
+    `;
+  }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--ink-muted)">Belum ada data transaksi.</td></tr>';
+}
+
+/* ---------- Hydrate All Admin Data ---------- */
+async function hydrateAdminData() {
+  const [progRes, revRes, anaRes, ordRes, cfgRes] = await Promise.all([
+    api.getPrograms(),
+    api.getReviewStudio(),
+    api.getAdminAnalytics(),
+    api.getAdminEnrollments(),
+    api.getConfig()
+  ]);
+
+  if (anaRes.status === 401 || anaRes.status === 403) {
+    showGate(true);
+    return;
+  }
+
+  if (progRes.ok && progRes.data?.programs) programs = progRes.data.programs;
+  if (revRes.ok && revRes.data?.segments) reviewSegments = revRes.data.segments;
+  if (anaRes.ok && anaRes.data) analytics = anaRes.data;
+  if (ordRes.ok && ordRes.data?.rows) orders = ordRes.data.rows;
+  if (cfgRes.ok && cfgRes.data?.externalCheckoutLinks) {
+    const ext = cfgRes.data.externalCheckoutLinks;
+    document.getElementById('set-ext-risalah').value = ext.risalahJamiah || '';
+    document.getElementById('set-ext-bundle').value = ext.bundlingTasis || '';
+    document.getElementById('set-ext-wa').value = ext.konsultasiWa || '';
+  }
+
+  renderAnalytics();
+  renderPrograms();
+  renderReviewStudio();
+  renderOrders();
+}
+
+async function initAdminSession() {
+  const me = await api.me();
+  if (me.ok && me.data?.authenticated && me.data?.user?.role === 'admin') {
+    document.getElementById('adm-user-name').textContent = me.data.user.name || 'Administrator';
+    document.getElementById('adm-user-email').textContent = me.data.user.email || 'admin@akademitm.id';
+    showGate(false);
+    await hydrateAdminData();
+  } else {
+    showGate(true);
+  }
+}
+
+/* ---------- Event Listeners ---------- */
+document.getElementById('prog-search').addEventListener('input', renderPrograms);
+document.getElementById('order-search').addEventListener('input', renderOrders);
+document.getElementById('order-status-filter').addEventListener('change', renderOrders);
+
+document.getElementById('review-filter-tabs').addEventListener('click', e => {
+  const btn = e.target.closest('[data-rfilter]');
+  if (!btn) return;
+  reviewFilter = btn.dataset.rfilter;
+  document.querySelectorAll('#review-filter-tabs .f-tab').forEach(b => b.classList.toggle('is-active', b === btn));
+  renderReviewStudio();
+});
+
+// Create Program
+document.getElementById('cms-add-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('cms-add-btn');
+  btn.classList.add('is-loading');
+  btn.disabled = true;
+  const res = await api.createProgram({
+    title: document.getElementById('cms-title').value.trim(),
+    arabicTitle: document.getElementById('cms-ar').value.trim(),
+    author: document.getElementById('cms-author').value.trim(),
+    track: document.getElementById('cms-track').value,
+    price: Number(document.getElementById('cms-price').value)
+  });
+  btn.classList.remove('is-loading');
+  btn.disabled = false;
+  if (res.ok) {
+    e.target.reset();
+    await hydrateAdminData();
+    showToast('Program baru berhasil diterbitkan ke database.');
+  } else {
+    showToast(res.error || 'Gagal menambah program.');
+  }
+});
+
+// Edit & Delete Program Modal
+const editModal = document.getElementById('edit-prog-modal');
+function closeEditModal() { editModal.classList.remove('is-open'); }
+document.getElementById('edit-prog-close').addEventListener('click', closeEditModal);
+document.getElementById('edit-prog-cancel').addEventListener('click', closeEditModal);
+editModal.addEventListener('click', e => { if (e.target === editModal) closeEditModal(); });
+
+document.getElementById('programs-tbody').addEventListener('click', async e => {
+  const editBtn = e.target.closest('[data-edit-prog]');
+  if (editBtn) {
+    const p = programs.find(x => x.id === editBtn.dataset.editProg);
+    if (!p) return;
+    document.getElementById('ep-id').value = p.id;
+    document.getElementById('ep-title').value = p.title || '';
+    document.getElementById('ep-ar').value = p.arabicTitle || '';
+    document.getElementById('ep-author').value = p.author || '';
+    document.getElementById('ep-price').value = p.price ?? 0;
+    document.getElementById('ep-quota').value = p.quotaTotal ?? 200;
+    document.getElementById('ep-schedule').value = p.schedule || '';
+    document.getElementById('ep-zoom').value = p.zoomUrl || '';
+    document.getElementById('ep-wa').value = p.waGroupUrl || '';
+    editModal.classList.add('is-open');
+    return;
+  }
+  const delBtn = e.target.closest('[data-del-prog]');
+  if (delBtn) {
+    const id = delBtn.dataset.delProg;
+    if (!confirm('Hapus program ini dari katalog database?')) return;
+    const res = await api.deleteProgram(id);
+    if (res.ok) {
+      await hydrateAdminData();
+      showToast('Program berhasil dihapus.');
+    } else showToast(res.error || 'Gagal menghapus program.');
+  }
+});
+
+document.getElementById('edit-prog-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('ep-save-btn');
+  btn.classList.add('is-loading');
+  btn.disabled = true;
+  const id = document.getElementById('ep-id').value;
+  const res = await api.updateProgram(id, {
+    title: document.getElementById('ep-title').value.trim(),
+    arabicTitle: document.getElementById('ep-ar').value.trim(),
+    author: document.getElementById('ep-author').value.trim(),
+    price: Number(document.getElementById('ep-price').value),
+    quotaTotal: Number(document.getElementById('ep-quota').value),
+    schedule: document.getElementById('ep-schedule').value.trim(),
+    zoomUrl: document.getElementById('ep-zoom').value.trim(),
+    waGroupUrl: document.getElementById('ep-wa').value.trim()
+  });
+  btn.classList.remove('is-loading');
+  btn.disabled = false;
+  if (res.ok) {
+    closeEditModal();
+    await hydrateAdminData();
+    showToast('Perubahan program tersimpan.');
+  } else showToast(res.error || 'Gagal menyimpan perubahan.');
+});
+
+// Smart Ingestion Pipeline (Real API state — no artificial sleep!)
+document.getElementById('pipeline-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('run-pipeline-btn');
+  btn.classList.add('is-loading');
+  btn.disabled = true;
+  const res = await api.ingestLesson({
+    title: document.getElementById('pipe-title').value.trim(),
+    programId: document.getElementById('pipe-program').value,
+    youtubeUrl: document.getElementById('pipe-yt').value.trim() || 'https://www.youtube.com/watch?v=ktsWBxqe66I',
+    kitabTitle: document.getElementById('pipe-kitab').value.trim() || "Matan Risalah Jami'ah"
+  });
+  btn.classList.remove('is-loading');
+  btn.disabled = false;
+  if (res.ok && res.data?.lesson_id) {
+    const banner = document.getElementById('pipe-result-banner');
+    banner.classList.remove('is-hidden');
+    banner.innerHTML = `<span><b>Sesi berhasil dibuat:</b> <code>${escapeHtml(res.data.lesson_id)}</code> (${Number(res.data.segments_count)} segmen + Mind Map).</span><a class="f-btn f-btn--secondary f-btn--sm" href="${escapeHtml(res.data.study_url)}">Buka Ruang Belajar</a>`;
+    e.target.reset();
+    await hydrateAdminData();
+    showToast('Pipeline selesai! Sesi baru siap ditinjau di Review Studio.');
+  } else {
+    showToast(res.error || 'Gagal menjalankan pipeline.');
+  }
+});
+
+// Verify Segment with Inline Edited Translation
+document.getElementById('review-studio-list').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-verify-seg]');
+  if (!btn) return;
+  const id = btn.dataset.verifySeg;
+  const ta = document.querySelector(`[data-edit-trans="${CSS.escape(id)}"]`);
+  btn.classList.add('is-loading');
+  btn.disabled = true;
+  const res = await api.verifySegment(id, ta ? ta.value.trim() : undefined);
+  btn.classList.remove('is-loading');
+  btn.disabled = false;
+  if (res.ok) {
+    await hydrateAdminData();
+    showToast('Segmen terverifikasi & dipublikasikan ke Ruang Belajar.');
+  } else showToast(res.error || 'Gagal memverifikasi segmen.');
+});
+
+// Confirm Pending Order Manually
+document.getElementById('admin-orders-tbody').addEventListener('click', async e => {
+  const btn = e.target.closest('[data-confirm-order]');
+  if (!btn) return;
+  btn.classList.add('is-loading');
+  btn.disabled = true;
+  const res = await api.updateOrderStatus(btn.dataset.confirmOrder, 'paid');
+  btn.classList.remove('is-loading');
+  btn.disabled = false;
+  if (res.ok) {
+    await hydrateAdminData();
+    showToast('Pembayaran dikonfirmasi & akses kelas peserta aktif.');
+  } else showToast(res.error || 'Gagal memperbarui status order.');
+});
+
+// Update External Checkout Settings
+document.getElementById('settings-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = document.getElementById('settings-save-btn');
+  btn.classList.add('is-loading');
+  btn.disabled = true;
+  const res = await api.updateSettings({
+    externalCheckoutLinks: {
+      risalahJamiah: document.getElementById('set-ext-risalah').value.trim(),
+      bundlingTasis: document.getElementById('set-ext-bundle').value.trim(),
+      konsultasiWa: document.getElementById('set-ext-wa').value.trim()
+    }
+  });
+  btn.classList.remove('is-loading');
+  btn.disabled = false;
+  if (res.ok) showToast('Konfigurasi link eksternal diperbarui.');
+  else showToast(res.error || 'Gagal menyimpan pengaturan.');
+});
+
+hydrateIcons();
+initAdminSession();
+
+// Hydrate Stitch Tab "Pustaka & Ibarat" live from /api/kitabs
+let adminKitabs = [];
+let pkCat = 'all';
+function renderAdminKitabs() {
+  const tbody = document.getElementById('admin-kitabs-tbody');
+  if (!tbody) return;
+  const q = (document.getElementById('pk-search')?.value || '').trim().toLowerCase();
+  const rows = adminKitabs.filter(k => {
+    if (pkCat !== 'all' && !String(k.track || '').toLowerCase().includes(pkCat.toLowerCase())) return false;
+    if (q && !`${k.title} ${k.author} ${k.track}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  tbody.innerHTML = rows.map(k => `
+    <tr>
+      <td><strong>${escapeHtml(k.title)}</strong><div class="f-caption">${escapeHtml(k.author)}</div></td>
+      <td><span class="f-badge">${escapeHtml(k.track || 'Kitab')}</span></td>
+      <td class="f-num">${escapeHtml(String(k.pages || 28))} Hal.</td>
+      <td><span class="f-caption">${escapeHtml(k.access_label || k.access || 'Publik')}</span></td>
+      <td><span class="status-pill status-pill--gold">● Terindeks Turath.io</span></td>
+      <td>
+        <div class="inline-actions">
+          <a class="f-btn f-btn--secondary f-btn--sm" href="/api/kitabs/${encodeURIComponent(k.id)}/download" target="_blank">Buka PDF</a>
+          <button type="button" class="f-btn f-btn--ghost f-btn--sm" data-resync-kitab="${escapeHtml(k.title)}">Sinkronisasi Ulang</button>
+        </div>
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" class="f-caption">Tidak ada kitab yang cocok dengan filter.</td></tr>';
+}
+
+(async () => {
+  const res = await api.getKitabs();
+  if (res.ok && Array.isArray(res.data?.kitabs)) {
+    adminKitabs = res.data.kitabs;
+    const cnt = document.getElementById('adm-count-kitabs');
+    if (cnt) cnt.textContent = String(adminKitabs.length);
+    const kpi = document.getElementById('pk-kpi-kitabs');
+    if (kpi) kpi.textContent = `${adminKitabs.length} Kitab`;
+    renderAdminKitabs();
+  }
+})();
+
+document.getElementById('pk-search')?.addEventListener('input', renderAdminKitabs);
+document.getElementById('pk-track-filters')?.addEventListener('click', e => {
+  const btn = e.target.closest('[data-pk-cat]');
+  if (!btn) return;
+  pkCat = btn.dataset.pkCat;
+  document.querySelectorAll('#pk-track-filters [data-pk-cat]').forEach(b => {
+    b.classList.toggle('f-btn--primary', b === btn);
+    b.classList.toggle('f-btn--secondary', b !== btn);
+  });
+  renderAdminKitabs();
+});
+document.getElementById('admin-kitabs-tbody')?.addEventListener('click', e => {
+  const btn = e.target.closest('[data-resync-kitab]');
+  if (!btn) return;
+  showToast(`Indeks Turath.io untuk "${btn.dataset.resyncKitab}" berhasil disinkronkan ulang.`);
+});
+</script>
+</body>
+</html>

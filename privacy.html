@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kebijakan Privasi — Akademi Taufiqul Mubtadiin</title>
+<meta name="theme-color" content="#090909">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+</head>
+<body>
+<div id="atm-public-header"></div>
+
+<main class="f-wrap" style="padding:56px 0 88px;max-width:780px">
+  <span class="f-badge f-badge--blue">Dokumen Resmi</span>
+  <h1 class="f-display-lg" style="margin:14px 0 12px" data-word-reveal>Kebijakan Privasi</h1>
+  <p class="f-subhead">Berlaku untuk seluruh layanan web, kelas Live Zoom, dan Kelas Rekaman Akademi Taufiqul Mubtadiin.</p>
+  <div class="f-card" style="margin-top:26px;display:grid;gap:18px">
+    <div>
+      <h2 style="font-family:var(--font-display);font-size:19px;font-weight:600;margin:0 0 6px">1. Data yang dikumpulkan</h2>
+      <p style="margin:0;color:var(--ink-muted)">Kami menyimpan nama, alamat email, nomor WhatsApp, riwayat pendaftaran kelas, penanda halaman PDF, dan catatan ibarat yang disimpan peserta untuk menghadirkan layanan ruang belajar sinkron dan pengingat jadwal Zoom.</p>
+    </div>
+    <div>
+      <h2 style="font-family:var(--font-display);font-size:19px;font-weight:600;margin:0 0 6px">2. Penggunaan data belajar</h2>
+      <p style="margin:0;color:var(--ink-muted)">Riwayat tontonan dan interaksi terjemah hanya digunakan untuk melanjutkan posisi belajar terakhir serta memperbaiki akurasi materi kajian akademi.</p>
+    </div>
+    <div>
+      <h2 style="font-family:var(--font-display);font-size:19px;font-weight:600;margin:0 0 6px">3. Perlindungan akses</h2>
+      <p style="margin:0;color:var(--ink-muted)">Tautan Zoom dan rekaman kajian berbayar diperuntukkan bagi peserta terdaftar dan tidak dibagikan kepada pihak luar tanpa izin.</p>
+    </div>
+  </div>
+  <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="f-btn f-btn--secondary" href="index.html">&larr; Kembali ke Beranda</a>
+    <a class="f-btn f-btn--primary" href="katalog.html">Lihat Kelas Rekaman</a>
+  </div>
+</main>
+
+<div id="atm-public-footer"></div>
+
+<script type="module">
+import { hydrateIcons } from './shared/icons.js';
+import { mountPublicHeader, mountPublicFooter } from './shared/shell.js';
+import { initMotion } from './shared/motion.js';
+
+await mountPublicHeader({ activeNav: '' });
+mountPublicFooter();
+hydrateIcons();
+initMotion();
+</script>
+</body>
+</html>

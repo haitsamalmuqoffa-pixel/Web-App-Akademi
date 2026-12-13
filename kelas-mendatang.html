@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelas Mendatang: Khataman Risalah Jami'ah — Akademi Taufiqul Mubtadiin</title>
+<meta name="description" content="Pendaftaran Kelas Khataman Kitab Risalah Jami'ah (10 sesi Live Zoom · 1–10 Ramadhan / 9–19 Februari 2027 · Setiap Hari 15.40–17.00 WIB bersama Ust. Muhammad Setyo Nugroho, Lc., M.H., lengkap dengan Kelas Rekaman, PDF Arab, Tasyjir, dan E-Sertifikat).">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Mrs+Saint+Delafield&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<style>
+  .lp-sec { padding: 80px 0; }
+  .lp-sec--tight { padding: 52px 0; }
+  .lp-center {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 42px;
+    display: grid;
+    gap: 14px;
+    justify-items: center;
+  }
+
+  /* 1. HERO LANDING PAGE */
+  .lp-hero { padding: 58px 0 36px; }
+  .lp-hero-head {
+    max-width: 820px;
+    margin: 0 auto;
+    text-align: center;
+    display: grid;
+    gap: 20px;
+    justify-items: center;
+  }
+  .lp-ar-title {
+    margin: 0;
+    font-family: var(--font-ar);
+    font-size: clamp(24px, 3vw, 34px);
+    line-height: 1.5;
+    color: var(--brand-gold-soft);
+    direction: rtl;
+  }
+  .lp-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Hero Ticket Overview Double-Bezel Card */
+  .lp-ticket-wrap {
+    max-width: 980px;
+    margin: 40px auto 0;
+  }
+  .lp-ticket {
+    position: relative;
+    overflow: hidden;
+    background: var(--hero-surface);
+    color: var(--hero-surface-ink);
+    border: 1px solid var(--hairline-gold);
+    border-radius: 16px;
+    padding: 28px;
+    display: grid;
+    gap: 22px;
+  }
+  .lp-ticket-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+    gap: 24px;
+    align-items: center;
+  }
+  .lp-facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .lp-fact {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    border-radius: 12px;
+    background: var(--hero-subpanel-bg);
+    border: 1px solid var(--hero-subpanel-border);
+  }
+  .lp-fact b { display: block; font-size: 14px; color: var(--ink); margin-bottom: 2px; }
+  .lp-fact span { font-size: 12.5px; color: var(--ink-muted); }
+
+  .lp-cd-panel {
+    background: var(--hero-subpanel-bg);
+    border: 1px solid var(--hero-subpanel-border);
+    border-radius: 14px;
+    padding: 20px;
+    display: grid;
+    gap: 14px;
+  }
+  .lp-cd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .lp-cd-cell {
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    border-radius: 10px;
+    padding: 10px 4px;
+    text-align: center;
+  }
+  .lp-cd-cell b {
+    display: block;
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--brand-gold);
+  }
+  .lp-cd-cell span { font-size: 10.5px; color: var(--ink-muted); }
+  .lp-quota-track { height: 6px; border-radius: 99px; background: var(--surface-elevated); overflow: hidden; margin-top: 6px; }
+  .lp-quota-track i { display: block; height: 100%; width: 71%; background: var(--grad-gold-bar); border-radius: 99px; }
+
+  /* 2. AUDIENCE / COCOK UNTUK SIAPA */
+  .lp-grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .lp-benefit-card {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+  }
+  .lp-benefit-card h3 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .lp-benefit-card p {
+    margin: 0;
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.56;
+  }
+
+  /* Profil Pengajar Card */
+  .lp-ustadz-card {
+    max-width: 960px;
+    margin: 26px auto 0;
+    padding: 20px 22px;
+    border-radius: 16px;
+    background: var(--surface-1);
+    border: 1px solid var(--hairline-gold);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .lp-ustadz-avatar {
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex: none;
+    border: 2px solid var(--hairline-gold-bright);
+    background: var(--surface-2);
+  }
+  .lp-ustadz-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+  }
+
+  /* 3. SILABUS 10 PERTEMUAN */
+  .syllabus-wrap {
+    max-width: 960px;
+    margin-inline: auto;
+  }
+  .syllabus-list {
+    display: grid;
+    gap: 10px;
+    padding: 20px;
+  }
+  .syl-row {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr) auto;
+    gap: 16px;
+    align-items: center;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--hairline-soft);
+    transition: border-color 180ms ease;
+  }
+  .syl-row:first-child { border-color: var(--hairline-gold); }
+  .syl-num {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 8px;
+    border-radius: 12px;
+    background: var(--surface-1);
+    border: 1px solid var(--hairline-gold);
+    text-align: center;
+  }
+  .syl-num small { font-size: 10.5px; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  .syl-num b {
+    font-family: var(--font-serif);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--brand-gold-soft);
+  }
+  .syl-row h3 {
+    margin: 0 0 4px;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .syl-row p { margin: 0; font-size: 13.5px; color: var(--ink-muted); line-height: 1.5; }
+  .syl-ar {
+    font-family: var(--font-ar);
+    font-size: 20px;
+    color: var(--brand-gold-soft);
+    direction: rtl;
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  /* 4. PRICING & EXTERNAL CHECKOUT SECTION */
+  .lp-pricing-grid {
+    max-width: 920px;
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    align-items: stretch;
+  }
+  .lp-plan {
+    background: var(--frame-outer);
+    border: 1px solid var(--frame-outer-border);
+    border-radius: var(--r-xxl);
+    padding: 8px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-bezel);
+  }
+  .lp-plan--featured {
+    border-color: var(--hairline-gold-bright);
+    box-shadow: 0 24px 52px -14px rgba(0, 0, 0, 0.85), 0 0 36px rgba(233, 184, 90, 0.16);
+  }
+  .lp-plan__inner {
+    position: relative;
+    flex: 1;
+    border-radius: 18px;
+    padding: 28px 26px 26px;
+    background: linear-gradient(180deg, var(--surface-card-top) 0%, var(--surface-card-bot) 100%);
+    border: 1px solid var(--hairline);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 22px;
+    overflow: hidden;
+  }
+  .lp-plan--featured .lp-plan__inner {
+    background: var(--hero-surface);
+    border-color: var(--hairline-gold);
+    color: var(--hero-surface-ink);
+  }
+  .lp-plan--featured .lp-check-list { color: var(--ink-secondary); }
+  .lp-plan--featured .lp-price-val { color: var(--brand-gold); }
+  .lp-closing {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: var(--hero-surface);
+    color: var(--hero-surface-ink);
+    border: 1px solid var(--hairline-gold);
+    border-radius: 16px;
+    padding: 48px 30px;
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+  }
+  .lp-price-box {
+    padding: 16px 0;
+    border-top: 1px solid var(--hairline-soft);
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+  .lp-plan--featured .lp-price-box { border-color: rgba(249, 220, 149, 0.2); }
+  .lp-price-strike {
+    display: block;
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    font-size: 13.5px;
+    color: #a3a19b;
+    text-decoration: line-through;
+    margin-bottom: 2px;
+  }
+  .lp-price-val {
+    display: block;
+    font-family: var(--font-serif);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    font-size: clamp(36px, 3.6vw, 48px);
+    font-weight: 400;
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  .lp-plan--featured .lp-price-val { color: #f9dc95; }
+  .lp-check-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 11px;
+    font-size: 14px;
+    color: var(--ink-secondary);
+  }
+  .lp-plan--featured .lp-check-list { color: #e9e6df; }
+  .lp-check-list li { display: flex; align-items: flex-start; gap: 10px; line-height: 1.45; }
+  .lp-check-ico {
+    width: 18px; height: 18px; border-radius: 50%; flex: none; margin-top: 2px;
+    display: inline-grid; place-items: center;
+    background: rgba(233, 184, 90, 0.14); border: 1px solid var(--hairline-gold); color: var(--brand-gold-soft);
+  }
+  .lp-check-ico svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+
+  .lp-ext-note {
+    max-width: 920px;
+    margin: 18px auto 0;
+    padding: 16px 20px;
+    border-radius: var(--r-lg);
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 13.5px;
+    color: var(--ink-muted);
+  }
+
+  /* 5. CLOSING BANNER */
+  .lp-closing {
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: var(--grad-gold);
+    color: #fafafa;
+    border: 1px solid var(--hairline-gold-bright);
+    border-radius: 18px;
+    padding: 52px 32px;
+    display: grid;
+    gap: 18px;
+    justify-items: center;
+  }
+  .lp-closing::before {
+    content: ""; position: absolute; top: 0; left: 12%; right: 12%; height: 1px;
+    background: linear-gradient(90deg, transparent 0%, #f9dc95 50%, transparent 100%);
+  }
+
+  /* Mobile Sticky Conversion Bar (replaces generic 4-tab bar on landing page!) */
+  .lp-sticky-bar { display: none; }
+
+  @media (max-width: 1024px) {
+    .lp-ticket-top { grid-template-columns: 1fr; }
+    .lp-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 810px) {
+    .lp-sec { padding: 56px 0; }
+    .lp-sec--tight { padding: 40px 0; }
+    .lp-grid-3, .lp-pricing-grid { grid-template-columns: 1fr; }
+    .syl-row { grid-template-columns: 68px minmax(0, 1fr); gap: 12px; padding: 14px; }
+    .syl-ar { grid-column: 1 / -1; text-align: right; font-size: 18px; padding-top: 6px; border-top: 1px solid var(--hairline-soft); }
+    body { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+    .lp-sticky-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 65;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--hairline-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  }
+  @media (max-width: 560px) {
+    .lp-hero { padding: 34px 0 24px; }
+    .lp-ticket { padding: 20px 16px; }
+    .lp-facts { grid-template-columns: 1fr; }
+    .lp-cta-row { width: 100%; }
+    .lp-cta-row .f-btn { flex: 1 1 100%; }
+    .syllabus-list { padding: 12px; }
+    .lp-closing { padding: 32px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- FOCUSED CONVERSION HEADER (Vance drop-in) -->
+<header class="f-nav" data-nav-enter>
+  <div class="f-wrap f-nav__inner">
+    <a class="f-brand" href="index.html">
+      <img class="f-brand__logo" src="shared/logo-akademi-mark.png" alt="Logo Akademi Taufiqul Mubtadiin">
+      <span>Akademi Taufiqul Mubtadiin</span>
+    </a>
+    <nav class="f-nav__links" aria-label="Navigasi halaman kelas">
+      <a class="f-nav__link" href="index.html">Beranda</a>
+      <a class="f-nav__link" href="#silabus">Silabus 10 Sesi</a>
+      <a class="f-nav__link" href="#fasilitas">Fasilitas</a>
+      <a class="f-nav__link" href="#daftar">Biaya &amp; Daftar</a>
+      <a class="f-nav__link" href="#faq">FAQ</a>
+    </nav>
+    <div class="f-nav__actions">
+      <button class="f-icon-btn" type="button" data-theme-toggle aria-label="Ganti tema gelap atau terang"></button>
+      <a class="f-btn f-btn--primary f-btn--sm" data-ext-checkout="risalahJamiah" href="https://lynk.id/taufiqulmubtadiin/v452m4xv4l40/checkout" target="_blank" rel="noopener noreferrer">Daftar Sekarang &nearr;</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. HERO LANDING PAGE KHUSUS KELAS MENDATANG -->
+  <section class="lp-hero">
+    <div class="f-wrap">
+      <div class="lp-hero-head">
+        <span class="f-badge f-badge--live" data-hero-enter="fade" style="--r-delay:50ms"><i class="v-live-dot" data-loop="blink" aria-hidden="true"></i> Kelas Mendatang · Pendaftaran Angkatan Aktif Dibuka</span>
+        <p class="lp-ar-title" data-hero-enter="fade" style="--r-delay:90ms">الرسالة الجامعة والتذكرة النافعة</p>
+        <h1 class="f-display-xl" data-word-reveal>Kelas Khataman Kitab <em>Risalah Jami'ah</em>.</h1>
+        <p class="f-subhead" style="max-width:62ch;--r-delay:460ms" data-hero-enter>Kajian tuntas kitab ringkas karya Al-Habib Ahmad bin Zain Al-Habsyi selama 10 pertemuan Live Zoom pada <strong>1 – 10 Ramadhan (9 – 19 Februari 2027), setiap hari pukul 15.40 – 17.00 WIB</strong> bersama <strong>Ust. Muhammad Setyo Nugroho, Lc., M.H.</strong> — lengkap dengan Kelas Rekaman, PDF Arab sinkron, dan Tasyjir.</p>
+        <div class="lp-cta-row" data-hero-enter style="--r-delay:560ms">
+          <a class="f-btn f-btn--primary f-btn--lg" data-ext-checkout="risalahJamiah" href="https://lynk.id/taufiqulmubtadiin/v452m4xv4l40/checkout" target="_blank" rel="noopener noreferrer">Daftar &amp; Bayar Sekarang — Rp 49.000 &nearr;</a>
+          <a class="f-btn f-btn--secondary f-btn--lg" href="#silabus">Lihat Silabus 10 Sesi</a>
+        </div>
+      </div>
+
+      <!-- Double-Bezel Ticket & Live Countdown Overview (3D Tilt rotateX:14deg + 60s Orbit + Float) -->
+      <div class="lp-ticket-wrap v-persp" data-parallax="10">
+        <div class="v-frame" data-hero-enter="tilt3d" style="--r-delay:640ms">
+        <div class="lp-ticket">
+          <div class="lp-ticket-top" style="position:relative;z-index:1">
+            <div class="lp-facts">
+              <div class="lp-fact">
+                <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>
+                <div><b>Jadwal Live Zoom</b><span>1 – 10 Ramadhan (9 – 19 Feb 2027) · Setiap Hari 15.40 – 17.00 WIB</span></div>
+              </div>
+              <div class="lp-fact">
+                <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="m16 10 6-3v10l-6-3z"/></svg></span>
+                <div><b>Durasi &amp; Pengajar</b><span class="f-num">10 Sesi Live · Ust. Muhammad Setyo Nugroho, Lc., M.H.</span></div>
+              </div>
+              <div class="lp-fact">
+                <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+                <div><b>Materi Terpadu</b><span>Kitab PDF Arab + Tasyjir</span></div>
+              </div>
+              <div class="lp-fact">
+                <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+                <div><b>Sertifikat &amp; Grup</b><span>E-Sertifikat + Grup WA Kelas</span></div>
+              </div>
+            </div>
+
+            <div class="lp-cd-panel" data-loop="float-sm" style="--l-delay:0.25s">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+                <span style="font-size:12.5px;color:#a3a19b;font-weight:500">Hitung Mundur Mulai Kelas · 1 Ramadhan</span>
+                <span class="f-badge f-badge--live" data-loop="pulse-soft" style="font-size:11px">Sisa 58 Kursi</span>
+              </div>
+              <div class="lp-cd-grid" aria-label="Hitung mundur penutupan pendaftaran">
+                <div class="lp-cd-cell"><b id="cd-d">04</b><span>Hari</span></div>
+                <div class="lp-cd-cell"><b id="cd-h">12</b><span>Jam</span></div>
+                <div class="lp-cd-cell"><b id="cd-m">35</b><span>Menit</span></div>
+                <div class="lp-cd-cell"><b id="cd-s">00</b><span>Detik</span></div>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12.5px;color:#d9d6cf">
+                  <span>Kuota angkatan aktif</span>
+                  <b class="f-num" style="color:#f9dc95">142 / 200 kursi</b>
+                </div>
+                <div class="lp-quota-track" aria-hidden="true"><i></i></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. UNTUK SIAPA KELAS INI -->
+  <section class="lp-sec lp-sec--tight" aria-labelledby="who-h">
+    <div class="f-wrap">
+      <div class="lp-center">
+        <span class="f-badge f-badge--gold" data-reveal="fade">Dirancang untuk Penuntut Ilmu</span>
+        <h2 id="who-h" class="f-display-lg" data-word-reveal-scroll>Mengapa mengkaji <em>Risalah Jami'ah</em>?</h2>
+        <p class="f-subhead" data-reveal style="--r-delay:110ms">Kitab mungil yang direkomendasikan para ulama sebagai pijakan pertama fardhu ain — padat, sistematis, dan langsung menyentuh ibadah harian.</p>
+      </div>
+
+      <div class="lp-grid-3" data-stagger="scale-up">
+        <article class="f-card lp-benefit-card">
+          <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l3 2"/></svg></span>
+          <h3>Runtut &amp; Ramah Pemula</h3>
+          <p>Disampaikan bertahap dengan terjemah Bahasa Indonesia dan mufradat kunci, cocok bagi peserta tanpa latar belakang pesantren sekalipun.</p>
+        </article>
+        <article class="f-card lp-benefit-card">
+          <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></span>
+          <h3>Kitab PDF Sinkron &amp; Tasyjir</h3>
+          <p>Tidak bingung melacak baris kitab saat rekaman diputar — halaman PDF Arab berpindah otomatis disertai peta konsep Tasyjir siap cetak.</p>
+        </article>
+        <article class="f-card lp-benefit-card">
+          <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"/></svg></span>
+          <h3>Ngabuburit Produktif 10 Hari Ramadhan</h3>
+          <p>Jadwal Live Zoom setiap hari pukul 15.40 – 17.00 WIB (1 – 10 Ramadhan / 9 – 19 Februari 2027), plus rekaman penuh yang bisa diputar ulang kapan saja.</p>
+        </article>
+      </div>
+
+      <div class="lp-ustadz-card" data-reveal>
+        <div class="lp-ustadz-avatar">
+          <img src="shared/ustadz-setyo-nugroho.webp" alt="Ust. Muhammad Setyo Nugroho, Lc., M.H.">
+        </div>
+        <div style="flex:1;min-width:240px">
+          <span class="f-badge f-badge--gold" style="margin-bottom:6px">Pengajar Kelas</span>
+          <h3 style="margin:0 0 4px;font-family:var(--font-serif);font-size:22px;font-weight:500">Ust. Muhammad Setyo Nugroho, Lc., M.H.</h3>
+          <p style="margin:0;font-size:13.5px;color:var(--ink-muted);line-height:1.55"><strong>Pengasuh Akademi Taufiqul Mubtadiin</strong> · Membimbing langsung 10 sesi khataman Kitab <em>Risalah Jami'ah</em> secara runtut, sistematis, dan bersanad keilmuan Ahlussunnah wal Jama'ah.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SILABUS 10 PERTEMUAN -->
+  <section class="lp-sec" id="silabus" aria-labelledby="syl-h">
+    <div class="f-wrap">
+      <div class="lp-center">
+        <span class="f-badge f-badge--gold" data-reveal="fade">Kurikulum Khataman · 10 Sesi Ramadhan</span>
+        <h2 id="syl-h" class="f-display-lg" data-word-reveal-scroll>Silabus lengkap <em>10 pertemuan</em></h2>
+        <p class="f-subhead" data-reveal style="--r-delay:110ms">1 – 10 Ramadhan (9 – 19 Februari 2027), setiap hari pukul 15.40 – 17.00 WIB — tuntas membahas mukadimah, aqidah Ahlussunnah, fikih ibadah, hingga penyucian hati.</p>
+      </div>
+
+      <div class="syllabus-wrap v-persp">
+      <div class="v-frame" data-reveal="swing3d">
+        <div class="v-frame__inner syllabus-list" data-stagger="slide-x">
+          <div class="syl-row">
+            <div class="syl-num"><small>Sesi</small><b>01</b></div>
+            <div>
+              <h3>Mukadimah &amp; Biografi Al-Habib Ahmad bin Zain Al-Habsyi</h3>
+              <p>1 Ramadhan (9 Feb 2027 · 15.40 – 17.00 WIB) · Pengantar sanad kitab, adab menuntut ilmu fardhu ain, dan peta besar Iman–Islam–Ihsan.</p>
+            </div>
+            <div class="syl-ar">المقدمة وبيان المقصد</div>
+          </div>
+          <div class="syl-row">
+            <div class="syl-num"><small>Sesi</small><b>02</b></div>
+            <div>
+              <h3>Rukun Iman &amp; Sifat-Sifat Allah</h3>
+              <p>2 Ramadhan (10 Feb 2027 · 15.40 – 17.00 WIB) · Pembahasan iman kepada Allah serta sifat wajib, mustahil, dan jaiz secara ringkas dan lurus.</p>
+            </div>
+            <div class="syl-ar">أركان الإيمان والعقيدة</div>
+          </div>
+          <div class="syl-row">
+            <div class="syl-num"><small>Sesi</small><b>03</b></div>
+            <div>
+              <h3>Iman kepada Malaikat, Kitab, Rasul, Hari Akhir &amp; Qadha Qadar</h3>
+              <p>3 Ramadhan (11 Feb 2027 · 15.40 – 17.00 WIB) · Melengkapi enam rukun iman serta hal-hal sam'iyyat yang wajib diyakini setiap mukallaf.</p>
+            </div>
+            <div class="syl-ar">تتمة أركان الإيمان</div>
+          </div>
+          <div class="syl-row">
+            <div class="syl-num"><small>Sesi</small><b>04</b></div>
+            <div>
+              <h3>Rukun Islam &amp; Hakikat Dua Kalimat Syahadat</h3>
+              <p>4 Ramadhan (12 Feb 2027 · 15.40 – 17.00 WIB) · Makna syahadatain, kewajiban 5 rukun Islam, serta konsekuensinya dalam amal harian.</p>
+            </div>
+            <div class="syl-ar">أركان الإسلام الخمسة</div>
+          </div>
+          <div class="syl-row">
+            <div class="syl-num"><small>Sesi</small><b>05</b></div>
+            <div>
+              <h3>Fikih Thaharah, Air, Najis &amp; Istinja</h3>
+              <p>5 Ramadhan (13 Feb 2027 · 15.40 – 17.00 WIB) · Pembagian air bersuci, klasifikasi najis mukhaffafah–mutawassithah–mughallazhah, dan tata cara mensucikannya.</p>
+            </div>
+            <div class="syl-ar">الطهارة وإزالة النجاسة</div>
+          </div>
+          <div class="syl-row">
+            <div class="syl-num"><small>Sesi</small><b>06</b></div>
+            <div>
+              <h3>Fardhu Wudhu, Pembatalnya, Mandi Wajib &amp; Tayammum</h3>
+              <p>6 Ramadhan (14 Feb 2027 · 15.40 – 17.00 WIB) · Enam fardhu wudhu, hal yang mewajibkan mandi junub, syarat tayammum, serta perkara yang haram bagi yang berhadats.</p>
+            </div>
+            <div class="syl-ar">الوضوء والغسل والتيمم</div>
+          </div>
+          <div class="syl-row">
+            <div class="syl-num"><small>Sesi</small><b>07</b></div>
+            <div>
+              <h3>Syarat Sah Shalat &amp; Waktu-Waktu Shalat Wajib</h3>
+              <p>7 Ramadhan (15 Feb 2027 · 15.40 – 17.00 WIB) · Syarat wajib dan syarat sah shalat sebelum takbiratul ihram, menutup aurat, dan menghadap kiblat.</p>
+            </div>
+            <div class="syl-ar">شروط الصلاة وأوقاتها</div>
+          </div>
+          <div class="syl-row">
+            <div class="syl-num"><small>Sesi</small><b>08</b></div>
+            <div>
+              <h3>Rukun Shalat, Kekhusyukan &amp; Pembatal Shalat</h3>
+              <p>8 Ramadhan (16 Feb 2027 · 15.40 – 17.00 WIB) · Rukun qauli–fi'li–qalbi shalat, tata cara thuma'ninah, serta perkara yang membatalkan shalat.</p>
+            </div>
+            <div class="syl-ar">أركان الصلاة ومبطلاتها</div>
+          </div>
+          <div class="syl-row">
+            <div class="syl-num"><small>Sesi</small><b>09</b></div>
+            <div>
+              <h3>Ringkasan Zakat, Puasa Ramadhan &amp; Haji</h3>
+              <p>9 Ramadhan (17–18 Feb 2027 · 15.40 – 17.00 WIB) · Pokok kewajiban zakat, syarat sah &amp; rukun puasa Ramadhan, serta kewajiban ibadah haji bagi yang mampu.</p>
+            </div>
+            <div class="syl-ar">الزكاة والصوم والحج</div>
+          </div>
+          <div class="syl-row">
+            <div class="syl-num"><small>Sesi</small><b>10</b></div>
+            <div>
+              <h3>Hakikat Ihsan, Tazkiyatun Nafs &amp; Doa Khataman</h3>
+              <p>10 Ramadhan (19 Feb 2027 · 15.40 – 17.00 WIB) · Menjaga tujuh anggota tubuh dan hati dari maksiat batin, ijazah &amp; doa khataman kitab, serta penerbitan E-Sertifikat.</p>
+            </div>
+            <div class="syl-ar">حقيقة الإحسان والختام</div>
+          </div>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. FASILITAS PESERTA -->
+  <section class="lp-sec lp-sec--tight" id="fasilitas" aria-labelledby="fas-h">
+    <div class="f-wrap">
+      <div class="lp-center">
+        <span class="f-badge f-badge--gold" data-reveal="fade">Termasuk dalam Pendaftaran</span>
+        <h2 id="fas-h" class="f-display-lg" data-word-reveal-scroll>Semua fasilitas dalam <em>satu akses</em></h2>
+      </div>
+
+      <div class="lp-grid-3" data-stagger="scale-up">
+        <div class="f-card lp-benefit-card">
+          <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="m16 10 6-3v10l-6-3z"/></svg></span>
+          <h3>10 Sesi Live Zoom Ramadhan</h3>
+          <p>Hadir langsung setiap hari 1 – 10 Ramadhan (9 – 19 Februari 2027) pukul 15.40 – 17.00 WIB bersama Ust. Muhammad Setyo Nugroho, Lc., M.H.</p>
+        </div>
+        <div class="f-card lp-benefit-card">
+          <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg></span>
+          <h3>Kelas Rekaman Selamanya</h3>
+          <p>Seluruh rekaman kajian tersimpan rapi di dasbor dan Ruang Belajar sehingga mudah diulang kapan saja.</p>
+        </div>
+        <div class="f-card lp-benefit-card">
+          <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg></span>
+          <h3>PDF Arab &amp; Terjemah Otomatis</h3>
+          <p>Matan lengkap Risalah Jami'ah berharakat rapi dengan terjemah Bahasa Indonesia dan mufradat kunci per paragraf.</p>
+        </div>
+        <div class="f-card lp-benefit-card">
+          <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5 11 15.5M16 7.5 13 15.5"/></svg></span>
+          <h3>Tasyjir 5 Gaya × 5 Tema</h3>
+          <p>Ringkasan struktur bab otomatis yang dapat diekspor ke PNG 2x, SVG, dan PDF A4 siap cetak untuk catatan pribadi.</p>
+        </div>
+        <div class="f-card lp-benefit-card">
+          <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span>
+          <h3>Pencari Ibarat Turath.io</h3>
+          <p>Verifikasi langsung dalil dan rujukan fikih lintas 8.600+ kitab klasik dengan kata kunci Arab maupun Bahasa Indonesia.</p>
+        </div>
+        <div class="f-card lp-benefit-card">
+          <span class="v-icon-clean" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2 4 6v6c0 5.2 3.4 9.7 8 11 4.6-1.3 8-5.8 8-11V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <h3>Grup WA &amp; E-Sertifikat</h3>
+          <p>Bergabung di grup WhatsApp khusus angkatan untuk pengingat jadwal Zoom dan memperoleh Syahadah Khataman resmi.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:28px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap" data-reveal>
+        <a class="f-btn f-btn--secondary" href="belajar.html?lesson=lsn_risalah_jamiah_01">Intip Pratinjau Ruang Belajar &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. BIAYA & CTA CHECKOUT EKSTERNAL -->
+  <section class="lp-sec" id="daftar" aria-labelledby="daftar-h">
+    <div class="f-wrap">
+      <div class="lp-center">
+        <span class="f-badge f-badge--live" data-reveal="fade">Pendaftaran Angkatan Aktif · Link Pembayaran Resmi</span>
+        <h2 id="daftar-h" class="f-display-lg" data-word-reveal-scroll>Amankan kursimu <em>sekarang</em></h2>
+        <p class="f-subhead" data-reveal style="--r-delay:110ms">Klik tombol pembayaran di bawah untuk melanjutkan ke halaman checkout eksternal resmi Akademi Taufiqul Mubtadiin.</p>
+      </div>
+
+      <div class="lp-pricing-grid" data-stagger="scale-up">
+        <!-- Opsi 1: Tiket Reguler Risalah Jami'ah -->
+        <article class="lp-plan lp-plan--featured">
+          <div class="lp-plan__inner">
+            <div style="display:grid;gap:14px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <span class="f-badge f-badge--live">Kelas Mendatang · Live Zoom</span>
+                <span class="f-badge f-badge--glass">142 / 200 Terisi</span>
+              </div>
+              <div>
+                <h3 style="margin:0 0 4px;font-family:var(--font-serif);font-size:26px;font-weight:500;color:#fafafa">Tiket Reguler — Risalah Jami'ah</h3>
+                <p style="margin:0;font-size:13.5px;color:#d9d6cf">Akses penuh 10 sesi Live Zoom Ramadhan bersama Ust. Muhammad Setyo Nugroho, Lc., M.H., Kelas Rekaman selamanya, PDF Arab sinkron, Tasyjir, dan E-Sertifikat.</p>
+              </div>
+              <div class="lp-price-box">
+                <span class="lp-price-strike">Rp 70.000</span>
+                <span class="lp-price-val">Rp 49.000</span>
+                <span style="display:block;margin-top:4px;font-size:13px;color:#d9d6cf">Hemat 30% · Sekali bayar · Akses selamanya</span>
+              </div>
+              <ul class="lp-check-list">
+                <li><span class="lp-check-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>10 sesi Live Zoom · 1–10 Ramadhan (9–19 Feb 2027) · 15.40–17.00 WIB</span></li>
+                <li><span class="lp-check-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Kelas Rekaman HD + PDF Arab + Terjemah Otomatis</span></li>
+                <li><span class="lp-check-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Tasyjir Mind Map 5 gaya × 5 tema siap cetak</span></li>
+                <li><span class="lp-check-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Grup WhatsApp Kelas &amp; E-Sertifikat Khataman</span></li>
+              </ul>
+            </div>
+            <a class="f-btn f-btn--white f-btn--lg" data-ext-checkout="risalahJamiah" href="https://lynk.id/taufiqulmubtadiin/v452m4xv4l40/checkout" target="_blank" rel="noopener noreferrer" style="width:100%">
+              Daftar &amp; Bayar via Lynk.id &nearr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Opsi 2: Bundling 8 Kitab Ta'sis -->
+        <article class="lp-plan">
+          <div class="lp-plan__inner">
+            <div style="display:grid;gap:14px">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">
+                <span class="f-badge f-badge--gold">Paket Lengkap · Hemat 31%</span>
+              </div>
+              <div>
+                <h3 style="margin:0 0 4px;font-family:var(--font-serif);font-size:25px;font-weight:500">Bundling 8 Kitab Kurikulum Ta'sis</h3>
+                <p class="f-caption" style="margin:0">Ingin sekalian menuntaskan fondasi 8 kitab dasar Ta'sis (77 sesi rekaman) dengan tarif jauh lebih hemat?</p>
+              </div>
+              <div class="lp-price-box">
+                <span class="lp-price-strike">Rp 435.000</span>
+                <span class="lp-price-val">Rp 299.000</span>
+                <span style="display:block;margin-top:4px;font-size:13px;color:var(--ink-muted)">Akses selamanya · 77 Sesi + 8 Kitab PDF</span>
+              </div>
+              <ul class="lp-check-list">
+                <li><span class="lp-check-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Seluruh 8 kitab Kurikulum Ta'sis khatam</span></li>
+                <li><span class="lp-check-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>8 Kitab PDF Arab + terjemah otomatis &amp; mufradat</span></li>
+                <li><span class="lp-check-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Seluruh Tasyjir PNG 2x, SVG &amp; PDF A4 tanpa batas</span></li>
+                <li><span class="lp-check-ico"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></span><span>Lencana Khatam Ta'sis &amp; jalur naik Tatwir</span></li>
+              </ul>
+            </div>
+            <a class="f-btn f-btn--secondary f-btn--lg" data-ext-checkout="bundlingTasis" href="https://checkout.akademitm.example/bundling-tasis" target="_blank" rel="noopener noreferrer" style="width:100%">
+              Checkout Bundling Eksternal &nearr;
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <div class="lp-ext-note" data-reveal>
+        <span>Pembayaran diproses melalui tautan checkout eksternal resmi (QRIS, Virtual Account, E-Wallet). Tautan Zoom &amp; Grup WhatsApp dikirim otomatis setelah transaksi terverifikasi.</span>
+        <a class="f-link" data-ext-checkout="konsultasiWa" href="https://wa.me/6282342903422" target="_blank" rel="noopener noreferrer">Tanya Admin via WhatsApp &nearr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. FAQ KHUSUS KELAS MENDATANG -->
+  <section class="lp-sec lp-sec--tight" id="faq" aria-labelledby="lp-faq-h">
+    <div class="f-wrap">
+      <div class="lp-center">
+        <span class="f-badge f-badge--gold" data-reveal="fade">Tanya Jawab Pendaftaran</span>
+        <h2 id="lp-faq-h" class="f-display-lg" data-word-reveal-scroll>Pertanyaan seputar <em>kelas ini</em></h2>
+      </div>
+      <div class="v-faq" data-stagger="lift">
+        <div class="v-faq-item">
+          <button class="v-faq-btn" type="button" aria-expanded="true">
+            <span>Bagaimana alur pembayaran dan masuk ke Grup WhatsApp kelas?</span>
+            <span class="v-faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="v-faq-body">
+            <div class="v-faq-body__inner">Klik tombol <strong>Lanjut ke Pembayaran Eksternal</strong>, lengkapi nama dan nomor WhatsApp aktif Anda di halaman checkout, lalu selesaikan pembayaran via QRIS, Virtual Account, atau E-Wallet. Akses grup WhatsApp kelas, tautan Zoom, dan kitab PDF langsung dikirim setelah konfirmasi.</div>
+          </div>
+        </div>
+        <div class="v-faq-item">
+          <button class="v-faq-btn" type="button" aria-expanded="false">
+            <span>Bagaimana jika saya berhalangan hadir saat jadwal Live Zoom?</span>
+            <span class="v-faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="v-faq-body">
+            <div class="v-faq-body__inner">Tidak masalah. Setiap selesai pertemuan, rekaman HD langsung diunggah ke Ruang Belajar lengkap dengan sinkronisasi halaman PDF Arab dan Tasyjir yang bisa diakses selamanya.</div>
+          </div>
+        </div>
+        <div class="v-faq-item">
+          <button class="v-faq-btn" type="button" aria-expanded="false">
+            <span>Apakah pemula yang belum bisa baca kitab gundul boleh ikut?</span>
+            <span class="v-faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="v-faq-body">
+            <div class="v-faq-body__inner">Sangat boleh. Matan Risalah Jami'ah di Ruang Belajar dilengkapi harakat penuh, terjemah otomatis Bahasa Indonesia per paragraf, dan daftar mufradat kunci agar mudah diikuti pemula.</div>
+          </div>
+        </div>
+        <div class="v-faq-item">
+          <button class="v-faq-btn" type="button" aria-expanded="false">
+            <span>Apakah peserta mendapatkan E-Sertifikat setelah khatam?</span>
+            <span class="v-faq-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="v-faq-body">
+            <div class="v-faq-body__inner">Ya. Peserta yang menyelesaikan 10 sesi (baik melalui Live Zoom Ramadhan maupun Kelas Rekaman) berhak mengunduh E-Sertifikat Khataman resmi Akademi Taufiqul Mubtadiin.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CLOSING DOUBLE-BEZEL CTA (60s Orbital Gold Ring) -->
+  <section class="lp-sec lp-sec--tight">
+    <div class="f-wrap">
+      <div class="v-frame" data-reveal="scale">
+        <div class="lp-closing">
+          <svg class="v-orbit-ring v-orbit-ring--center" viewBox="0 0 400 400" fill="none" data-loop="orbit" aria-hidden="true">
+            <circle cx="200" cy="200" r="180" stroke="#c99a4a" stroke-width="1" stroke-dasharray="3 10"/>
+            <circle cx="200" cy="200" r="134" stroke="#f9dc95" stroke-width="0.8" stroke-dasharray="2 8"/>
+            <circle cx="200" cy="20" r="3" fill="#f9dc95"/>
+          </svg>
+          <span class="f-badge f-badge--glass" style="position:relative;z-index:1"><i class="v-live-dot" data-loop="blink" aria-hidden="true"></i> Kuota Terbatas · Sisa 58 dari 200 Kursi</span>
+          <h2 class="f-display-lg" style="color:#fafafa;max-width:18ch;position:relative;z-index:1" data-word-reveal-scroll>Mulai khataman <em>Risalah Jami'ah</em> angkatan ini.</h2>
+          <p style="margin:0;color:#d9d6cf;max-width:52ch;font-size:15.5px;position:relative;z-index:1">Daftar sekarang via tautan pembayaran resmi untuk mengamankan kursi Live Zoom, Kelas Rekaman selamanya, PDF Arab sinkron, dan Tasyjir.</p>
+          <div class="lp-cta-row" style="margin-top:6px;position:relative;z-index:1">
+            <a class="f-btn f-btn--white f-btn--lg" data-ext-checkout="risalahJamiah" href="https://lynk.id/taufiqulmubtadiin/v452m4xv4l40/checkout" target="_blank" rel="noopener noreferrer">Daftar Sekarang — Rp 49.000 &nearr;</a>
+            <a class="f-btn f-btn--translucent f-btn--lg" href="kelas-rekaman.html">Lihat Kelas Rekaman Lainnya</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="f-footer">
+  <div class="f-wrap">
+    <div class="f-footer__legal" style="margin-top:0;padding-top:0;border-top:0">
+      <span>&copy; 2026 Akademi Taufiqul Mubtadiin · Menyelaraskan Iman, Islam, dan Ihsan.</span>
+      <span style="display:flex;gap:16px;flex-wrap:wrap">
+        <a class="f-link" href="index.html">Beranda</a>
+        <a class="f-link" href="kelas-rekaman.html">Kelas Rekaman</a>
+        <a class="f-link" href="privacy.html">Privasi</a>
+        <a class="f-link" href="terms.html">Ketentuan</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY EXTERNAL CHECKOUT BAR -->
+<div class="lp-sticky-bar" aria-label="Pendaftaran cepat kelas">
+  <div>
+    <span style="display:block;font-size:11.5px;color:var(--ink-muted)">Risalah Jami'ah · 10 Sesi Ramadhan</span>
+    <span style="display:inline-flex;align-items:baseline;gap:6px">
+      <del class="f-num" style="font-size:12px;color:var(--ink-subtle)">Rp 70.000</del>
+      <b class="f-num" style="font-size:17px;color:var(--brand-gold-soft)">Rp 49.000</b>
+    </span>
+  </div>
+  <a class="f-btn f-btn--primary" data-ext-checkout="risalahJamiah" href="https://lynk.id/taufiqulmubtadiin/v452m4xv4l40/checkout" target="_blank" rel="noopener noreferrer">Daftar Sekarang &nearr;</a>
+</div>
+
+<script type="module">
+import './shared/theme.js';
+import './shared/icons.js';
+import './shared/motion.js';
+import { ACADEMY_META, EXTERNAL_CHECKOUT_LINKS } from './shared/data.js';
+import { api } from './shared/api.js';
+
+function applyExternalLinks(links) {
+  document.querySelectorAll('[data-ext-checkout]').forEach(link => {
+    const key = link.dataset.extCheckout;
+    if (links && links[key]) link.href = links[key];
+  });
+}
+
+applyExternalLinks(EXTERNAL_CHECKOUT_LINKS);
+
+// Sync live configurable external checkout links & quota from backend
+api.getConfig().then(res => {
+  if (!res.ok || !res.data) return;
+  if (res.data.externalCheckoutLinks) applyExternalLinks(res.data.externalCheckoutLinks);
+});
+
+// Live Countdown menuju 1 Ramadhan (9 Februari 2027 · 15.40 WIB)
+const startMs = new Date('2027-02-09T15:40:00+07:00').getTime();
+let remaining = Math.max(0, Math.floor((startMs - Date.now()) / 1000)) || ACADEMY_META.featuredEvent.closesInSec;
+function tickCountdown() {
+  const d = Math.floor(remaining / 86400);
+  const h = Math.floor((remaining % 86400) / 3600);
+  const m = Math.floor((remaining % 3600) / 60);
+  const s = remaining % 60;
+  document.getElementById('cd-d').textContent = String(d).padStart(2, '0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+  if (remaining > 0) remaining--;
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+</script>
+</body>
+</html>

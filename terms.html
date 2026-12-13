@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ketentuan Layanan — Akademi Taufiqul Mubtadiin</title>
+<meta name="theme-color" content="#090909">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+</head>
+<body>
+<div id="atm-public-header"></div>
+
+<main class="f-wrap" style="padding:56px 0 88px;max-width:780px">
+  <span class="f-badge f-badge--blue">Dokumen Resmi</span>
+  <h1 class="f-display-lg" style="margin:14px 0 12px" data-word-reveal>Ketentuan Layanan</h1>
+  <p class="f-subhead">Ketentuan penggunaan kelas Live Zoom, Kelas Rekaman, kitab PDF, dan Tasyjir Akademi Taufiqul Mubtadiin.</p>
+  <div class="f-card" style="margin-top:26px;display:grid;gap:18px">
+    <div>
+      <h2 style="font-family:var(--font-display);font-size:19px;font-weight:600;margin:0 0 6px">1. Akses kelas dan rekaman</h2>
+      <p style="margin:0;color:var(--ink-muted)">Akses kelas aktif segera setelah transaksi terverifikasi. Rekaman kajian dan paket bundling dapat diakses kembali melalui dasbor akun peserta.</p>
+    </div>
+    <div>
+      <h2 style="font-family:var(--font-display);font-size:19px;font-weight:600;margin:0 0 6px">2. Penggunaan kitab PDF dan Tasyjir</h2>
+      <p style="margin:0;color:var(--ink-muted)">Hasil unduhan Tasyjir (PNG, SVG, PDF) dan modul kajian boleh dicetak untuk keperluan muthala'ah pribadi serta catatan majelis ilmu dengan tetap menjaga atribusi akademi.</p>
+    </div>
+    <div>
+      <h2 style="font-family:var(--font-display);font-size:19px;font-weight:600;margin:0 0 6px">3. Etika majelis daring</h2>
+      <p style="margin:0;color:var(--ink-muted)">Peserta menjaga adab bermajelis di sesi Zoom, WhatsApp Group, dan Telegram Akademi Taufiqul Mubtadiin.</p>
+    </div>
+  </div>
+  <div style="margin-top:24px;display:flex;gap:10px;flex-wrap:wrap">
+    <a class="f-btn f-btn--secondary" href="index.html">&larr; Kembali ke Beranda</a>
+    <a class="f-btn f-btn--primary" href="katalog.html">Lihat Kelas Rekaman</a>
+  </div>
+</main>
+
+<div id="atm-public-footer"></div>
+
+<script type="module">
+import { hydrateIcons } from './shared/icons.js';
+import { mountPublicHeader, mountPublicFooter } from './shared/shell.js';
+import { initMotion } from './shared/motion.js';
+
+await mountPublicHeader({ activeNav: '' });
+mountPublicFooter();
+hydrateIcons();
+initMotion();
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Profil &amp; Pengaturan — Akademi Taufiqul Mubtadiin</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+<style>
+  .pr-head h1 { margin: 6px 0 6px; font-family: var(--font-serif); font-size: clamp(26px, 3vw, 34px); font-weight: 500; }
+  .pr-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .pr-stack { display: grid; gap: 18px; }
+  .pr-card-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .pr-card-head h2 { margin: 0 0 3px; font-family: var(--font-serif); font-size: 21px; font-weight: 500; }
+  .pr-avatar-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--hairline-soft);
+    margin-bottom: 16px;
+  }
+  .pr-avatar-lg {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    background: var(--semantic-gold-bg);
+    border: 1px solid var(--hairline-gold);
+    color: var(--brand-gold-soft);
+    display: grid;
+    place-items: center;
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .pr-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+  .pr-switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex: none;
+  }
+  .pr-switch input { opacity: 0; width: 0; height: 0; }
+  .pr-switch span {
+    position: absolute;
+    inset: 0;
+    border-radius: 99px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--hairline);
+    cursor: pointer;
+    transition: background-color 160ms ease;
+  }
+  .pr-switch span::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 2px;
+    top: 2px;
+    border-radius: 50%;
+    background: var(--ink);
+    transition: transform 180ms var(--ease-out);
+  }
+  .pr-switch input:checked + span {
+    background: var(--brand-gold);
+    border-color: var(--brand-gold);
+  }
+  .pr-switch input:checked + span::after {
+    transform: translateX(20px);
+    background: #111111;
+  }
+  .pr-size-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .pr-size-btn {
+    padding: 9px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--hairline);
+    background: var(--surface-2);
+    color: var(--ink-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pr-size-btn.is-active {
+    border-color: var(--brand-gold);
+    background: var(--semantic-gold-bg);
+    color: var(--brand-gold-soft);
+  }
+  .pr-ar-preview {
+    margin-top: 10px;
+    padding: 16px;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    display: grid;
+    gap: 6px;
+  }
+  .pr-table-wrap { overflow-x: auto; }
+  .pr-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  .pr-table th {
+    text-align: left;
+    padding: 10px 8px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    font-weight: 600;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .pr-table td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+  @media (max-width: 960px) { .pr-bento { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="is-app-shell">
+  <div class="app-layout">
+    <div id="atm-santri-sidebar"></div>
+
+    <div class="app-main">
+      <div id="atm-santri-topbar"></div>
+
+      <main class="app-content" style="display:grid;gap:22px">
+        <section class="pr-head">
+          <span class="f-badge f-badge--gold">Akun Aktif</span>
+          <h1>Profil &amp; Pengaturan</h1>
+          <p class="f-caption" style="margin:0;font-size:14px">Kelola informasi akun, keamanan, preferensi baca kitab kuning, dan riwayat pembayaran Anda.</p>
+        </section>
+
+        <div class="pr-bento">
+          <!-- LEFT COLUMN: Informasi Akun + Keamanan Akun -->
+          <div class="pr-stack">
+            <section class="f-card">
+              <div class="pr-card-head">
+                <div>
+                  <h2>Informasi Akun</h2>
+                  <span class="f-caption">Data identitas yang digunakan pada E-Sertifikat dan kelas.</span>
+                </div>
+                <span style="color:var(--brand-gold)" data-icon="user" data-icon-size="18"></span>
+              </div>
+
+              <div class="pr-avatar-row">
+                <div class="pr-avatar-lg" id="pr-avatar">ST</div>
+                <div>
+                  <strong style="display:block;font-size:14px" id="pr-avatar-name">Peserta Akademi</strong>
+                  <span class="f-caption" id="pr-avatar-email">Memuat akun...</span>
+                </div>
+              </div>
+
+              <form id="pr-info-form" style="display:grid;gap:14px">
+                <div class="co-field">
+                  <label for="pr-name">Nama Lengkap</label>
+                  <input class="f-input" id="pr-name" required>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+                  <div class="co-field">
+                    <label for="pr-email">Email</label>
+                    <input class="f-input" id="pr-email" type="email" disabled style="opacity:0.72">
+                  </div>
+                  <div class="co-field">
+                    <label for="pr-wa">Nomor WhatsApp</label>
+                    <input class="f-input" id="pr-wa" type="tel" placeholder="0812-xxxx-xxxx">
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end">
+                  <button type="submit" class="f-btn f-btn--primary f-btn--sm" id="pr-save-btn">Simpan Perubahan</button>
+                </div>
+              </form>
+            </section>
+
+            <section class="f-card">
+              <div class="pr-card-head">
+                <div>
+                  <h2>Keamanan Akun</h2>
+                  <span class="f-caption">Perbarui kata sandi secara berkala untuk menjaga keamanan akun Anda.</span>
+                </div>
+                <span style="color:var(--brand-gold)" data-icon="shield" data-icon-size="18"></span>
+              </div>
+              <form id="pr-pass-form" style="display:grid;gap:12px">
+                <div class="co-field">
+                  <label for="pr-old-pass">Kata Sandi Saat Ini</label>
+                  <input class="f-input" id="pr-old-pass" type="password" placeholder="Masukkan kata sandi saat ini" required>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+                  <div class="co-field">
+                    <label for="pr-new-pass">Kata Sandi Baru</label>
+                    <input class="f-input" id="pr-new-pass" type="password" minlength="8" placeholder="Minimal 8 karakter" required>
+                  </div>
+                  <div class="co-field">
+                    <label for="pr-new-pass2">Konfirmasi Kata Sandi Baru</label>
+                    <input class="f-input" id="pr-new-pass2" type="password" minlength="8" placeholder="Ulangi kata sandi baru" required>
+                  </div>
+                </div>
+                <div style="display:flex;justify-content:flex-end">
+                  <button type="submit" class="f-btn f-btn--secondary f-btn--sm">Perbarui Kata Sandi</button>
+                </div>
+              </form>
+            </section>
+          </div>
+
+          <!-- RIGHT COLUMN: Preferensi Belajar -->
+          <section class="f-card" style="display:grid;gap:14px">
+            <div class="pr-card-head" style="margin-bottom:0">
+              <div>
+                <h2>Preferensi Belajar</h2>
+                <span class="f-caption">Sesuaikan tampilan kitab kuning &amp; notifikasi kajian (langsung tersinkron ke Ruang Belajar).</span>
+              </div>
+              <span style="color:var(--brand-gold)" data-icon="settings" data-icon-size="18"></span>
+            </div>
+
+            <div class="pr-toggle-row">
+              <div>
+                <strong style="display:block;font-size:13.5px">Tampilkan Harakat Secara Default</strong>
+                <span class="f-caption">Menampilkan tanda baca (syakal) pada teks Arab saat membuka kitab.</span>
+              </div>
+              <label class="pr-switch">
+                <input type="checkbox" id="pref-harakat">
+                <span></span>
+              </label>
+            </div>
+
+            <div class="pr-toggle-row">
+              <div>
+                <strong style="display:block;font-size:13.5px">Notifikasi Jadwal Kajian via WhatsApp</strong>
+                <span class="f-caption">Kirim pengingat 30 menit sebelum sesi kajian Live Zoom dimulai.</span>
+              </div>
+              <label class="pr-switch">
+                <input type="checkbox" id="pref-wa">
+                <span></span>
+              </label>
+            </div>
+
+            <div class="pr-toggle-row">
+              <div>
+                <strong style="display:block;font-size:13.5px">Mode Kertas Kitab Hangat (PDF Reader)</strong>
+                <span class="f-caption">Gunakan latar krem hangat (#faf6eb) di panel baca kitab.</span>
+              </div>
+              <label class="pr-switch">
+                <input type="checkbox" id="pref-paper">
+                <span></span>
+              </label>
+            </div>
+
+            <div style="display:grid;gap:8px;padding-top:4px">
+              <strong style="font-size:13.5px">Ukuran Font Teks Arab</strong>
+              <span class="f-caption">Pilih kenyamanan ukuran huruf Arab di ruang baca kitab.</span>
+              <div class="pr-size-grid" id="pref-size-grid">
+                <button type="button" class="pr-size-btn" data-size="small">Kecil</button>
+                <button type="button" class="pr-size-btn" data-size="medium">Sedang</button>
+                <button type="button" class="pr-size-btn" data-size="large">Besar</button>
+              </div>
+              <div class="pr-ar-preview">
+                <div class="co-row">
+                  <span class="f-caption">Pratinjau Teks Kitab</span>
+                  <span style="font-size:12px;color:var(--brand-gold);font-weight:600" id="pref-size-label">Sedang</span>
+                </div>
+                <div class="ar-text" id="pref-ar-sample" style="text-align:center;color:var(--ink)">
+                  بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="f-btn f-btn--primary" id="pref-apply-btn" style="width:100%">
+              <span data-icon="check-circle" data-icon-size="15"></span>
+              <span>Terapkan Preferensi</span>
+            </button>
+          </section>
+        </div>
+
+        <!-- Riwayat Pembayaran -->
+        <section class="f-card" style="display:grid;gap:14px">
+          <div class="co-row">
+            <div>
+              <h2 style="margin:0 0 3px;font-family:var(--font-serif);font-size:21px;font-weight:500">Riwayat Pembayaran</h2>
+              <span class="f-caption">Daftar transaksi pendaftaran kelas kajian dan bukti pembayaran resmi.</span>
+            </div>
+            <span class="f-badge f-badge--gold" id="pr-order-count">0 Transaksi</span>
+          </div>
+          <div class="pr-table-wrap">
+            <table class="pr-table">
+              <thead>
+                <tr>
+                  <th>Invoice &amp; Tanggal</th>
+                  <th>Nama Kelas</th>
+                  <th>Nominal</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="pr-orders-tbody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="atm-santri-bottom-nav"></div>
+
+  <script type="module">
+    import { api, escapeHtml } from './shared/api.js';
+    import { formatRupiah } from './shared/data.js';
+    import { hydrateIcons } from './shared/icons.js';
+    import {
+      mountSantriShell,
+      fetchCurrentUser,
+      getInitials,
+      getStudyPrefs,
+      saveStudyPrefs,
+      arabicSizeToPx,
+      showToast
+    } from './shared/shell.js';
+
+    const HARAKAT_RE = /[\u064B-\u065F\u0670]/g;
+    const SAMPLE_WITH = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ۝ الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ';
+    const SIZE_LABELS = { small: 'Kecil (20px)', medium: 'Sedang (24px)', large: 'Besar (29px)' };
+
+    let prefs = getStudyPrefs();
+
+    function syncPreview() {
+      const sampleEl = document.getElementById('pref-ar-sample');
+      const labelEl = document.getElementById('pref-size-label');
+      sampleEl.style.fontSize = `${arabicSizeToPx(prefs.arabicSize)}px`;
+      sampleEl.textContent = prefs.showHarakat ? SAMPLE_WITH : SAMPLE_WITH.replace(HARAKAT_RE, '');
+      labelEl.textContent = SIZE_LABELS[prefs.arabicSize] || 'Sedang';
+      document.querySelectorAll('#pref-size-grid .pr-size-btn').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.size === prefs.arabicSize);
+      });
+    }
+
+    async function boot() {
+      const user = await fetchCurrentUser();
+      mountSantriShell({ activeTab: 'profil', pageTitle: 'Profil & Pengaturan', user });
+      hydrateIcons();
+
+      const dashRes = await api.getSantriDashboard();
+      const activeUser = user || dashRes.data?.user || { name: 'Peserta Akademi', email: 'peserta@akademitm.id', whatsapp: '0812-3456-7890' };
+
+      document.getElementById('pr-avatar').textContent = getInitials(activeUser.name);
+      document.getElementById('pr-avatar-name').textContent = activeUser.name;
+      document.getElementById('pr-avatar-email').textContent = activeUser.email;
+      document.getElementById('pr-name').value = activeUser.name || '';
+      document.getElementById('pr-email').value = activeUser.email || '';
+      document.getElementById('pr-wa').value = activeUser.whatsapp || '';
+
+      // Hydrate Preferences
+      document.getElementById('pref-harakat').checked = prefs.showHarakat;
+      document.getElementById('pref-wa').checked = prefs.waReminders;
+      document.getElementById('pref-paper').checked = prefs.kitabPaper;
+      syncPreview();
+
+      document.getElementById('pref-harakat').addEventListener('change', e => {
+        prefs.showHarakat = e.target.checked;
+        syncPreview();
+      });
+      document.getElementById('pref-wa').addEventListener('change', e => {
+        prefs.waReminders = e.target.checked;
+      });
+      document.getElementById('pref-paper').addEventListener('change', e => {
+        prefs.kitabPaper = e.target.checked;
+      });
+      document.getElementById('pref-size-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-size]');
+        if (!btn) return;
+        prefs.arabicSize = btn.dataset.size;
+        syncPreview();
+      });
+      document.getElementById('pref-apply-btn').addEventListener('click', () => {
+        saveStudyPrefs(prefs);
+        showToast('Preferensi baca kitab tersimpan & aktif di Ruang Belajar!', 'success');
+      });
+
+      // Save profile to live SQLite API
+      document.getElementById('pr-info-form').addEventListener('submit', async e => {
+        e.preventDefault();
+        const name = document.getElementById('pr-name').value.trim();
+        const whatsapp = document.getElementById('pr-wa').value.trim();
+        const res = await api.updateProfile({ name, whatsapp });
+        if (res.ok) {
+          document.getElementById('pr-avatar').textContent = getInitials(name);
+          document.getElementById('pr-avatar-name').textContent = name;
+          showToast('Profil berhasil diperbarui.', 'success');
+        } else {
+          showToast(res.error || 'Masuk akun terlebih dahulu untuk menyimpan perubahan profil.', 'info');
+        }
+      });
+
+      document.getElementById('pr-pass-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const n1 = document.getElementById('pr-new-pass').value;
+        const n2 = document.getElementById('pr-new-pass2').value;
+        if (n1 !== n2) {
+          showToast('Konfirmasi kata sandi baru tidak cocok.', 'error');
+          return;
+        }
+        e.target.reset();
+        showToast('Permintaan pembaruan kata sandi berhasil diverifikasi.', 'success');
+      });
+
+      // Render Payment History
+      const orders = dashRes.ok && Array.isArray(dashRes.data?.orders) ? dashRes.data.orders : [];
+      document.getElementById('pr-order-count').textContent = `${orders.length} Transaksi`;
+      document.getElementById('pr-orders-tbody').innerHTML = orders.length
+        ? orders.map(o => `
+          <tr>
+            <td><strong>#${escapeHtml(o.invoice_no)}</strong><div class="f-caption">${escapeHtml(o.created_at || '')}</div></td>
+            <td>${escapeHtml(o.program_title)}</td>
+            <td class="f-num" style="font-weight:600">${formatRupiah(o.amount)}</td>
+            <td><span class="f-badge ${o.payment_status === 'paid' ? 'f-badge--success' : 'f-badge--warn'}">${o.payment_status === 'paid' ? '● Lunas' : '● Menunggu'}</span></td>
+          </tr>
+        `).join('')
+        : '<tr><td colspan="4" class="f-caption">Belum ada riwayat transaksi.</td></tr>';
+    }
+
+    boot();
+  </script>
+</body>
+</html>

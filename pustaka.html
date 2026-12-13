@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pustaka Saya &amp; Kitab PDF — Akademi Taufiqul Mubtadiin</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+<style>
+  .pus-head h1 { margin: 0 0 6px; font-family: var(--font-serif); font-size: clamp(26px, 3vw, 34px); font-weight: 500; }
+  .pus-list { display: grid; gap: 14px; }
+  .pus-row-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    padding: 18px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .pus-row-card:hover { border-color: var(--hairline-gold); }
+  .pus-row-card h3 { margin: 6px 0 4px; font-family: var(--font-serif); font-size: 19px; font-weight: 500; }
+  .pus-note-quote {
+    margin-top: 8px;
+    padding: 9px 12px;
+    border-radius: var(--r-sm);
+    background: var(--surface-2);
+    border-left: 2px solid var(--brand-gold);
+    font-size: 13px;
+    color: var(--ink-secondary);
+    font-style: italic;
+  }
+  .pus-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .kitab-pdf-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .kitab-pdf-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    padding: 18px;
+    display: grid;
+    gap: 12px;
+  }
+  @media (max-width: 900px) {
+    .pus-split, .kitab-pdf-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body class="is-app-shell">
+  <div class="app-layout">
+    <div id="atm-santri-sidebar"></div>
+
+    <div class="app-main">
+      <div id="atm-santri-topbar"></div>
+
+      <main class="app-content" style="display:grid;gap:22px">
+        <section class="pus-head">
+          <h1>Pustaka Saya</h1>
+          <p class="f-caption" style="margin:0;font-size:14px">Kumpulan bookmark kajian, ibaroh kitab tersimpan, katalog PDF kitab kuning, sertifikat kelulusan, dan riwayat invoice Anda.</p>
+        </section>
+
+        <nav class="stitch-tabs" id="pus-tabs" role="tablist">
+          <button type="button" class="stitch-tab is-active" data-tab="bookmarks">Bookmark (<span id="pc-bm">0</span>)</button>
+          <button type="button" class="stitch-tab" data-tab="ibarat">Ibaroh Tersimpan (<span id="pc-ib">0</span>)</button>
+          <button type="button" class="stitch-tab" data-tab="kitabs">Katalog Kitab PDF (<span id="pc-kt">0</span>)</button>
+          <button type="button" class="stitch-tab" data-tab="certs">Sertifikat (<span id="pc-ct">0</span>)</button>
+          <button type="button" class="stitch-tab" data-tab="invoices">Invoice (<span id="pc-iv">0</span>)</button>
+        </nav>
+
+        <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between">
+          <input class="f-input" id="pus-search" type="search" placeholder="Cari judul kitab, bab, atau catatan..." style="flex:1 1 280px;max-width:440px">
+          <a class="f-btn f-btn--secondary f-btn--sm" href="ibarat.html">
+            <span data-icon="search" data-icon-size="14"></span>
+            <span>Cari Ibaroh Baru</span>
+          </a>
+        </div>
+
+        <section id="pus-panel"></section>
+      </main>
+    </div>
+  </div>
+
+  <div id="atm-santri-bottom-nav"></div>
+
+  <script type="module">
+    import { api, escapeHtml } from './shared/api.js';
+    import { KITAB_PDFS, formatRupiah } from './shared/data.js';
+    import { iconSvg, hydrateIcons } from './shared/icons.js';
+    import { mountSantriShell, fetchCurrentUser, showToast } from './shared/shell.js';
+
+    let activeTab = 'bookmarks';
+    let q = '';
+    let state = { bookmarks: [], savedIbarat: [], kitabs: [...KITAB_PDFS], certificates: [], orders: [] };
+
+    function fmtTime(sec = 0) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function renderPanel() {
+      const panel = document.getElementById('pus-panel');
+      const needle = q.trim().toLowerCase();
+
+      if (activeTab === 'bookmarks') {
+        const list = state.bookmarks.filter(b => !needle || `${b.label} ${b.lesson_id}`.toLowerCase().includes(needle));
+        panel.innerHTML = `
+          <div class="pus-list">
+            ${list.length ? list.map(b => `
+              <article class="pus-row-card">
+                <div style="flex:1 1 320px">
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px">
+                    <span class="f-badge f-badge--gold">Halaman ${escapeHtml(String(b.pdf_page || 1))}</span>
+                    <span class="f-caption">${iconSvg('clock', 12)} Menit ${fmtTime(b.timestamp_sec || 0)}</span>
+                  </div>
+                  <h3>${escapeHtml(b.label || 'Bookmark Kajian')}</h3>
+                  <div class="pus-note-quote">Tersimpan di Ruang Belajar Sinkron — klik tombol di samping untuk melompat tepat ke menit dan halaman kitab.</div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <a class="f-btn f-btn--secondary f-btn--sm" href="belajar.html?lesson=${encodeURIComponent(b.lesson_id || 'lsn_risalah_jamiah_01')}&t=${Math.floor(b.timestamp_sec || 0)}">
+                    <span>Buka di Ruang Belajar</span> ${iconSvg('arrow-right', 13)}
+                  </a>
+                  <button type="button" class="f-icon-btn" data-del-bm="${escapeHtml(b.id)}" aria-label="Hapus bookmark">${iconSvg('trash', 15)}</button>
+                </div>
+              </article>
+            `).join('') : '<div class="f-card"><p class="f-caption" style="margin:0">Belum ada bookmark tersimpan. Simpan penanda halaman saat menonton di Ruang Belajar.</p></div>'}
+          </div>
+
+          <h2 style="margin:28px 0 12px;font-family:var(--font-serif);font-size:22px;font-weight:500">Sertifikat &amp; Riwayat Transaksi Terbaru</h2>
+          <div class="pus-split">
+            <div class="f-card" style="display:grid;gap:12px">
+              ${state.certificates.length ? `
+                <div class="co-row">
+                  <span class="f-badge f-badge--gold">Sertifikat Khatam</span>
+                  <span class="f-caption" style="color:var(--status-success)">Lulus · Mumtaz</span>
+                </div>
+                <strong style="font-family:var(--font-serif);font-size:19px">${escapeHtml(state.certificates[0].title)}</strong>
+                <span class="f-caption">No. ${escapeHtml(state.certificates[0].certificate_no)}</span>
+                <div>
+                  <a class="f-btn f-btn--primary f-btn--sm" href="/api/certificates/${encodeURIComponent(state.certificates[0].certificate_no)}" target="_blank">
+                    ${iconSvg('download', 14)}<span>Unduh Sertifikat PDF</span>
+                  </a>
+                </div>
+              ` : `
+                <div class="co-row">
+                  <span class="f-badge">Sertifikat Khataman</span>
+                  <span class="f-caption">Belum Terbit</span>
+                </div>
+                <strong style="font-family:var(--font-serif);font-size:19px">Belum ada sertifikat terbit</strong>
+                <span class="f-caption">Selesaikan seluruh sesi kajian pada kelas Anda untuk menerbitkan E-Sertifikat otomatis.</span>
+                <div>
+                  <a class="f-btn f-btn--secondary f-btn--sm" href="kelas-saya.html">Lanjutkan Kelas Saya</a>
+                </div>
+              `}
+            </div>
+            <div class="f-card" style="display:grid;gap:10px">
+              <div class="co-row">
+                <strong style="font-family:var(--font-serif);font-size:19px">Riwayat Invoice</strong>
+                <span class="f-caption">${state.orders.length} Transaksi</span>
+              </div>
+              ${(state.orders.slice(0, 2)).map(o => `
+                <div class="co-row" style="padding-top:8px;border-top:1px solid var(--hairline-soft)">
+                  <div>
+                    <strong style="font-size:13.5px;display:block">#${escapeHtml(o.invoice_no)} — ${escapeHtml(o.program_title)}</strong>
+                    <span class="f-caption">${formatRupiah(o.amount)} · ${escapeHtml(o.payment_method || 'QRIS')}</span>
+                  </div>
+                  <span class="f-badge ${o.payment_status === 'paid' ? 'f-badge--success' : 'f-badge--warn'}">${o.payment_status === 'paid' ? 'Lunas' : 'Menunggu'}</span>
+                </div>
+              `).join('') || '<span class="f-caption">Belum ada riwayat invoice.</span>'}
+            </div>
+          </div>
+        `;
+        panel.querySelectorAll('[data-del-bm]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            await api.deleteBookmark(btn.dataset.delBm);
+            state.bookmarks = state.bookmarks.filter(b => b.id !== btn.dataset.delBm);
+            document.getElementById('pc-bm').textContent = state.bookmarks.length;
+            showToast('Bookmark dihapus.', 'info');
+            renderPanel();
+          });
+        });
+        return;
+      }
+
+      if (activeTab === 'ibarat') {
+        const list = state.savedIbarat.filter(x => !needle || `${x.book_title} ${x.arabic} ${x.translation_id}`.toLowerCase().includes(needle));
+        panel.innerHTML = `<div class="pus-list">${list.length ? list.map(item => `
+          <article class="f-card" style="display:grid;gap:10px">
+            <div class="co-row">
+              <strong style="font-family:var(--font-serif);font-size:18px">${escapeHtml(item.book_title)} — ${escapeHtml(item.author || '')}</strong>
+              <span class="f-badge">Jilid ${escapeHtml(String(item.volume || 1))}, Hal. ${escapeHtml(String(item.page || 1))}</span>
+            </div>
+            <div class="ar-text" style="font-size:21px;padding:12px 14px;border-radius:10px;background:var(--surface-2);border:1px solid var(--hairline-soft)">${escapeHtml(item.arabic)}</div>
+            <p style="margin:0;font-size:13.5px;color:var(--ink-secondary);line-height:1.6">${escapeHtml(item.translation_id || '')}</p>
+            <div style="display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap">
+              <a class="f-btn f-btn--secondary f-btn--sm" href="https://app.turath.io/book/${encodeURIComponent(item.book_id || 11264)}?page=${encodeURIComponent(item.page || 1)}" target="_blank" rel="noopener">
+                Buka Sumber Kitab ${iconSvg('arrow-up-right', 13)}
+              </a>
+              <button type="button" class="f-btn f-btn--danger-ghost f-btn--sm" data-del-ib="${escapeHtml(item.id)}" data-local="${item._local ? '1' : '0'}">${iconSvg('trash', 13)} Hapus</button>
+            </div>
+          </article>
+        `).join('') : '<div class="f-card"><p class="f-caption" style="margin:0">Belum ada ibaroh tersimpan. Cari dan simpan rujukan kitab di menu Pencari Ibaroh.</p></div>'}</div>`;
+        panel.querySelectorAll('[data-del-ib]').forEach(btn => {
+          btn.addEventListener('click', async () => {
+            const id = btn.dataset.delIb;
+            if (btn.dataset.local === '1') {
+              try {
+                const list = JSON.parse(localStorage.getItem('atm_guest_saved_ibarat') || '[]');
+                localStorage.setItem('atm_guest_saved_ibarat', JSON.stringify(list.filter(x => x.id !== id)));
+              } catch {}
+            } else {
+              await api.deleteIbarat(id);
+            }
+            state.savedIbarat = state.savedIbarat.filter(i => i.id !== id);
+            document.getElementById('pc-ib').textContent = state.savedIbarat.length;
+            showToast('Ibaroh dihapus dari pustaka.', 'info');
+            renderPanel();
+          });
+        });
+        return;
+      }
+
+      if (activeTab === 'kitabs') {
+        const list = state.kitabs.filter(k => !needle || `${k.title} ${k.author} ${k.track}`.toLowerCase().includes(needle));
+        panel.innerHTML = `<div class="kitab-pdf-grid">${list.map(k => `
+          <article class="kitab-pdf-card">
+            <div class="co-row">
+              <span class="f-badge f-badge--gold">${escapeHtml(k.track || 'Kitab')}</span>
+              <span class="f-caption">${escapeHtml(String(k.pages || 28))} Halaman</span>
+            </div>
+            <div>
+              <h3 style="margin:0 0 4px;font-family:var(--font-serif);font-size:20px">${escapeHtml(k.title)}</h3>
+              <span class="f-caption">${escapeHtml(k.author)}</span>
+            </div>
+            <div class="ar-text" style="font-size:20px;color:var(--brand-gold)">${escapeHtml(k.arabicTitle || k.arabic_title || '')}</div>
+            <div class="co-row" style="padding-top:10px;border-top:1px solid var(--hairline-soft)">
+              <span class="f-caption">${escapeHtml(k.access || k.access_label || 'PDF Kitab')}</span>
+              <a class="f-btn f-btn--primary f-btn--sm" href="/api/kitabs/${encodeURIComponent(k.id)}/download" target="_blank">
+                ${iconSvg('download', 13)}<span>Unduh / Baca PDF</span>
+              </a>
+            </div>
+          </article>
+        `).join('')}</div>`;
+        return;
+      }
+
+      if (activeTab === 'certs') {
+        panel.innerHTML = `<div class="pus-split">${state.certificates.length ? state.certificates.map(c => `
+          <article class="f-card" style="display:grid;gap:12px">
+            <span class="f-badge f-badge--gold">${escapeHtml(c.track_label || 'Syahadah')}</span>
+            <h3 style="margin:0;font-family:var(--font-serif);font-size:21px">${escapeHtml(c.title)}</h3>
+            <span class="f-caption">Nomor Sertifikat: <strong>${escapeHtml(c.certificate_no)}</strong></span>
+            <div>
+              <a class="f-btn f-btn--primary f-btn--sm" href="/api/certificates/${encodeURIComponent(c.certificate_no)}" target="_blank">
+                ${iconSvg('download', 14)}<span>Unduh E-Sertifikat</span>
+              </a>
+            </div>
+          </article>
+        `).join('') : '<div class="f-card"><p class="f-caption" style="margin:0">Selesaikan 100% sesi kelas untuk menerbitkan E-Sertifikat Syahadah Khataman otomatis.</p></div>'}</div>`;
+        return;
+      }
+
+      // Invoices
+      panel.innerHTML = `<div class="pus-list">${state.orders.length ? state.orders.map(o => `
+        <article class="pus-row-card">
+          <div>
+            <strong style="font-size:15px">#${escapeHtml(o.invoice_no)} — ${escapeHtml(o.program_title)}</strong>
+            <div class="f-caption">${escapeHtml(o.created_at || '')} · ${escapeHtml(o.payment_method || 'QRIS')}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px">
+            <strong class="f-num" style="color:var(--brand-gold)">${formatRupiah(o.amount)}</strong>
+            <span class="f-badge ${o.payment_status === 'paid' ? 'f-badge--success' : 'f-badge--warn'}">${o.payment_status === 'paid' ? 'Lunas' : 'Menunggu'}</span>
+          </div>
+        </article>
+      `).join('') : '<div class="f-card"><p class="f-caption" style="margin:0">Belum ada riwayat transaksi.</p></div>'}</div>`;
+    }
+
+    async function boot() {
+      const user = await fetchCurrentUser();
+      mountSantriShell({ activeTab: 'pustaka', pageTitle: 'Pustaka Saya', user });
+
+      const [dashRes, kitabRes] = await Promise.all([api.getSantriDashboard(), api.getKitabs()]);
+      if (dashRes.ok && dashRes.data) {
+        state.bookmarks = dashRes.data.bookmarks || [];
+        state.savedIbarat = dashRes.data.savedIbarat || [];
+        state.certificates = dashRes.data.certificates || [];
+        state.orders = dashRes.data.orders || [];
+      }
+      // Merge guest browser-saved ibaroh (from ibarat.html without login)
+      try {
+        const localSaved = JSON.parse(localStorage.getItem('atm_guest_saved_ibarat') || '[]');
+        if (Array.isArray(localSaved) && localSaved.length) {
+          const existingKeys = new Set(state.savedIbarat.map(x => `${x.book_id}-${x.page}-${x.arabic}`));
+          localSaved.forEach((item, idx) => {
+            const key = `${item.book_id}-${item.page}-${item.arabic}`;
+            if (!existingKeys.has(key)) {
+              state.savedIbarat.unshift({ ...item, id: item.id || `local_${idx}_${item.book_id}_${item.page}`, _local: true });
+            }
+          });
+        }
+      } catch {}
+      if (kitabRes.ok && Array.isArray(kitabRes.data?.kitabs)) {
+        state.kitabs = kitabRes.data.kitabs;
+      }
+
+      document.getElementById('pc-bm').textContent = state.bookmarks.length;
+      document.getElementById('pc-ib').textContent = state.savedIbarat.length;
+      document.getElementById('pc-kt').textContent = state.kitabs.length;
+      document.getElementById('pc-ct').textContent = state.certificates.length;
+      document.getElementById('pc-iv').textContent = state.orders.length;
+
+      const tabParam = new URLSearchParams(location.search).get('tab');
+      if (tabParam) {
+        activeTab = tabParam;
+        document.querySelectorAll('#pus-tabs .stitch-tab').forEach(b => b.classList.toggle('is-active', b.dataset.tab === activeTab));
+      }
+
+      renderPanel();
+      hydrateIcons();
+
+      document.getElementById('pus-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('[data-tab]');
+        if (!btn) return;
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('#pus-tabs .stitch-tab').forEach(b => b.classList.toggle('is-active', b === btn));
+        renderPanel();
+      });
+      document.getElementById('pus-search').addEventListener('input', e => {
+        q = e.target.value;
+        renderPanel();
+      });
+    }
+
+    boot();
+  </script>
+</body>
+</html>

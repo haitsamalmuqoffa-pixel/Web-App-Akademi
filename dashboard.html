@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dasbor Belajar — Akademi Taufiqul Mubtadiin</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+<style>
+  .dash-greet {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+  .dash-greet h1 {
+    margin: 0 0 6px;
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  .dash-greet p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+
+  .dash-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+    gap: 18px;
+  }
+  .dash-continue {
+    background: var(--hero-surface);
+    border: 1px solid var(--hairline-gold);
+    border-radius: var(--r-xl);
+    padding: 22px;
+    display: grid;
+    gap: 16px;
+    align-content: space-between;
+  }
+  .dash-continue__top {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+  .dash-continue__thumb {
+    width: 84px;
+    height: 108px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    padding: 6px;
+    display: grid;
+    place-items: center;
+  }
+  .dash-continue__thumb img { max-height: 94px; width: auto; object-fit: contain; }
+  .dash-continue h2 {
+    margin: 6px 0 4px;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  .dash-continue__foot {
+    padding-top: 14px;
+    border-top: 1px solid var(--hairline-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .dash-live-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    padding: 22px;
+    display: grid;
+    gap: 14px;
+    align-content: space-between;
+  }
+  .dash-live-card h2 {
+    margin: 4px 0 4px;
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 500;
+  }
+  .dash-cd-box {
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: 14px;
+    display: grid;
+    gap: 4px;
+  }
+  .dash-cd-box strong {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 18px;
+    color: var(--brand-gold);
+  }
+
+  .track-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .track-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-lg);
+    padding: 20px;
+    display: grid;
+    gap: 12px;
+  }
+  .track-card h3 {
+    margin: 2px 0 0;
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 500;
+  }
+
+  .upsell-banner {
+    background: var(--grad-gold);
+    border: 1px solid var(--hairline-gold);
+    border-radius: var(--r-xl);
+    padding: 22px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .upsell-banner h2 {
+    margin: 0 0 6px;
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 500;
+  }
+
+  .quick-access { display: none; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .quick-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-md);
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+  }
+  .quick-card span:first-child { color: var(--brand-gold); }
+
+  @media (max-width: 980px) {
+    .dash-hero-grid { grid-template-columns: 1fr; }
+    .track-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px) {
+    .quick-access { display: grid; }
+  }
+</style>
+</head>
+<body class="is-app-shell">
+  <div class="app-layout">
+    <div id="atm-santri-sidebar"></div>
+
+    <div class="app-main">
+      <div id="atm-santri-topbar"></div>
+
+      <main class="app-content" style="display:grid;gap:24px">
+        <!-- Greeting Header -->
+        <section class="dash-greet">
+          <div>
+            <h1 id="dash-greeting">Ahlan wa Sahlan</h1>
+            <p id="dash-subtext">Memuat ringkasan progres belajar dan jadwal kajian aktif Anda...</p>
+          </div>
+          <span class="f-badge" id="dash-date-pill">
+            <span data-icon="clock" data-icon-size="13"></span>
+            <span id="dash-date-text"></span>
+          </span>
+        </section>
+
+        <!-- Top 2-Column Hero: Continue Watching + Live Zoom Countdown -->
+        <section class="dash-hero-grid">
+          <article class="dash-continue">
+            <div class="dash-continue__top">
+              <div class="dash-continue__thumb">
+                <img id="cw-cover" src="shared/kitab-covers/khataman-risalah-jamiah.png" alt="Cover Kitab">
+              </div>
+              <div style="display:grid;gap:6px">
+                <span class="f-eyebrow" style="display:inline-flex;align-items:center;gap:6px">
+                  <span style="width:7px;height:7px;border-radius:50%;background:var(--brand-gold)"></span>
+                  Lanjutkan Belajar
+                </span>
+                <h2 id="cw-title">Risalah Jami'ah — Sesi 01: Pokok Iman &amp; Islam</h2>
+                <span class="f-caption">Dewan Asatidz Akademi Taufiqul Mubtadiin</span>
+                <div style="display:grid;gap:6px;margin-top:6px">
+                  <div class="co-row" style="font-size:12.5px">
+                    <span class="f-caption">Posisi terakhir</span>
+                    <strong class="f-num" id="cw-time">Menit 13:41 / 72:05</strong>
+                  </div>
+                  <div class="atm-progress"><i id="cw-bar" style="width:32%"></i></div>
+                </div>
+              </div>
+            </div>
+            <div class="dash-continue__foot">
+              <span class="f-caption" id="cw-meta">Kurikulum Ta'sis · PDF Arab &amp; Mind Map sinkron</span>
+              <a class="f-btn f-btn--primary" id="cw-btn" href="belajar.html?lesson=lsn_risalah_jamiah_01">
+                <span>Lanjutkan Belajar</span>
+                <span data-icon="arrow-right" data-icon-size="15"></span>
+              </a>
+            </div>
+          </article>
+
+          <article class="dash-live-card">
+            <div>
+              <div class="co-row" style="margin-bottom:8px">
+                <span class="f-badge f-badge--live"><span class="v-live-dot" data-loop="blink"></span> Jadwal Live Zoom</span>
+                <span class="f-caption">Sabtu &amp; Ahad, 20.00 WIB</span>
+              </div>
+              <h2>Risalah Jami'ah — Pertemuan Berikutnya</h2>
+              <p class="f-caption" style="margin:0">Kajian Talaqqi Interaktif bersama Dewan Asatidz</p>
+            </div>
+
+            <div class="dash-cd-box">
+              <span class="f-caption">Dimulai dalam</span>
+              <strong id="live-cd-text">02 Jam : 14 Menit : 27 Detik</strong>
+            </div>
+
+            <div style="display:grid;gap:8px">
+              <div style="display:flex;gap:8px">
+                <a class="f-btn f-btn--secondary" id="zoom-join-btn" href="https://zoom.us/j/98421034561" target="_blank" rel="noopener" style="flex:1">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none">
+                    <rect width="24" height="24" rx="6" fill="#2D8CFF"/>
+                    <path fill="#FFFFFF" d="M5.5 9.2c0-.94.76-1.7 1.7-1.7h6.1c1.38 0 2.5 1.12 2.5 2.5v4.8c0 .94-.76 1.7-1.7 1.7H8c-1.38 0-2.5-1.12-2.5-2.5V9.2zm11.2 1.5 2.75-2.06c.42-.31 1.05-.01 1.05.51v5.7c0 .52-.63.82-1.05.51l-2.75-2.06v-2.6z"/>
+                  </svg>
+                  <span>Masuk Zoom</span>
+                </a>
+                <a class="f-btn f-btn--secondary" id="wa-group-btn" href="https://chat.whatsapp.com/" target="_blank" rel="noopener">
+                  <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="flex:none">
+                    <circle cx="12" cy="12" r="11" fill="#25D366"/>
+                    <path fill="#FFFFFF" d="M16.95 14.37c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.29.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32z"/>
+                  </svg>
+                  <span>Grup WA</span>
+                </a>
+              </div>
+              <span class="f-caption" style="text-align:center;font-size:11.5px">Ruang Zoom dibuka 15 menit sebelum majelis dimulai</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Mobile Quick Access Grid -->
+        <section class="quick-access" aria-label="Akses Cepat">
+          <a class="quick-card" href="kelas-saya.html"><span data-icon="book-open" data-icon-size="18"></span><span>Kelas Saya</span></a>
+          <a class="quick-card" href="pustaka.html"><span data-icon="bookmark" data-icon-size="18"></span><span>Pustaka Kitab</span></a>
+          <a class="quick-card" href="ibarat.html"><span data-icon="search" data-icon-size="18"></span><span>Pencari Ibaroh</span></a>
+          <a class="quick-card" href="profil.html"><span data-icon="user" data-icon-size="18"></span><span>Profil &amp; Pengaturan</span></a>
+        </section>
+
+        <!-- Progres per Jenjang (3 Cards) -->
+        <section style="display:grid;gap:14px">
+          <div class="co-row">
+            <h2 style="margin:0;font-family:var(--font-serif);font-size:23px;font-weight:500">Progres per Jenjang</h2>
+            <a class="f-link" href="katalog.html">Lihat Kurikulum</a>
+          </div>
+          <div class="track-grid" id="track-grid"></div>
+        </section>
+
+        <!-- Contextual Upgrade / Next Step Banner -->
+        <section class="upsell-banner">
+          <div style="max-width:620px">
+            <h2>Siap Melangkah Lebih Dalam ke Kurikulum <em>Tatwir</em>?</h2>
+            <p class="f-caption" style="margin:0">Lanjutkan telaah kitab Al-Hikam, Shohih Bukhori, dan Tafsir Jalalain bersama Dewan Asatidz Akademi Taufiqul Mubtadiin.</p>
+          </div>
+          <a class="f-btn f-btn--primary" href="katalog.html?track=tatwir">
+            <span>Lihat Kelas Tatwir</span>
+            <span data-icon="arrow-right" data-icon-size="15"></span>
+          </a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="atm-santri-bottom-nav"></div>
+
+  <script type="module">
+    import { api, escapeHtml } from './shared/api.js';
+    import { hydrateIcons } from './shared/icons.js';
+    import { mountSantriShell, fetchCurrentUser, formatTodayLabel } from './shared/shell.js';
+    import { initMotion } from './shared/motion.js';
+
+    function formatMinSec(sec = 0) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function getNextLiveSessionMs() {
+      // Jadwal rutin: Sabtu (6) & Ahad (0) pukul 20:00 WIB (UTC+7)
+      const now = new Date();
+      const wibNow = new Date(now.getTime() + (7 * 60 + now.getTimezoneOffset()) * 60000);
+      let bestDiff = Infinity;
+      for (let d = 0; d <= 7; d++) {
+        const cand = new Date(wibNow);
+        cand.setDate(wibNow.getDate() + d);
+        const dow = cand.getDay();
+        if (dow !== 0 && dow !== 6) continue;
+        cand.setHours(20, 0, 0, 0);
+        const diff = cand.getTime() - wibNow.getTime();
+        if (diff > 0 && diff < bestDiff) bestDiff = diff;
+      }
+      return Number.isFinite(bestDiff) ? bestDiff : 3600 * 1000;
+    }
+
+    function startLiveCountdown() {
+      const targetTs = Date.now() + getNextLiveSessionMs();
+      const tick = () => {
+        const remSec = Math.max(0, Math.floor((targetTs - Date.now()) / 1000));
+        const d = Math.floor(remSec / 86400);
+        const h = Math.floor((remSec % 86400) / 3600);
+        const m = Math.floor((remSec % 3600) / 60);
+        const s = remSec % 60;
+        const el = document.getElementById('live-cd-text');
+        if (el) {
+          el.textContent = d > 0
+            ? `${d} Hari · ${String(h).padStart(2, '0')} Jam : ${String(m).padStart(2, '0')} Menit : ${String(s).padStart(2, '0')} Detik`
+            : `${String(h).padStart(2, '0')} Jam : ${String(m).padStart(2, '0')} Menit : ${String(s).padStart(2, '0')} Detik`;
+        }
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    async function boot() {
+      const user = await fetchCurrentUser();
+      mountSantriShell({ activeTab: 'dashboard', pageTitle: 'Dasbor Belajar', user });
+      document.getElementById('dash-date-text').textContent = formatTodayLabel();
+      startLiveCountdown();
+
+      const res = await api.getSantriDashboard();
+      const data = res.ok ? res.data : null;
+
+      const displayName = (user?.name || data?.user?.name || 'Peserta').split(' ')[0];
+      document.getElementById('dash-greeting').textContent = `Ahlan wa Sahlan, ${displayName}`;
+      const enrolledCount = data?.enrolledPrograms?.length ?? 4;
+      document.getElementById('dash-subtext').textContent =
+        `Anda memiliki ${enrolledCount} kelas kitab aktif di Dasbor Belajar dan 1 jadwal kajian Live Zoom mendatang.`;
+
+      if (data?.continueWatching) {
+        const cw = data.continueWatching;
+        const pct = cw.duration_sec ? Math.min(100, Math.round((cw.position_sec / cw.duration_sec) * 100)) : 32;
+        document.getElementById('cw-title').textContent = cw.title;
+        document.getElementById('cw-time').textContent = `Menit ${formatMinSec(cw.position_sec)} / ${formatMinSec(cw.duration_sec || 4325)}`;
+        document.getElementById('cw-bar').style.width = `${Math.max(8, pct)}%`;
+        document.getElementById('cw-btn').href = `belajar.html?lesson=${encodeURIComponent(cw.lesson_id)}&t=${Math.floor(cw.position_sec || 0)}`;
+      }
+
+      if (data?.settings?.community_links?.whatsapp) {
+        document.getElementById('wa-group-btn').href = data.settings.community_links.whatsapp;
+      }
+
+      const trackLabels = {
+        tasis: { code: 'JENJANG 01', name: "Ta'sis", desc: 'Fondasi Akidah, Fikih & Adab' },
+        tatwir: { code: 'JENJANG 02', name: 'Tatwir', desc: 'Pendalaman Kitab Induk' },
+        tematik: { code: 'JENJANG 03', name: 'Tematik', desc: 'Kajian Aplikatif & Tadabbur' }
+      };
+      const stats = data?.trackStats || [
+        { track: 'tasis', owned: 2, total: 8, pct: 25 },
+        { track: 'tatwir', owned: 1, total: 3, pct: 33 },
+        { track: 'tematik', owned: 1, total: 5, pct: 20 }
+      ];
+
+      document.getElementById('track-grid').innerHTML = stats.map(st => {
+        const meta = trackLabels[st.track] || { code: 'JENJANG', name: st.track, desc: '' };
+        const badgeClass = st.pct >= 100 ? 'f-badge--gold' : st.pct > 0 ? 'f-badge--success' : '';
+        const badgeText = st.pct >= 100 ? 'Khatam' : st.pct > 0 ? 'Aktif' : 'Belum Mulai';
+        return `
+          <article class="track-card">
+            <div class="co-row">
+              <div>
+                <span class="f-eyebrow" style="font-size:10.5px">${meta.code}</span>
+                <h3>${meta.name}</h3>
+              </div>
+              <span class="f-badge ${badgeClass}">${badgeText}</span>
+            </div>
+            <p class="f-caption" style="margin:0">${meta.desc}</p>
+            <div style="display:grid;gap:6px">
+              <div class="co-row" style="font-size:12.5px">
+                <strong style="color:var(--brand-gold)">${st.pct}% Berjalan</strong>
+                <span class="f-caption f-num">${st.owned} dari ${st.total} Kitab</span>
+              </div>
+              <div class="atm-progress"><i style="width:${Math.max(4, st.pct)}%"></i></div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      hydrateIcons();
+      initMotion();
+    }
+
+    boot();
+  </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+export { healthService } from './health.service.js';
+export { authService } from './auth.service.js';
+export { userService } from './user.service.js';
+export { catalogService } from './catalog.service.js';
+export { commerceService } from './commerce.service.js';
+export { learningService } from './learning.service.js';
+export { ibaratService } from './ibarat.service.js';
+export { dashboardService } from './dashboard.service.js';
+export { adminService } from './admin.service.js';

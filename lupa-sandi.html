@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lupa Kata Sandi — Akademi Taufiqul Mubtadiin</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+</head>
+<body class="auth-page">
+  <header class="auth-topbar">
+    <a class="f-btn f-btn--ghost f-btn--sm" href="masuk.html">
+      <span data-icon="arrow-left" data-icon-size="15"></span>
+      <span>Kembali ke Masuk</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button type="button" class="f-icon-btn" data-theme-toggle aria-label="Ganti tema"></button>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card-wrap v-persp">
+      <div class="v-frame" data-hero-enter="tilt3d">
+        <div class="v-frame__inner auth-card" id="otp-stage-container"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="atm-public-footer"></div>
+
+  <script type="module">
+    import { escapeHtml } from './shared/api.js';
+    import { iconSvg, hydrateIcons } from './shared/icons.js';
+    import { mountPublicFooter, showToast } from './shared/shell.js';
+    import { initMotion } from './shared/motion.js';
+    import './shared/theme.js';
+
+    mountPublicFooter();
+    hydrateIcons();
+    initMotion();
+
+    let stage = 1; // 1 = request, 2 = OTP verify (Stitch default screen), 3 = new password
+    let targetContact = '0812-3456-7890';
+    let resendSec = 45;
+    let timer = null;
+
+    function startResendTimer() {
+      clearInterval(timer);
+      resendSec = 45;
+      timer = setInterval(() => {
+        resendSec = Math.max(0, resendSec - 1);
+        const el = document.getElementById('otp-resend-sec');
+        if (el) el.textContent = resendSec > 0 ? `Kirim ulang dalam 00:${String(resendSec).padStart(2, '0')}` : 'Kirim ulang kode OTP';
+      }, 1000);
+    }
+
+    function render() {
+      const box = document.getElementById('otp-stage-container');
+
+      if (stage === 1) {
+        clearInterval(timer);
+        box.innerHTML = `
+          <div class="auth-header">
+            <span class="v-icon-clean" style="width:46px;height:46px">${iconSvg('shield', 22)}</span>
+            <h1>Pemulihan <em>Kata Sandi</em></h1>
+            <p>Masukkan nomor WhatsApp atau alamat email terdaftar untuk menerima kode verifikasi 6 digit.</p>
+          </div>
+          <form id="otp-req-form" style="display:grid;gap:14px">
+            <div class="co-field">
+              <label for="otp-contact">Email atau Nomor WhatsApp</label>
+              <input class="f-input" id="otp-contact" placeholder="nama@email.com atau 0812-xxxx-xxxx" value="${escapeHtml(targetContact)}" required>
+            </div>
+            <button type="submit" class="f-btn f-btn--primary" style="width:100%">
+              <span>Kirim Kode OTP</span>
+              ${iconSvg('arrow-right', 15)}
+            </button>
+          </form>
+        `;
+        document.getElementById('otp-req-form').addEventListener('submit', e => {
+          e.preventDefault();
+          targetContact = document.getElementById('otp-contact').value.trim();
+          stage = 2;
+          startResendTimer();
+          showToast(`Kode OTP 6 digit telah dikirim ke ${targetContact}`, 'success');
+          render();
+        });
+        return;
+      }
+
+      if (stage === 2) {
+        box.innerHTML = `
+          <div class="auth-header">
+            <span class="v-icon-clean" style="width:46px;height:46px">${iconSvg('message-circle', 22)}</span>
+            <h1>Kode OTP <em>Terkirim</em></h1>
+            <p>Masukkan 6 digit kode verifikasi yang kami kirimkan ke <strong style="color:var(--ink)">${escapeHtml(targetContact)}</strong>.</p>
+          </div>
+          <form id="otp-verify-form" style="display:grid;gap:16px">
+            <div class="otp-grid">
+              ${Array.from({ length: 6 }, (_, i) => `<input class="otp-cell" inputmode="numeric" maxlength="1" data-otp-idx="${i}" aria-label="Digit ${i + 1}" required>`).join('')}
+            </div>
+            <button type="submit" class="f-btn f-btn--primary" style="width:100%">
+              <span>Verifikasi Kode</span>
+              ${iconSvg('arrow-right', 15)}
+            </button>
+          </form>
+          <div style="display:flex;align-items:center;justify-content:space-between;font-size:13px">
+            <button type="button" class="f-btn f-btn--ghost f-btn--sm" id="otp-resend-btn">
+              <span id="otp-resend-sec">Kirim ulang dalam 00:${String(resendSec).padStart(2, '0')}</span>
+            </button>
+            <button type="button" class="f-link" id="otp-change-btn" style="background:none;border:0;cursor:pointer">Ubah Nomor</button>
+          </div>
+        `;
+
+        const cells = [...box.querySelectorAll('.otp-cell')];
+        cells[0]?.focus();
+        cells.forEach((cell, idx) => {
+          cell.addEventListener('input', () => {
+            cell.value = cell.value.replace(/\D/g, '').slice(0, 1);
+            if (cell.value && cells[idx + 1]) cells[idx + 1].focus();
+          });
+          cell.addEventListener('keydown', e => {
+            if (e.key === 'Backspace' && !cell.value && cells[idx - 1]) cells[idx - 1].focus();
+          });
+          cell.addEventListener('paste', e => {
+            const digits = (e.clipboardData?.getData('text') || '').replace(/\D/g, '').slice(0, 6);
+            if (!digits) return;
+            e.preventDefault();
+            digits.split('').forEach((d, k) => { if (cells[k]) cells[k].value = d; });
+            cells[Math.min(digits.length, 5)]?.focus();
+          });
+        });
+
+        document.getElementById('otp-change-btn').addEventListener('click', () => { stage = 1; render(); });
+        document.getElementById('otp-resend-btn').addEventListener('click', () => {
+          if (resendSec > 0) return;
+          startResendTimer();
+          showToast(`Kode OTP baru dikirim ulang ke ${targetContact}`, 'info');
+        });
+        document.getElementById('otp-verify-form').addEventListener('submit', e => {
+          e.preventDefault();
+          const code = cells.map(c => c.value).join('');
+          if (code.length < 6) {
+            showToast('Masukkan seluruh 6 digit kode OTP.', 'error');
+            return;
+          }
+          clearInterval(timer);
+          stage = 3;
+          showToast('Verifikasi berhasil! Silakan buat kata sandi baru.', 'success');
+          render();
+        });
+        return;
+      }
+
+      // Stage 3: Set New Password
+      box.innerHTML = `
+        <div class="auth-header">
+          <span class="v-icon-clean" style="width:46px;height:46px">${iconSvg('check-circle', 22)}</span>
+          <h1>Buat Kata Sandi <em>Baru</em></h1>
+          <p>Pastikan kata sandi baru minimal 8 karakter agar akun Anda tetap aman.</p>
+        </div>
+        <form id="otp-reset-form" style="display:grid;gap:14px">
+          <div class="co-field">
+            <label for="new-p1">Kata Sandi Baru</label>
+            <input class="f-input" id="new-p1" type="password" minlength="8" placeholder="Minimal 8 karakter" required>
+          </div>
+          <div class="co-field">
+            <label for="new-p2">Ulangi Kata Sandi Baru</label>
+            <input class="f-input" id="new-p2" type="password" minlength="8" placeholder="Ulangi kata sandi baru" required>
+          </div>
+          <button type="submit" class="f-btn f-btn--primary" style="width:100%">Simpan Kata Sandi Baru</button>
+        </form>
+      `;
+      document.getElementById('otp-reset-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const a = document.getElementById('new-p1').value;
+        const b = document.getElementById('new-p2').value;
+        if (a !== b) {
+          showToast('Konfirmasi kata sandi tidak cocok.', 'error');
+          return;
+        }
+        showToast('Kata sandi diperbarui! Silakan masuk dengan sandi baru.', 'success');
+        setTimeout(() => { location.href = 'masuk.html'; }, 700);
+      });
+    }
+
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "name": "akademi-taufiqul-mubtadiin-monorepo",
+  "version": "3.0.0",
+  "private": true,
+  "description": "Monorepo Full-Stack EdTech — Akademi Taufiqul Mubtadiin (React + Vite Web App & Express + Drizzle + Postgres + Better Auth API)",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "npm --workspace=@akademi/api run start",
+    "dev:api": "npm --workspace=@akademi/api run dev",
+    "dev:web": "npm --workspace=@akademi/web run dev",
+    "build": "npm --workspace=@akademi/web run build && npm --workspace=@akademi/api run build",
+    "build:api": "npm --workspace=@akademi/api run build",
+    "build:web": "npm --workspace=@akademi/web run build",
+    "typecheck": "npm --workspace=@akademi/api run typecheck",
+    "db:local": "npm --workspace=@akademi/api run db:local",
+    "db:generate": "npm --workspace=@akademi/api run db:generate",
+    "db:migrate": "npm --workspace=@akademi/api run db:migrate",
+    "db:push": "npm --workspace=@akademi/api run db:push",
+    "db:seed": "npm --workspace=@akademi/api run db:seed",
+    "db:studio": "npm --workspace=@akademi/api run db:studio",
+    "test:api": "npm --workspace=@akademi/api run test",
+    "legacy:api": "node server/index.mjs"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

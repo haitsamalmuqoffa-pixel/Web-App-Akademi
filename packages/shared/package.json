@@ -1,0 +1,11 @@
+{
+  "name": "@akademi/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./api": "./src/api.js",
+    "./data": "./src/data.js",
+    "./prefs": "./src/prefs.js"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "@akademi/api",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Akademi Taufiqul Mubtadiin Backend API — Express.js v5, Drizzle ORM + PostgreSQL, Better Auth",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "db:local": "tsx src/db/local-pg.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio",
+    "db:seed": "tsx src/db/seed.ts",
+    "test": "tsx src/test/api.test.ts"
+  },
+  "dependencies": {
+    "@akademi/shared": "1.0.0",
+    "better-auth": "^1.2.5",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.45.2",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.1.0",
+    "pg": "^8.14.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.17",
+    "@types/express": "^5.0.1",
+    "@types/node": "^22.13.10",
+    "@types/pg": "^8.11.11",
+    "drizzle-kit": "^0.31.4",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2"
+  }
+}

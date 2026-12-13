@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Katalog Kelas Kajian — Akademi Taufiqul Mubtadiin</title>
+<meta name="description" content="Jelajahi seluruh 18 program kajian kitab kuning terstruktur: Live Zoom, Kurikulum Ta'sis (8 Kitab), Kurikulum Tatwir (3 Kitab), Kelas Tematik (5 Kelas), dan Bundling.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+<style>
+  .cat-main { padding: 36px 0 24px; display: grid; gap: 24px; }
+  .cat-head h1 {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: clamp(30px, 4vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.025em;
+  }
+  .cat-head p { margin: 0; color: var(--ink-muted); font-size: 15px; }
+
+  .cat-controls { display: grid; gap: 14px; }
+  .cat-search-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .cat-search-box {
+    position: relative;
+    flex: 1 1 360px;
+    max-width: 520px;
+  }
+  .cat-search-box .atm-ico {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--ink-muted);
+    pointer-events: none;
+  }
+  .cat-search-box .f-input { width: 100%; padding-left: 40px; min-height: 44px; }
+  .cat-sort-wrap { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink-muted); }
+
+  .pill-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .filter-pill {
+    min-height: 36px;
+    padding: 0 15px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--hairline);
+    background: var(--surface-1);
+    color: var(--ink-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 150ms ease;
+  }
+  .filter-pill:hover { border-color: var(--hairline-gold); color: var(--ink); }
+  .filter-pill.is-active {
+    background: var(--cta-gold-bg);
+    color: #111111;
+    border-color: rgba(246, 213, 131, 0.5);
+    font-weight: 700;
+  }
+
+  /* Bundling Highlight Banner */
+  .bundle-strip {
+    background: var(--grad-gold);
+    border: 1px solid var(--hairline-gold);
+    border-radius: var(--r-xl);
+    padding: 20px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .bundle-strip h2 {
+    margin: 4px 0 4px;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 500;
+  }
+
+  /* Stitch 3-Col Catalog Cards */
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .cat-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow-card);
+    transition: transform 200ms var(--ease-out), border-color 180ms ease, box-shadow 200ms ease;
+  }
+  .cat-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--hairline-gold);
+    box-shadow: var(--shadow-float);
+  }
+  .cat-card__media {
+    position: relative;
+    height: 192px;
+    padding: 16px;
+    background: radial-gradient(75% 70% at 50% 20%, rgba(229, 181, 87, 0.14), transparent 72%), linear-gradient(160deg, #1a1917 0%, #0d0d0f 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+  .cat-card__media img {
+    height: 154px;
+    width: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.58));
+  }
+  .cat-card__tag { position: absolute; top: 12px; left: 12px; }
+  .cat-card__body {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .cat-card__title {
+    margin: 0 0 8px;
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1.24;
+  }
+  .cat-card__meta { display: grid; gap: 5px; font-size: 12.5px; color: var(--ink-muted); }
+  .cat-card__meta span { display: inline-flex; align-items: center; gap: 6px; }
+  .cat-card__foot {
+    padding-top: 14px;
+    border-top: 1px solid var(--hairline-soft);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .cat-price-label { display: block; font-size: 11px; color: var(--ink-muted); }
+  .cat-price-val {
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--brand-gold);
+  }
+
+  .cat-empty {
+    text-align: center;
+    padding: 56px 24px;
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+  }
+  .cat-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding-top: 8px;
+  }
+  .page-btn {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--hairline);
+    background: var(--surface-1);
+    color: var(--ink-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .page-btn.is-active {
+    background: var(--cta-gold-bg);
+    color: #111111;
+    border-color: rgba(246, 213, 131, 0.5);
+  }
+
+  @media (max-width: 980px) { .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .cat-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div id="atm-public-header"></div>
+
+  <main class="f-wrap cat-main">
+    <section class="cat-head">
+      <h1 data-word-reveal>Katalog Kelas <em>Kajian</em></h1>
+      <p data-hero-enter="fade">Jelajahi seluruh 18 program kajian kitab kuning terstruktur bersama Dewan Asatidz Akademi Taufiqul Mubtadiin.</p>
+    </section>
+
+    <section class="cat-controls" data-hero-enter="lift">
+      <div class="cat-search-row">
+        <div class="cat-search-box">
+          <span data-icon="search" data-icon-size="16"></span>
+          <input class="f-input" id="cat-search" type="search" placeholder="Cari judul kitab, pengarang, atau bidang ilmu...">
+        </div>
+        <div class="cat-sort-wrap">
+          <label for="cat-format-select">Format:</label>
+          <select class="f-select" id="cat-format-select">
+            <option value="all">Semua Format</option>
+            <option value="Live Zoom">Live Zoom</option>
+            <option value="Rekaman">Rekaman / E-Course</option>
+            <option value="Bundling">Paket Bundling</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pill-group" id="cat-track-pills" role="tablist">
+        <button type="button" class="filter-pill is-active" data-track="all">Semua</button>
+        <button type="button" class="filter-pill" data-track="live">Live Zoom</button>
+        <button type="button" class="filter-pill" data-track="tasis">Kurikulum Ta'sis</button>
+        <button type="button" class="filter-pill" data-track="tatwir">Kurikulum Tatwir</button>
+        <button type="button" class="filter-pill" data-track="tematik">Kelas Tematik</button>
+        <button type="button" class="filter-pill" data-track="bundle">Bundling Hemat</button>
+      </div>
+    </section>
+
+    <!-- Bundling Highlight -->
+    <section class="bundle-strip" data-reveal="lift">
+      <div>
+        <span class="f-badge f-badge--gold">Rekomendasi Kurikulum Dasar · Hemat 25%</span>
+        <h2>Paket Bundling 8 Kitab Kurikulum Ta'sis</h2>
+        <p class="f-caption" style="margin:0">Akses selamanya seluruh 8 kitab fondasi Ta'sis, PDF Arab berharakat, dan Mind Map Tasyjir siap cetak. Gunakan kode <strong>TASISBUNDLE</strong>.</p>
+      </div>
+      <button type="button" class="f-btn f-btn--primary" id="bundle-cta-btn">
+        <span>Ambil Paket Bundling</span>
+        <span data-icon="arrow-right" data-icon-size="15"></span>
+      </button>
+    </section>
+
+    <div class="cat-grid" id="cat-grid"></div>
+    <div class="cat-empty" id="cat-empty" hidden>
+      <span style="color:var(--brand-gold)" data-icon="search" data-icon-size="28"></span>
+      <h3 style="margin:0;font-family:var(--font-serif);font-size:22px">Kelas tidak ditemukan</h3>
+      <p class="f-caption" style="margin:0">Coba ubah kata kunci pencarian atau pilih kategori jenjang lainnya.</p>
+      <button type="button" class="f-btn f-btn--secondary f-btn--sm" id="cat-reset-btn">Reset Filter</button>
+    </div>
+
+    <nav class="cat-pagination" id="cat-pagination" aria-label="Halaman Katalog"></nav>
+  </main>
+
+  <div id="atm-public-footer"></div>
+
+  <script type="module">
+    import { api, escapeHtml } from './shared/api.js';
+    import { PROGRAMS, formatRupiah } from './shared/data.js';
+    import { iconSvg, hydrateIcons } from './shared/icons.js';
+    import { mountPublicHeader, mountPublicFooter } from './shared/shell.js';
+    import { openCheckoutDrawer } from './shared/checkout-drawer.js';
+    import { initMotion } from './shared/motion.js';
+
+    const PAGE_SIZE = 9;
+    let allPrograms = [...PROGRAMS];
+    let state = { track: 'all', format: 'all', q: '', page: 1 };
+
+    function getFiltered() {
+      const q = state.q.trim().toLowerCase();
+      return allPrograms.filter(p => {
+        const track = (p.track || p.curriculum_track || '').toLowerCase();
+        const fmt = (p.format || p.type || '').toLowerCase();
+        if (state.track !== 'all' && track !== state.track) return false;
+        if (state.format !== 'all' && !fmt.includes(state.format.toLowerCase())) return false;
+        if (q) {
+          const hay = `${p.title} ${p.author} ${p.trackLabel || p.track_label || ''} ${p.synopsis || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function render() {
+      const grid = document.getElementById('cat-grid');
+      const empty = document.getElementById('cat-empty');
+      const pag = document.getElementById('cat-pagination');
+      const list = getFiltered();
+      const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+      if (state.page > totalPages) state.page = 1;
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.hidden = false;
+        pag.innerHTML = '';
+        return;
+      }
+
+      empty.hidden = true;
+      const start = (state.page - 1) * PAGE_SIZE;
+      const slice = list.slice(start, start + PAGE_SIZE);
+
+      grid.innerHTML = slice.map(p => {
+        const cover = p.coverImage || p.cover_image || 'shared/kitab-covers/khataman-risalah-jamiah.png';
+        const trackLabel = p.trackLabel || p.track_label || 'Kajian';
+        const sessions = p.sessions || p.sessions_count || 6;
+        return `
+          <article class="cat-card">
+            <div class="cat-card__media">
+              <span class="f-badge f-badge--gold cat-card__tag">${escapeHtml(trackLabel)} · ${escapeHtml(p.status || 'Aktif')}</span>
+              <img src="${escapeHtml(cover)}" alt="${escapeHtml(p.title)}" loading="lazy">
+            </div>
+            <div class="cat-card__body">
+              <div>
+                <h2 class="cat-card__title">${escapeHtml(p.title)}</h2>
+                <div class="cat-card__meta">
+                  <span>${iconSvg('user', 13)} ${escapeHtml(p.author)}</span>
+                  <span>${iconSvg('video', 13)} ${escapeHtml(String(sessions))} Pertemuan · ${escapeHtml(p.format || p.type || 'Rekaman')}</span>
+                </div>
+              </div>
+              <div class="cat-card__foot">
+                <div>
+                  <span class="cat-price-label">Biaya Program</span>
+                  <span class="cat-price-val">${formatRupiah(p.price)}</span>
+                </div>
+                <div style="display:flex;gap:6px">
+                  <a class="f-btn f-btn--primary f-btn--sm" href="detail-kelas.html?slug=${encodeURIComponent(p.slug)}">Lihat Detail</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      if (totalPages <= 1) {
+        pag.innerHTML = '';
+      } else {
+        let html = '';
+        for (let i = 1; i <= totalPages; i++) {
+          html += `<button type="button" class="page-btn ${i === state.page ? 'is-active' : ''}" data-page="${i}">${i}</button>`;
+        }
+        if (state.page < totalPages) {
+          html += `<button type="button" class="page-btn" data-page="${state.page + 1}">Berikutnya &rsaquo;</button>`;
+        }
+        pag.innerHTML = html;
+      }
+    }
+
+    async function boot() {
+      const qs = new URLSearchParams(location.search);
+      if (qs.get('track')) state.track = qs.get('track');
+      if (qs.get('q')) state.q = qs.get('q');
+
+      await mountPublicHeader({ activeNav: 'katalog' });
+      mountPublicFooter();
+      hydrateIcons();
+
+      // Sync initial UI state from URL query
+      document.getElementById('cat-search').value = state.q;
+      document.querySelectorAll('#cat-track-pills .filter-pill').forEach(b => {
+        b.classList.toggle('is-active', b.dataset.track === state.track);
+      });
+
+      render();
+      initMotion();
+
+      document.getElementById('cat-search').addEventListener('input', e => {
+        state.q = e.target.value;
+        state.page = 1;
+        render();
+      });
+      document.getElementById('cat-format-select').addEventListener('change', e => {
+        state.format = e.target.value;
+        state.page = 1;
+        render();
+      });
+      document.getElementById('cat-track-pills').addEventListener('click', e => {
+        const btn = e.target.closest('[data-track]');
+        if (!btn) return;
+        state.track = btn.dataset.track;
+        state.page = 1;
+        document.querySelectorAll('#cat-track-pills .filter-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+      document.getElementById('cat-pagination').addEventListener('click', e => {
+        const btn = e.target.closest('[data-page]');
+        if (!btn) return;
+        state.page = Number(btn.dataset.page);
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+      document.getElementById('cat-reset-btn').addEventListener('click', () => {
+        state = { track: 'all', format: 'all', q: '', page: 1 };
+        document.getElementById('cat-search').value = '';
+        document.getElementById('cat-format-select').value = 'all';
+        document.querySelectorAll('#cat-track-pills .filter-pill').forEach(b => b.classList.toggle('is-active', b.dataset.track === 'all'));
+        render();
+      });
+      document.getElementById('bundle-cta-btn').addEventListener('click', () => {
+        const bundle = allPrograms.find(p => (p.track || p.curriculum_track) === 'bundle' || p.slug.includes('bundling')) || allPrograms[0];
+        openCheckoutDrawer(bundle);
+      });
+
+      const res = await api.getPrograms();
+      if (res.ok && Array.isArray(res.data?.programs) && res.data.programs.length) {
+        allPrograms = res.data.programs;
+        render();
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>

@@ -1,0 +1,626 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pencari Ibaroh — Akademi Taufiqul Mubtadiin</title>
+<meta name="description" content="Cari matan dan syarah berdasarkan kategori buku Fikih, Aqidah, Tasawuf, Hadis, Tafsir, dan Ushul Fikih secara instan tanpa login.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+<style>
+  /* Google-Style Centered Empty State vs Compact Results State */
+  .ib-stage {
+    width: min(100% - 36px, 860px);
+    margin: 0 auto;
+    padding: 28px 0 48px;
+    transition: padding 220ms var(--ease-out);
+  }
+  .ib-stage.is-idle {
+    min-height: calc(100vh - 180px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 36px 0 64px;
+  }
+
+  .ib-hero-block {
+    width: 100%;
+    max-width: 680px;
+    display: grid;
+    gap: 18px;
+    justify-items: center;
+  }
+  .ib-stage:not(.is-idle) .ib-hero-block {
+    max-width: 100%;
+    justify-items: stretch;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .ib-brand-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 500;
+    letter-spacing: -0.028em;
+    line-height: 1.08;
+  }
+  .ib-brand-sub {
+    margin: -6px 0 4px;
+    font-size: 14.5px;
+    color: var(--ink-muted);
+  }
+  .ib-stage:not(.is-idle) .ib-brand-title {
+    font-size: 24px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ib-stage:not(.is-idle) .ib-brand-sub,
+  .ib-stage:not(.is-idle) .ib-suggestions {
+    display: none;
+  }
+
+  /* Pill Google-Style Search Bar */
+  .ib-search-form { width: 100%; display: grid; gap: 12px; }
+  .ib-search-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 6px 6px 18px;
+    border-radius: var(--r-pill);
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    box-shadow: var(--shadow-card);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+  .ib-search-pill:focus-within {
+    border-color: var(--brand-gold);
+    box-shadow: 0 0 0 3px var(--accent-ring), var(--shadow-card);
+  }
+  .ib-search-pill input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 15px;
+    outline: none;
+  }
+  .ib-search-pill input::placeholder { color: var(--ink-subtle); }
+  .ib-clear-btn {
+    width: 30px; height: 30px; border: 0; border-radius: 50%;
+    background: transparent; color: var(--ink-muted);
+    display: inline-grid; place-items: center; cursor: pointer;
+  }
+  .ib-clear-btn:hover { background: var(--surface-2); color: var(--ink); }
+  .ib-search-pill .f-btn { border-radius: var(--r-pill); min-height: 40px; padding: 0 22px; }
+
+  /* Category Pills (Kategori Buku) */
+  .ib-cat-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+  }
+  .ib-stage.is-idle .ib-cat-row { justify-content: center; }
+  .ib-cat-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-subtle);
+    margin-right: 4px;
+  }
+  .cat-pill {
+    min-height: 32px;
+    padding: 0 13px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--hairline);
+    background: var(--surface-1);
+    color: var(--ink-secondary);
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 140ms ease;
+  }
+  .cat-pill:hover { border-color: var(--hairline-gold); color: var(--ink); }
+  .cat-pill.is-active {
+    background: var(--cta-gold-bg);
+    color: #111111;
+    border-color: rgba(246, 213, 131, 0.5);
+    font-weight: 700;
+  }
+
+  /* Quick Search Suggestions (Only visible in idle Google Home state) */
+  .ib-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .ib-sug-btn {
+    padding: 5px 12px;
+    border-radius: var(--r-pill);
+    border: 1px solid var(--hairline-soft);
+    background: var(--surface-2);
+    color: var(--ink-secondary);
+    font-size: 12.5px;
+    cursor: pointer;
+    transition: border-color 140ms ease, color 140ms ease;
+  }
+  .ib-sug-btn:hover { border-color: var(--hairline-gold); color: var(--brand-gold-soft); }
+
+  /* Results Section (Hidden completely before first search!) */
+  .ib-results-wrap {
+    width: 100%;
+    margin-top: 20px;
+    display: grid;
+    gap: 16px;
+  }
+  .ib-stage.is-idle .ib-results-wrap { display: none; }
+
+  .ib-results-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+
+  /* Clean, Tidy Search Result Card */
+  .ib-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    padding: 20px 22px;
+    display: grid;
+    gap: 14px;
+    box-shadow: var(--shadow-card);
+    transition: border-color 160ms ease;
+  }
+  .ib-card:hover { border-color: var(--hairline-gold); }
+
+  .ib-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ib-card__meta-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .ib-card__title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .ib-card__matan {
+    background: var(--surface-2);
+    border: 1px solid var(--hairline-soft);
+    border-right: 3px solid var(--brand-gold);
+    border-radius: var(--r-md);
+    padding: 16px 18px;
+  }
+  .ib-card__matan .ar-text {
+    margin: 0;
+    font-size: 22px;
+    line-height: 2.05;
+    color: var(--ink);
+  }
+  .ib-card__trans {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+  .ib-card__trans b {
+    color: var(--brand-gold);
+    font-weight: 600;
+  }
+  .ib-card__foot {
+    padding-top: 12px;
+    border-top: 1px solid var(--hairline-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ib-card__actions { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .ib-empty {
+    text-align: center;
+    padding: 44px 20px;
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    display: grid;
+    gap: 10px;
+    justify-items: center;
+  }
+
+  /* Inside logged-in sidebar layout */
+  body.is-app-shell .ib-stage {
+    width: 100%;
+    max-width: 920px;
+    padding: 16px 0 40px;
+  }
+  body.is-app-shell .ib-stage.is-idle {
+    min-height: calc(100vh - 150px);
+  }
+
+  @media (max-width: 600px) {
+    .ib-search-pill { padding: 5px 5px 5px 14px; }
+    .ib-search-pill .f-btn { padding: 0 16px; }
+    .ib-card { padding: 16px; }
+    .ib-card__matan { padding: 13px 14px; }
+    .ib-card__matan .ar-text { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+  <div id="atm-public-header"></div>
+
+  <div id="ib-shell-root">
+    <main id="ib-content-slot"></main>
+  </div>
+
+  <div id="atm-public-footer"></div>
+  <div id="atm-santri-bottom-nav"></div>
+
+  <template id="ib-main-tpl">
+    <div class="ib-stage is-idle" id="ib-stage">
+      <div class="ib-hero-block">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%" id="ib-title-row">
+          <h1 class="ib-brand-title" style="margin-inline:auto">Pencari <em>Ibaroh</em></h1>
+        </div>
+        <p class="ib-brand-sub">Cari teks Arab (tanpa harakat) atau kata kunci Bahasa Indonesia berdasarkan kategori buku.</p>
+
+        <form class="ib-search-form" id="ib-form" role="search">
+          <div class="ib-search-pill">
+            <span style="color:var(--ink-muted);display:inline-flex" data-icon="search" data-icon-size="18"></span>
+            <input id="ib-query" type="search" autocomplete="off" placeholder="Ketik kata kunci Arab atau Indonesia, misal: niat wudhu, syarat shalat..." aria-label="Cari ibaroh">
+            <button type="button" class="ib-clear-btn" id="ib-clear-btn" hidden aria-label="Hapus pencarian">
+              <span data-icon="x" data-icon-size="15"></span>
+            </button>
+            <button type="submit" class="f-btn f-btn--primary" id="ib-submit-btn">Cari</button>
+          </div>
+
+          <div class="ib-cat-row" id="ib-cat-pills" role="tablist" aria-label="Kategori Buku">
+            <span class="ib-cat-label">Kategori Buku:</span>
+            <button type="button" class="cat-pill is-active" data-cat="all">Semua</button>
+            <button type="button" class="cat-pill" data-cat="Fikih">Fikih</button>
+            <button type="button" class="cat-pill" data-cat="Aqidah">Aqidah</button>
+            <button type="button" class="cat-pill" data-cat="Tasawuf">Tasawuf</button>
+            <button type="button" class="cat-pill" data-cat="Hadis">Hadis</button>
+            <button type="button" class="cat-pill" data-cat="Tafsir">Tafsir</button>
+            <button type="button" class="cat-pill" data-cat="Ushul Fikih">Ushul Fikih</button>
+          </div>
+        </form>
+
+        <div class="ib-suggestions" id="ib-suggestions">
+          <span>Contoh:</span>
+          <button type="button" class="ib-sug-btn" data-sug="niat wudhu">niat wudhu</button>
+          <button type="button" class="ib-sug-btn" data-sug="syarat shalat">syarat shalat</button>
+          <button type="button" class="ib-sug-btn" data-sug="شروط الصلاة">شروط الصلاة</button>
+          <button type="button" class="ib-sug-btn" data-sug="al-umuru bi maqasidiha">al-umuru bi maqasidiha</button>
+        </div>
+      </div>
+
+      <section class="ib-results-wrap" id="ib-results-wrap" aria-live="polite">
+        <div class="ib-results-bar">
+          <span id="ib-meta"></span>
+          <button type="button" class="f-btn f-btn--ghost f-btn--sm" id="ib-reset-home">Pencarian Baru</button>
+        </div>
+        <div class="ib-results" id="ib-results"></div>
+      </section>
+    </div>
+  </template>
+
+  <script type="module">
+    import { api, escapeHtml } from './shared/api.js';
+    import { LOCAL_IBARAT_INDEX } from './shared/data.js';
+    import { iconSvg, hydrateIcons } from './shared/icons.js';
+    import {
+      mountPublicHeader,
+      mountPublicFooter,
+      mountSantriShell,
+      fetchCurrentUser,
+      showToast
+    } from './shared/shell.js';
+    import { initMotion } from './shared/motion.js';
+
+    const LOCAL_SAVED_KEY = 'atm_guest_saved_ibarat';
+    let currentUser = null;
+    let activeCat = 'all';
+    let hasSearched = false;
+    let currentResults = [];
+    const savedKeys = new Set();
+
+    function makeIbaratKey(item) {
+      const bid = item.book_id || item.bookId || 11264;
+      const pg = item.page || 1;
+      const ar = String(item.arabic || item.text || '').slice(0, 48);
+      return `${bid}|${pg}|${ar}`;
+    }
+
+    function loadLocalSavedKeys() {
+      try {
+        const list = JSON.parse(localStorage.getItem(LOCAL_SAVED_KEY) || '[]');
+        if (Array.isArray(list)) list.forEach(it => savedKeys.add(makeIbaratKey(it)));
+      } catch { /* ignore */ }
+    }
+
+    function saveGuestIbarat(item) {
+      try {
+        const list = JSON.parse(localStorage.getItem(LOCAL_SAVED_KEY) || '[]');
+        const key = makeIbaratKey(item);
+        const filtered = list.filter(x => makeIbaratKey(x) !== key);
+        filtered.unshift({ ...item, id: item.id || `local_${Date.now()}`, savedAt: new Date().toISOString() });
+        localStorage.setItem(LOCAL_SAVED_KEY, JSON.stringify(filtered.slice(0, 40)));
+      } catch { /* ignore */ }
+    }
+
+    function setIdleMode(idle) {
+      hasSearched = !idle;
+      const stage = document.getElementById('ib-stage');
+      const titleH1 = stage?.querySelector('.ib-brand-title');
+      stage?.classList.toggle('is-idle', idle);
+      if (titleH1) titleH1.style.marginInline = idle ? 'auto' : '0';
+    }
+
+    function renderResults(list, queryUsed) {
+      currentResults = list;
+      const box = document.getElementById('ib-results');
+      const meta = document.getElementById('ib-meta');
+      const catText = activeCat === 'all' ? 'Semua Kategori' : activeCat;
+
+      meta.innerHTML = `Ditemukan <strong style="color:var(--ink)">${list.length}</strong> hasil untuk <strong style="color:var(--brand-gold)">"${escapeHtml(queryUsed)}"</strong> · Kategori Buku: <strong style="color:var(--ink)">${escapeHtml(catText)}</strong>`;
+
+      if (!list.length) {
+        box.innerHTML = `
+          <div class="ib-empty">
+            <span style="color:var(--brand-gold)">${iconSvg('search', 26)}</span>
+            <strong style="font-family:var(--font-serif);font-size:20px">Hasil tidak ditemukan</strong>
+            <p class="f-caption" style="margin:0;max-width:40ch">Coba gunakan kata kunci lain seperti <strong>niat wudhu</strong>, <strong>syarat shalat</strong>, atau pilih kategori buku <strong>Semua</strong>.</p>
+          </div>
+        `;
+        return;
+      }
+
+      box.innerHTML = list.map((r, idx) => {
+        const key = makeIbaratKey(r);
+        const isSaved = savedKeys.has(key);
+        const bookTitle = r.book_title || r.bookTitle || 'Kitab Rujukan';
+        const author = r.author || '';
+        const vol = r.volume || 1;
+        const page = r.page || 1;
+        const cat = r.category || 'Fikih';
+        const bookId = r.book_id || r.bookId || 11264;
+        const arabic = r.arabic || r.text || '';
+        const trans = r.translation_id || r.translationId || '';
+        return `
+          <article class="ib-card" data-idx="${idx}">
+            <div class="ib-card__meta">
+              <div class="ib-card__meta-left">
+                <span class="f-badge f-badge--gold">${escapeHtml(cat)}</span>
+                ${author ? `<span>${escapeHtml(author)}</span>` : ''}
+              </div>
+              <span class="f-badge">Jilid ${escapeHtml(String(vol))} · Hal. ${escapeHtml(String(page))}</span>
+            </div>
+
+            <h2 class="ib-card__title">${escapeHtml(bookTitle)}</h2>
+
+            <div class="ib-card__matan">
+              <p class="ar-text">${escapeHtml(arabic)}</p>
+            </div>
+
+            <p class="ib-card__trans" id="ib-trans-${idx}">
+              <b>Terjemahan:</b> ${escapeHtml(trans || 'Klik tombol Terjemahkan untuk melihat terjemahan Bahasa Indonesia.')}
+            </p>
+
+            <div class="ib-card__foot">
+              <div class="ib-card__actions">
+                <a class="f-btn f-btn--secondary f-btn--sm" href="https://app.turath.io/book/${encodeURIComponent(bookId)}?page=${encodeURIComponent(page)}" target="_blank" rel="noopener">
+                  ${iconSvg('arrow-up-right', 13)}<span>Buka Sumber Kitab</span>
+                </a>
+                <button type="button" class="f-btn f-btn--secondary f-btn--sm" data-act="translate" data-idx="${idx}">
+                  ${iconSvg('sparkles', 13)}<span>Terjemahkan</span>
+                </button>
+                <button type="button" class="f-btn f-btn--secondary f-btn--sm" data-act="cite" data-idx="${idx}">
+                  ${iconSvg('copy', 13)}<span>Salin Sitasi</span>
+                </button>
+              </div>
+              <button type="button" class="f-btn ${isSaved ? 'f-btn--primary' : 'f-btn--ghost'} f-btn--sm" data-act="save" data-idx="${idx}" data-key="${escapeHtml(key)}">
+                ${iconSvg('bookmark', 13)}<span>${isSaved ? 'Tersimpan' : 'Simpan'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function doSearch(rawQuery) {
+      const q = (rawQuery || '').trim();
+      if (!q) {
+        setIdleMode(true);
+        return;
+      }
+
+      const btn = document.getElementById('ib-submit-btn');
+      btn.classList.add('is-loading');
+      btn.disabled = true;
+
+      const res = await api.searchIbarat(q, activeCat);
+      btn.classList.remove('is-loading');
+      btn.disabled = false;
+
+      setIdleMode(false);
+      if (res.ok && Array.isArray(res.data?.results)) {
+        renderResults(res.data.results, q);
+      } else {
+        const needle = q.toLowerCase();
+        const fallback = LOCAL_IBARAT_INDEX.filter(it => {
+          if (activeCat !== 'all' && it.category !== activeCat) return false;
+          return `${it.book_title} ${it.author} ${it.arabic} ${it.translation_id} ${(it.keywords || []).join(' ')}`.toLowerCase().includes(needle);
+        });
+        renderResults(fallback, q);
+      }
+    }
+
+    async function boot() {
+      const tpl = document.getElementById('ib-main-tpl');
+      currentUser = await fetchCurrentUser();
+
+      if (currentUser) {
+        document.body.classList.add('is-app-shell');
+        document.getElementById('atm-public-header').innerHTML = '';
+        document.getElementById('atm-public-footer').innerHTML = '';
+        document.getElementById('ib-shell-root').innerHTML = `
+          <div class="app-layout">
+            <div id="atm-santri-sidebar"></div>
+            <div class="app-main">
+              <div id="atm-santri-topbar"></div>
+              <main class="app-content" id="ib-content-slot"></main>
+            </div>
+          </div>
+        `;
+        document.getElementById('ib-content-slot').appendChild(tpl.content.cloneNode(true));
+        mountSantriShell({ activeTab: 'ibarat', pageTitle: 'Pencari Ibaroh', user: currentUser });
+        api.getSantriDashboard().then(d => {
+          (d.data?.savedIbarat || []).forEach(it => savedKeys.add(makeIbaratKey(it)));
+        }).catch(() => {});
+      } else {
+        loadLocalSavedKeys();
+        document.getElementById('ib-content-slot').appendChild(tpl.content.cloneNode(true));
+        await mountPublicHeader({ activeNav: 'ibarat' });
+        mountPublicFooter();
+        initMotion();
+      }
+
+      hydrateIcons();
+
+      const queryInput = document.getElementById('ib-query');
+      const clearBtn = document.getElementById('ib-clear-btn');
+      const syncClearBtn = () => { clearBtn.hidden = !queryInput.value.trim(); };
+
+      queryInput.addEventListener('input', syncClearBtn);
+      clearBtn.addEventListener('click', () => {
+        queryInput.value = '';
+        syncClearBtn();
+        setIdleMode(true);
+        queryInput.focus();
+      });
+
+      document.getElementById('ib-reset-home').addEventListener('click', () => {
+        queryInput.value = '';
+        syncClearBtn();
+        setIdleMode(true);
+        queryInput.focus();
+      });
+
+      document.getElementById('ib-form').addEventListener('submit', e => {
+        e.preventDefault();
+        doSearch(queryInput.value);
+      });
+
+      document.getElementById('ib-suggestions').addEventListener('click', e => {
+        const btn = e.target.closest('[data-sug]');
+        if (!btn) return;
+        queryInput.value = btn.dataset.sug;
+        syncClearBtn();
+        doSearch(queryInput.value);
+      });
+
+      document.getElementById('ib-cat-pills').addEventListener('click', e => {
+        const btn = e.target.closest('[data-cat]');
+        if (!btn) return;
+        activeCat = btn.dataset.cat;
+        document.querySelectorAll('#ib-cat-pills .cat-pill').forEach(b => b.classList.toggle('is-active', b === btn));
+        if (hasSearched && queryInput.value.trim()) doSearch(queryInput.value);
+      });
+
+      document.getElementById('ib-results').addEventListener('click', async e => {
+        const btn = e.target.closest('[data-act]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.idx);
+        const item = currentResults[idx];
+        if (!item) return;
+
+        if (btn.dataset.act === 'cite') {
+          const cite = `${item.book_title || item.bookTitle} (${item.author}), Jilid ${item.volume || 1}, Hal. ${item.page || 1} — "${item.arabic}"`;
+          try { await navigator.clipboard.writeText(cite); } catch {}
+          showToast('Sitasi kitab berhasil disalin!', 'success');
+        } else if (btn.dataset.act === 'translate') {
+          btn.classList.add('is-loading');
+          const tr = await api.translateArabic({ text: item.arabic });
+          btn.classList.remove('is-loading');
+          const translated = tr.ok && tr.data?.translation_id ? tr.data.translation_id : item.translation_id;
+          const el = document.getElementById(`ib-trans-${idx}`);
+          if (el && translated) el.innerHTML = `<b>Terjemahan:</b> ${escapeHtml(translated)}`;
+          showToast('Terjemahan diperbarui.', 'success');
+        } else if (btn.dataset.act === 'save') {
+          const payload = {
+            book_id: item.book_id || 11264,
+            book_title: item.book_title || item.bookTitle,
+            author: item.author || '',
+            volume: item.volume || 1,
+            page: item.page || 1,
+            arabic: item.arabic || '',
+            translation_id: item.translation_id || ''
+          };
+          savedKeys.add(btn.dataset.key);
+          btn.classList.remove('f-btn--ghost');
+          btn.classList.add('f-btn--primary');
+          btn.innerHTML = `${iconSvg('bookmark', 13)}<span>Tersimpan</span>`;
+          if (currentUser) {
+            await api.saveIbarat(payload);
+            showToast('Ibaroh disimpan ke Pustaka Saya.', 'success');
+          } else {
+            saveGuestIbarat(payload);
+            showToast('Disimpan di browser ini (tanpa login).', 'success');
+          }
+        }
+      });
+
+      // Only auto-search if URL explicitly has ?q=...; otherwise stay clean like Google Search!
+      const qParam = new URLSearchParams(location.search).get('q') || '';
+      if (qParam.trim()) {
+        queryInput.value = qParam.trim();
+        syncClearBtn();
+        await doSearch(qParam);
+      } else {
+        queryInput.focus();
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>

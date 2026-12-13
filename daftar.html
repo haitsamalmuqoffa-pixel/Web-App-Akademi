@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daftar Akun Baru — Akademi Taufiqul Mubtadiin</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+</head>
+<body class="auth-page">
+  <header class="auth-topbar">
+    <a class="f-btn f-btn--ghost f-btn--sm" href="index.html">
+      <span data-icon="arrow-left" data-icon-size="15"></span>
+      <span>Kembali ke Beranda</span>
+    </a>
+    <div style="display:flex;align-items:center;gap:10px">
+      <button type="button" class="f-icon-btn" data-theme-toggle aria-label="Ganti tema"></button>
+      <a class="f-btn f-btn--secondary f-btn--sm" href="masuk.html">Masuk</a>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="auth-card-wrap v-persp">
+      <div class="v-frame" data-hero-enter="tilt3d">
+        <div class="v-frame__inner auth-card">
+          <div class="auth-header">
+            <img src="shared/logo-akademi-mark.png" alt="Akademi TM" style="width:40px;height:40px;object-fit:contain">
+            <h1>Buat <em>Akun Baru</em></h1>
+            <p>Mulai perjalanan belajar kitab kuning secara terstruktur bersama Dewan Asatidz.</p>
+          </div>
+
+          <form id="reg-form" style="display:grid;gap:13px">
+            <div class="co-field">
+              <label for="reg-name">Nama Lengkap</label>
+              <input class="f-input" id="reg-name" placeholder="Contoh: Ahmad Fauzi" autocomplete="name" required>
+            </div>
+            <div class="co-field">
+              <label for="reg-email">Email</label>
+              <input class="f-input" id="reg-email" type="email" placeholder="nama@email.com" autocomplete="email" required>
+            </div>
+            <div class="co-field">
+              <label for="reg-wa">Nomor WhatsApp</label>
+              <input class="f-input" id="reg-wa" type="tel" placeholder="0812-3456-7890" autocomplete="tel" required>
+            </div>
+            <div class="co-field">
+              <label for="reg-pass">Kata Sandi</label>
+              <div class="auth-pass-wrap">
+                <input class="f-input" id="reg-pass" type="password" placeholder="Minimal 8 karakter" minlength="8" autocomplete="new-password" required>
+                <button type="button" class="auth-pass-toggle" data-toggle-target="reg-pass" aria-label="Tampilkan sandi">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="co-field">
+              <label for="reg-pass2">Konfirmasi Kata Sandi</label>
+              <div class="auth-pass-wrap">
+                <input class="f-input" id="reg-pass2" type="password" placeholder="Ulangi kata sandi" minlength="8" autocomplete="new-password" required>
+                <button type="button" class="auth-pass-toggle" data-toggle-target="reg-pass2" aria-label="Tampilkan konfirmasi sandi">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <label style="display:flex;align-items:flex-start;gap:9px;font-size:12.5px;color:var(--ink-muted);cursor:pointer;line-height:1.5">
+              <input type="checkbox" id="reg-terms" required style="margin-top:3px;accent-color:var(--brand-gold)">
+              <span>Saya menyetujui <a class="f-link" style="font-size:12.5px" href="terms.html">Syarat &amp; Ketentuan</a> serta <a class="f-link" style="font-size:12.5px" href="privacy.html">Kebijakan Privasi</a> Akademi Taufiqul Mubtadiin.</span>
+            </label>
+
+            <div id="reg-err" style="display:none;padding:10px 12px;border-radius:8px;background:var(--status-danger-bg);color:var(--status-danger);font-size:13px"></div>
+
+            <button type="submit" class="f-btn f-btn--primary" id="reg-submit" style="width:100%">
+              <span>Daftar Sekarang</span>
+              <span data-icon="arrow-right" data-icon-size="15"></span>
+            </button>
+          </form>
+
+          <div class="auth-divider">atau daftar dengan</div>
+
+          <button type="button" class="f-btn f-btn--google" id="reg-google-btn">
+            <svg class="f-btn--google__logo" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+              <path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/>
+              <path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/>
+              <path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+            </svg>
+            <span>Daftar dengan Google</span>
+          </button>
+
+          <div style="text-align:center;font-size:13px;color:var(--ink-muted)">
+            Sudah punya akun? <a class="f-link" href="masuk.html">Masuk di sini</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="atm-public-footer"></div>
+
+  <script type="module">
+    import { api } from './shared/api.js';
+    import { hydrateIcons } from './shared/icons.js';
+    import { mountPublicFooter, showToast } from './shared/shell.js';
+    import { initMotion } from './shared/motion.js';
+    import './shared/theme.js';
+
+    mountPublicFooter();
+    hydrateIcons();
+    initMotion();
+
+    document.querySelectorAll('[data-toggle-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const inp = document.getElementById(btn.dataset.toggleTarget);
+        if (inp) inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+    });
+
+    const errEl = document.getElementById('reg-err');
+    const submitBtn = document.getElementById('reg-submit');
+
+    document.getElementById('reg-form').addEventListener('submit', async e => {
+      e.preventDefault();
+      errEl.style.display = 'none';
+      const p1 = document.getElementById('reg-pass').value;
+      const p2 = document.getElementById('reg-pass2').value;
+      if (p1 !== p2) {
+        errEl.textContent = 'Konfirmasi kata sandi tidak sama.';
+        errEl.style.display = 'block';
+        return;
+      }
+      submitBtn.classList.add('is-loading');
+      submitBtn.disabled = true;
+
+      const res = await api.register({
+        name: document.getElementById('reg-name').value.trim(),
+        email: document.getElementById('reg-email').value.trim(),
+        whatsapp: document.getElementById('reg-wa').value.trim(),
+        password: p1
+      });
+
+      submitBtn.classList.remove('is-loading');
+      submitBtn.disabled = false;
+
+      if (res.ok && res.data?.user) {
+        showToast('Akun berhasil dibuat! Mengarahkan ke Dasbor Belajar...', 'success');
+        setTimeout(() => { location.href = 'dashboard.html'; }, 400);
+      } else {
+        errEl.textContent = res.error || 'Gagal membuat akun. Periksa kembali data Anda.';
+        errEl.style.display = 'block';
+      }
+    });
+
+    document.getElementById('reg-google-btn').addEventListener('click', async e => {
+      const btn = e.currentTarget;
+      btn.classList.add('is-loading');
+      btn.disabled = true;
+      const res = await api.googleLogin({});
+      btn.classList.remove('is-loading');
+      btn.disabled = false;
+      if (res.ok && res.data?.user) {
+        showToast(`Selamat bergabung, ${res.data.user.name}!`, 'success');
+        setTimeout(() => { location.href = 'dashboard.html'; }, 350);
+      }
+    });
+  </script>
+</body>
+</html>

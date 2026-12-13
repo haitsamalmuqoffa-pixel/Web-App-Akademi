@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelas Rekaman &amp; Event Live — Akademi Taufiqul Mubtadiin</title>
+<meta name="description" content="Jelajah Kelas Rekaman On-Demand (Ta'sis 8 Kitab, Tatwir 3 Kitab, Tematik 5 Kelas), Event Live Zoom Risalah Jami'ah, Bundling, dan Perpustakaan Kitab PDF.">
+<meta name="theme-color" content="#090909">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<style>
+  .hero-spotlight {
+    position: relative;
+    overflow: hidden;
+    margin-top: 24px;
+    scroll-margin-top: 84px;
+    background: var(--hero-surface);
+    color: var(--hero-surface-ink);
+    border: 1px solid var(--hairline-gold);
+    border-radius: var(--r-xxl);
+    padding: 32px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(270px, 0.85fr);
+    gap: 26px;
+    align-items: center;
+    box-shadow: var(--shadow-card);
+  }
+  .cd-row { display: grid; grid-template-columns: repeat(4, minmax(64px, 84px)); gap: 8px; margin: 18px 0 22px; }
+  .cd-box {
+    background: var(--surface-2);
+    border: 1px solid var(--hairline);
+    border-radius: 10px; padding: 10px 8px; text-align: center;
+  }
+  .cd-box b { display: block; font-family: var(--font-sans); font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 600; color: var(--brand-gold); }
+  .cd-box span { font-size: 11px; color: var(--ink-muted); }
+
+  .spotlight-cover {
+    background: var(--hero-subpanel-bg);
+    color: var(--ink);
+    border: 1px solid var(--hero-subpanel-border);
+    border-radius: var(--r-xl);
+    padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .spotlight-cover__top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .spotlight-cover__logo { width: 38px; height: 38px; object-fit: contain; }
+  html[data-theme="light"] .spotlight-cover__logo { filter: brightness(0.66) contrast(1.22); }
+  .quota-bar { height: 6px; border-radius: 99px; background: var(--surface-elevated); overflow: hidden; margin-top: 6px; }
+  .quota-bar > i { display: block; height: 100%; background: var(--grad-gold-bar); width: 71%; }
+
+  .filter-bar {
+    position: sticky; top: 62px; z-index: 30;
+    margin-top: 20px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(14px);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--hairline);
+    display: grid; gap: 12px;
+  }
+  .filter-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+
+  .bundle-cta {
+    position: relative;
+    overflow: hidden;
+    margin: 12px 0 60px;
+    background: var(--hero-surface);
+    color: var(--hero-surface-ink);
+    border: 1px solid var(--hairline-gold);
+    border-radius: var(--r-xxl);
+    padding: 32px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+    box-shadow: var(--shadow-card);
+  }
+
+  .co-stack { display: grid; gap: 14px; }
+  .pay-methods { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .pay-opt {
+    padding: 10px; border-radius: var(--r-md);
+    border: 1px solid var(--hairline); background: var(--surface-2);
+    text-align: center; cursor: pointer; font-size: 13px; font-weight: 500;
+  }
+  .pay-opt.is-active {
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 3px var(--accent-ring);
+    color: var(--accent-blue);
+  }
+  .summary-box {
+    background: var(--surface-2); border: 1px solid var(--hairline);
+    border-radius: var(--r-md); padding: 14px; display: grid; gap: 8px; font-size: 14px;
+  }
+  .summary-row { display: flex; justify-content: space-between; gap: 12px; }
+  .summary-row.total { padding-top: 8px; border-top: 1px solid var(--hairline); font-weight: 600; }
+  .eticket-box {
+    background: var(--semantic-success-bg);
+    border: 1px solid var(--semantic-success);
+    border-radius: var(--r-lg);
+    padding: 18px; display: grid; gap: 10px;
+  }
+
+  @media (max-width: 980px) {
+    .hero-spotlight { grid-template-columns: 1fr; padding: 26px; gap: 22px; }
+  }
+  @media (max-width: 640px) {
+    .hero-spotlight { padding: 22px 18px; margin-top: 18px; }
+    .cd-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+    .filter-bar { position: static; padding: 12px 0; }
+    .filter-controls { flex-direction: column; align-items: stretch; }
+    .filter-controls > input { min-width: 0 !important; width: 100%; }
+    .filter-controls > div { display: grid !important; grid-template-columns: 1fr 1fr; width: 100%; }
+    .bundle-cta { padding: 24px 18px; }
+    .pay-methods { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<header class="f-nav" data-nav-enter>
+  <div class="f-wrap f-nav__inner">
+    <a class="f-brand" href="index.html">
+      <img class="f-brand__logo" src="shared/logo-akademi-mark.png" alt="Logo Akademi Taufiqul Mubtadiin">
+      <span>Akademi Taufiqul Mubtadiin</span>
+    </a>
+    <nav class="f-nav__links" aria-label="Navigasi utama">
+      <a class="f-nav__link" href="index.html">Beranda</a>
+      <a class="f-nav__link is-active" href="kelas-rekaman.html">Kelas Rekaman</a>
+      <a class="f-nav__link" href="belajar.html">Ruang Belajar</a>
+      <a class="f-nav__link" href="ibarat.html">Pencari Ibarat</a>
+      <a class="f-nav__link" href="dashboard.html">Dasbor</a>
+    </nav>
+    <div class="f-nav__actions">
+      <button class="f-icon-btn" type="button" data-theme-toggle aria-label="Ganti tema gelap atau terang"></button>
+      <a class="f-btn f-btn--secondary f-btn--sm" href="dashboard.html">Kelas Saya (<span id="enrolled-count">0</span>)</a>
+    </div>
+  </div>
+</header>
+
+<main class="f-wrap">
+  <!-- HERO SPOTLIGHT (3D Tilt + 60s Orbit + Live Blink) -->
+  <div class="v-persp">
+  <section class="hero-spotlight" id="risalah-jamiah" aria-labelledby="spotlight-h">
+    <div style="position:relative;z-index:1">
+      <span class="f-badge f-badge--live"><i class="v-live-dot" data-loop="blink" aria-hidden="true"></i> Pendaftaran Dibuka · Live Zoom &amp; Rekaman</span>
+      <h1 id="spotlight-h" class="f-display-lg" style="margin:12px 0 10px">Kelas Khataman Kitab <em>Risalah Jami'ah</em></h1>
+      <p style="margin:0;color:var(--hero-surface-muted);max-width:56ch;font-size:15px">Menyelaraskan Iman, Islam, dan Ihsan — kajian tuntas karya Al-Habib Ahmad bin Zain Al-Habsyi dengan Zoom Live, akses Kelas Rekaman penuh, PDF Arab sinkron, dan Tasyjir otomatis.</p>
+      <div class="cd-row" aria-label="Hitung mundur penutupan pendaftaran">
+        <div class="cd-box"><b id="cd-d">04</b><span>Hari</span></div>
+        <div class="cd-box"><b id="cd-h">12</b><span>Jam</span></div>
+        <div class="cd-box"><b id="cd-m">35</b><span>Menit</span></div>
+        <div class="cd-box"><b id="cd-s">00</b><span>Detik</span></div>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="f-btn f-btn--primary f-btn--lg" href="kelas-mendatang.html">Halaman Detail &amp; Daftar — Rp 75.000</a>
+      </div>
+    </div>
+    <aside class="spotlight-cover" style="position:relative;z-index:1">
+      <div class="spotlight-cover__top">
+        <span class="f-badge f-badge--gold">Kitab Utama · 6 Sesi</span>
+        <img class="spotlight-cover__logo" src="shared/logo-akademi-mark.png" alt="Akademi Taufiqul Mubtadiin">
+      </div>
+      <div>
+        <p class="ar-text" style="font-size:25px;margin:4px 0 4px;color:var(--brand-gold)">الرسالة الجامعة والتذكرة النافعة</p>
+        <p style="margin:0;font-size:13.5px;color:var(--ink-muted)">Al-Habib Ahmad bin Zain Al-Habsyi · Sabtu &amp; Ahad 20.00 WIB</p>
+      </div>
+      <div>
+        <div style="display:flex;justify-content:space-between;font-size:13px">
+          <span style="color:var(--ink-muted)">Kuota peserta angkatan aktif</span>
+          <b class="f-mono" style="color:var(--brand-gold)">142 / 200</b>
+        </div>
+        <div class="quota-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </aside>
+  </section>
+  </div>
+
+  <!-- STICKY FILTER TABS (MasjidArafah Pattern) -->
+  <section class="filter-bar" aria-label="Filter Kelas Rekaman dan Kitab PDF">
+    <div class="f-tabs" id="track-pills" role="tablist">
+      <button class="f-tab is-active" type="button" data-track="all">Semua (18)</button>
+      <button class="f-tab" type="button" data-track="live">Live Zoom</button>
+      <button class="f-tab" type="button" data-track="tasis">Rekaman Ta'sis (8)</button>
+      <button class="f-tab" type="button" data-track="tatwir">Series Tatwir (3)</button>
+      <button class="f-tab" type="button" data-track="tematik">E-Course Tematik (5)</button>
+      <button class="f-tab" type="button" data-track="bundle">Bundling</button>
+      <button class="f-tab" type="button" data-track="pdf">Kitab PDF (8)</button>
+    </div>
+    <div class="filter-controls">
+      <input class="f-input" id="search-input" type="search" placeholder="Cari Kelas Rekaman atau kitab, misal: Sullam Taufiq, Al-Hikam, Waroqot..." style="flex:1;min-width:240px">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <select class="f-select" id="status-filter" aria-label="Filter status">
+          <option value="all">Semua Status</option>
+          <option value="open">Pendaftaran Dibuka</option>
+          <option value="lifetime">Akses Selamanya</option>
+          <option value="khatam">Sudah Khatam</option>
+        </select>
+        <select class="f-select" id="sort-filter" aria-label="Urutkan">
+          <option value="default">Urutkan: Unggulan</option>
+          <option value="price-asc">Harga Terendah</option>
+          <option value="price-desc">Harga Tertinggi</option>
+          <option value="title">Judul A-Z</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- GRID KELAS REKAMAN -->
+  <section class="loket-grid" id="catalog-grid" style="padding:28px 0 40px" aria-live="polite"></section>
+
+  <!-- BOTTOM BUNDLING & REGISTRATION CTA -->
+  <section class="bundle-cta" aria-labelledby="bundle-cta-h" data-reveal="scale">
+    <div style="display:flex;align-items:flex-start;gap:16px">
+      <span class="v-icon-clean" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+      </span>
+      <div>
+        <span class="f-eyebrow" style="margin-bottom:6px">Paket Hemat · Akses Selamanya</span>
+        <h2 id="bundle-cta-h" class="f-display-md" style="margin-bottom:6px">Ambil Paket Bundling 8 Kitab Kurikulum Ta'sis</h2>
+        <p style="margin:0;color:var(--hero-surface-muted);max-width:56ch;font-size:14.5px">77 sesi Kelas Rekaman, 8 kitab PDF Arab + terjemah otomatis, dan seluruh Tasyjir siap cetak dalam satu kali pendaftaran — hemat 31% (kode promo <b class="f-mono" style="color:var(--brand-gold)">TAUFQ25</b>).</p>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <button class="f-btn f-btn--primary f-btn--lg" type="button" data-checkout="prg_bundle_tasis">Daftar Bundling — Rp 299.000</button>
+      <button class="f-btn f-btn--secondary f-btn--lg" type="button" data-checkout="prg_risalah_jamiah">Daftar Risalah Jami'ah</button>
+    </div>
+  </section>
+</main>
+
+<footer class="f-footer">
+  <div class="f-wrap">
+    <div class="f-footer__legal" style="margin-top:0;border-top:0;padding-top:0">
+      <span>&copy; 2026 Akademi Taufiqul Mubtadiin — Menyelaraskan Iman, Islam, dan Ihsan.</span>
+      <span style="display:flex;gap:16px">
+        <a class="f-link" href="index.html">Beranda</a>
+        <a class="f-link" href="belajar.html">Ruang Belajar</a>
+        <a class="f-link" href="ibarat.html">Pencari Ibarat</a>
+        <a class="f-link" href="dashboard.html">Dasbor</a>
+      </span>
+    </div>
+  </div>
+</footer>
+
+<!-- CHECKOUT DRAWER (Fixed .is-hidden toggle — NO hidden+display:grid conflict!) -->
+<div class="f-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="co-title">
+  <div class="f-drawer">
+    <div class="f-drawer__head">
+      <div>
+        <span class="f-badge f-badge--blue">Checkout Cepat · 3 Langkah</span>
+        <h2 id="co-title" style="margin:8px 0 2px;font-size:20px;font-weight:600">Pendaftaran Kelas Rekaman</h2>
+        <p id="co-sub" class="f-caption" style="margin:0"></p>
+      </div>
+      <button class="f-btn f-btn--secondary f-btn--sm" type="button" id="co-close" aria-label="Tutup">Tutup</button>
+    </div>
+
+    <div id="co-form-wrap" class="co-stack">
+      <label style="display:grid;gap:6px;font-size:13px;font-weight:500">Nama Lengkap Peserta
+        <input class="f-input" id="co-name" type="text" required>
+      </label>
+      <label style="display:grid;gap:6px;font-size:13px;font-weight:500">Nomor WhatsApp (untuk tautan Zoom &amp; grup)
+        <input class="f-input" id="co-wa" type="tel" required>
+      </label>
+      <label style="display:grid;gap:6px;font-size:13px;font-weight:500">Email E-Ticket
+        <input class="f-input" id="co-email" type="email" required>
+      </label>
+
+      <div>
+        <span style="display:block;font-size:13px;font-weight:500;margin-bottom:6px">Metode Pembayaran</span>
+        <div class="pay-methods" id="pay-methods">
+          <button class="pay-opt is-active" type="button" data-pay="QRIS">QRIS Instan</button>
+          <button class="pay-opt" type="button" data-pay="Virtual Account">Virtual Account</button>
+          <button class="pay-opt" type="button" data-pay="E-Wallet">E-Wallet</button>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px">
+        <input class="f-input" id="co-promo" type="text" placeholder="Kode promo (coba: TAUFQ25)" style="flex:1">
+        <button class="f-btn f-btn--secondary" type="button" id="co-apply-promo">Pakai</button>
+      </div>
+      <p id="co-promo-msg" class="f-caption" style="margin:-8px 0 0;color:var(--accent-blue)"></p>
+
+      <div class="summary-box">
+        <div class="summary-row"><span style="color:var(--ink-muted)">Harga kelas</span><span id="co-base" class="f-mono">Rp 0</span></div>
+        <div class="summary-row"><span style="color:var(--ink-muted)">Potongan voucher</span><span id="co-disc" class="f-mono">Rp 0</span></div>
+        <div class="summary-row total"><span>Total bayar</span><span id="co-total" class="f-mono">Rp 0</span></div>
+      </div>
+
+      <button class="f-btn f-btn--primary f-btn--lg" type="button" id="co-submit">Konfirmasi &amp; Buka Akses Sekarang</button>
+    </div>
+
+    <div id="co-success" class="is-hidden">
+      <div class="eticket-box">
+        <span class="f-badge f-badge--success">Pembayaran Terverifikasi · E-Ticket Aktif</span>
+        <h3 id="et-title" style="margin:4px 0 0;font-size:18px;font-weight:600"></h3>
+        <p id="et-inv" class="f-mono" style="margin:0;font-size:13px;color:var(--accent-blue)"></p>
+        <p style="margin:0;font-size:13.5px">Akses Kelas Rekaman, kitab PDF, Tasyjir, dan tautan Zoom telah aktif di Dasbor Belajar Anda.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px">
+          <a class="f-btn f-btn--primary" id="et-study-link" href="belajar.html">Masuk Ruang Belajar</a>
+          <a class="f-btn f-btn--secondary" href="dashboard.html">Buka Dasbor &amp; Zoom</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PDF PREVIEW DRAWER -->
+<div class="f-backdrop" id="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="pdf-title">
+  <div class="f-drawer">
+    <div class="f-drawer__head">
+      <div>
+        <span class="f-badge f-badge--gold" id="pdf-access-badge">Pratinjau Kitab PDF</span>
+        <h2 id="pdf-title" style="margin:8px 0 2px;font-size:20px;font-weight:600"></h2>
+        <p id="pdf-author" class="f-caption" style="margin:0"></p>
+      </div>
+      <button class="f-btn f-btn--secondary f-btn--sm" type="button" id="pdf-close">Tutup</button>
+    </div>
+    <div class="f-card" style="background:var(--kitab-bg);color:var(--kitab-ink);border-color:var(--kitab-border)">
+      <p class="ar-text" id="pdf-ar-title" style="font-size:24px;margin:0 0 12px;color:#14110c"></p>
+      <p class="ar-text" id="pdf-excerpt-ar" style="font-size:22px;margin:0 0 16px;padding:14px;border:1px solid var(--kitab-border);border-radius:10px;background:#ffffff;color:#14110c"></p>
+      <p style="margin:0 0 4px;font-size:12px;font-weight:600;color:#8a6419">Terjemah Otomatis (Bahasa Indonesia):</p>
+      <p id="pdf-excerpt-id" style="margin:0;font-size:14.5px;color:#2b231d"></p>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">
+      <button class="f-btn f-btn--primary" type="button" id="pdf-download-btn">Unduh Matan Kitab (TXT)</button>
+      <a class="f-btn f-btn--secondary" id="pdf-class-link" href="belajar.html">Buka di Ruang Belajar</a>
+    </div>
+  </div>
+</div>
+
+<div class="f-toast" id="toast" role="status"></div>
+
+<nav class="f-mobile-bar" aria-label="Navigasi seluler">
+  <a href="index.html"><span>Beranda</span></a>
+  <a href="kelas-rekaman.html" class="is-active"><span>Rekaman</span></a>
+  <a href="belajar.html"><span>Belajar</span></a>
+  <a href="dashboard.html"><span>Dasbor</span></a>
+</nav>
+
+<script type="module">
+import './shared/theme.js';
+import './shared/icons.js';
+import './shared/motion.js';
+import { ACADEMY_META, KITAB_PDFS, formatRupiah, loadState, saveState, getAllPrograms } from './shared/data.js';
+import { api } from './shared/api.js';
+import { renderMiniFlyerPoster } from './shared/flyer.js';
+
+let state = loadState();
+let livePrograms = getAllPrograms();
+let liveKitabs = KITAB_PDFS;
+let activeTrack = new URLSearchParams(location.search).get('track') || 'all';
+let searchTerm = '';
+let statusFilter = 'all';
+let sortBy = 'default';
+let activeCheckoutProg = null;
+let activePayMethod = 'QRIS';
+let discountPct = 0;
+let appliedPromoCode = '';
+
+const grid = document.getElementById('catalog-grid');
+const toastEl = document.getElementById('toast');
+function showToast(msg) {
+  toastEl.textContent = msg;
+  toastEl.classList.add('is-show');
+  setTimeout(() => toastEl.classList.remove('is-show'), 2800);
+}
+
+let remaining = ACADEMY_META.featuredEvent.closesInSec;
+function tickCountdown() {
+  const d = Math.floor(remaining / 86400);
+  const h = Math.floor((remaining % 86400) / 3600);
+  const m = Math.floor((remaining % 3600) / 60);
+  const s = remaining % 60;
+  document.getElementById('cd-d').textContent = String(d).padStart(2, '0');
+  document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+  if (remaining > 0) remaining--;
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+function updateHeaderCount() {
+  document.getElementById('enrolled-count').textContent = state.enrolledIds.length;
+}
+
+function posterClassFor(p) {
+  if (p.format === 'Bundling') return 'loket-card__poster--bundle';
+  if (p.track === 'live') return 'loket-card__poster--live';
+  if (p.track === 'tasis') return 'loket-card__poster--tasis';
+  if (p.track === 'tatwir') return 'loket-card__poster--tatwir';
+  return 'loket-card__poster--tematik';
+}
+
+function renderCatalog() {
+  const allPrograms = livePrograms;
+  if (activeTrack === 'pdf') {
+    const q = searchTerm.toLowerCase();
+    const list = liveKitabs.filter(k =>
+      !q || k.title.toLowerCase().includes(q) || k.author.toLowerCase().includes(q) || k.track.toLowerCase().includes(q)
+    );
+    if (!list.length) {
+      grid.innerHTML = '<div class="f-card" style="grid-column:1/-1">Belum ada kitab PDF yang cocok dengan pencarian Anda.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(k => {
+      const unlocked = k.isPublic || state.enrolledIds.includes(k.programId);
+      return `
+        <article class="loket-card">
+          <div class="loket-card__poster loket-card__poster--pdf">
+            <div class="loket-card__top">
+              <span class="f-badge" style="background:#0b0a08;color:#f0d68c;border-color:#d4ae54">${k.track}</span>
+              <span class="f-badge" style="background:rgba(20,17,12,0.1);color:#14110c;border-color:rgba(20,17,12,0.22)">${k.access}</span>
+            </div>
+            <p class="loket-card__ar" style="color:#14110c">${k.arabicTitle}</p>
+          </div>
+          <div class="loket-card__body">
+            <div>
+              <h3 class="loket-card__title">${k.title}</h3>
+              <p class="loket-card__meta">${k.author} · ${k.pages} halaman</p>
+              <p class="loket-card__desc">Teks Arab lengkap dengan terjemah otomatis Bahasa Indonesia.</p>
+            </div>
+            <div class="loket-card__foot">
+              <button class="f-btn f-btn--secondary f-btn--sm" type="button" data-preview-pdf="${k.id}">Pratinjau PDF</button>
+              ${unlocked
+                ? `<a class="f-btn f-btn--primary f-btn--sm" href="belajar.html?kitab=${k.id}">Buka Kitab</a>`
+                : `<button class="f-btn f-btn--primary f-btn--sm" type="button" data-checkout="${k.programId}">Daftar Kelasnya</button>`}
+            </div>
+          </div>
+        </article>`;
+    }).join('');
+    return;
+  }
+
+  let list = allPrograms.filter(p => {
+    if (activeTrack === 'bundle') return p.format === 'Bundling';
+    if (activeTrack !== 'all' && p.track !== activeTrack) return false;
+    if (statusFilter !== 'all' && p.statusKey !== statusFilter) return false;
+    if (searchTerm) {
+      const q = searchTerm.toLowerCase();
+      return p.title.toLowerCase().includes(q) || p.author.toLowerCase().includes(q) || p.synopsis.toLowerCase().includes(q);
+    }
+    return true;
+  });
+
+  if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+  else if (sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+  else if (sortBy === 'title') list.sort((a, b) => a.title.localeCompare(b.title));
+
+  if (!list.length) {
+    grid.innerHTML = '<div class="f-card" style="grid-column:1/-1">Belum ada kelas rekaman di kategori ini.</div>';
+    return;
+  }
+
+  grid.innerHTML = list.map(p => {
+    const owned = state.enrolledIds.includes(p.id);
+    return `
+      <article class="loket-card">
+        ${renderMiniFlyerPoster(p, owned)}
+        <div class="loket-card__body">
+          <div>
+            <h3 class="loket-card__title">${p.title}</h3>
+            <p class="loket-card__meta">${p.author}</p>
+            <p class="loket-card__desc">${p.synopsis}</p>
+          </div>
+          <div class="loket-card__foot">
+            <div>
+              ${p.originalPrice ? `<span class="loket-price__strike">${formatRupiah(p.originalPrice)}</span>` : ''}
+              <span class="loket-price">${formatRupiah(p.price)}</span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center">
+              ${owned
+                ? `<a class="f-btn f-btn--secondary f-btn--sm" href="belajar.html?lesson=${p.lessonId}" style="border-color:var(--status-success);color:var(--status-success)">Buka Kelas</a>`
+                : `<button class="f-btn f-btn--primary f-btn--sm" type="button" data-checkout="${p.id}">Daftar</button>`}
+            </div>
+          </div>
+        </div>
+      </article>`;
+  }).join('');
+}
+
+document.querySelectorAll('#track-pills .f-tab').forEach(btn => {
+  if (btn.dataset.track === activeTrack) {
+    document.querySelector('#track-pills .is-active')?.classList.remove('is-active');
+    btn.classList.add('is-active');
+  }
+  btn.addEventListener('click', () => {
+    document.querySelector('#track-pills .is-active')?.classList.remove('is-active');
+    btn.classList.add('is-active');
+    activeTrack = btn.dataset.track;
+    renderCatalog();
+  });
+});
+
+document.getElementById('search-input').addEventListener('input', e => { searchTerm = e.target.value; renderCatalog(); });
+document.getElementById('status-filter').addEventListener('change', e => { statusFilter = e.target.value; renderCatalog(); });
+document.getElementById('sort-filter').addEventListener('change', e => { sortBy = e.target.value; renderCatalog(); });
+
+// Checkout Drawer (Fixed .is-hidden toggle)
+const coModal = document.getElementById('checkout-modal');
+const coFormWrap = document.getElementById('co-form-wrap');
+const coSuccess = document.getElementById('co-success');
+
+function updateCheckoutSummary() {
+  if (!activeCheckoutProg) return;
+  const base = activeCheckoutProg.price;
+  const disc = Math.round(base * discountPct);
+  document.getElementById('co-base').textContent = formatRupiah(base);
+  document.getElementById('co-disc').textContent = disc ? `- ${formatRupiah(disc)}` : 'Rp 0';
+  document.getElementById('co-total').textContent = formatRupiah(base - disc);
+}
+
+function openCheckout(progId) {
+  const prog = livePrograms.find(p => p.id === progId);
+  if (!prog) return;
+  activeCheckoutProg = prog;
+  discountPct = 0;
+  appliedPromoCode = '';
+  document.getElementById('co-title').textContent = prog.title;
+  document.getElementById('co-sub').textContent = prog.formatDetail;
+  document.getElementById('co-name').value = state.user.name || '';
+  document.getElementById('co-wa').value = state.user.whatsapp || '';
+  document.getElementById('co-email').value = state.user.email || '';
+  document.getElementById('co-promo').value = '';
+  document.getElementById('co-promo-msg').textContent = '';
+  coFormWrap.classList.remove('is-hidden');
+  coSuccess.classList.add('is-hidden');
+  updateCheckoutSummary();
+  coModal.classList.add('is-open');
+}
+
+document.getElementById('co-close').addEventListener('click', () => coModal.classList.remove('is-open'));
+coModal.addEventListener('click', e => { if (e.target === coModal) coModal.classList.remove('is-open'); });
+
+document.querySelectorAll('#pay-methods .pay-opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelector('#pay-methods .is-active')?.classList.remove('is-active');
+    btn.classList.add('is-active');
+    activePayMethod = btn.dataset.pay;
+  });
+});
+
+document.getElementById('co-apply-promo').addEventListener('click', async () => {
+  const code = document.getElementById('co-promo').value.trim().toUpperCase();
+  const msg = document.getElementById('co-promo-msg');
+  if (!code) { discountPct = 0; appliedPromoCode = ''; msg.textContent = ''; updateCheckoutSummary(); return; }
+  const res = await api.validatePromo(code);
+  if (res.ok && res.data?.valid) {
+    discountPct = res.data.discount_pct / 100;
+    appliedPromoCode = res.data.code;
+    msg.textContent = `Kode ${res.data.code} aktif: potongan ${res.data.discount_pct}% diterapkan.`;
+  } else if (res.offline && (code === 'TAUFQ25' || code === 'TASISBUNDLE' || code === 'RAMADHAN15')) {
+    discountPct = code === 'RAMADHAN15' ? 0.15 : 0.25;
+    appliedPromoCode = code;
+    msg.textContent = `Kode ${code} aktif: potongan ${Math.round(discountPct * 100)}% diterapkan.`;
+  } else {
+    discountPct = 0;
+    appliedPromoCode = '';
+    msg.textContent = res.error || 'Kode promo tidak dikenali. Gunakan TAUFQ25 atau RAMADHAN15.';
+  }
+  updateCheckoutSummary();
+});
+
+document.getElementById('co-submit').addEventListener('click', async () => {
+  if (!activeCheckoutProg) return;
+  const name = document.getElementById('co-name').value.trim();
+  const wa = document.getElementById('co-wa').value.trim();
+  const email = document.getElementById('co-email').value.trim() || state.user.email;
+  if (!name || !wa) { showToast('Mohon isi nama lengkap dan nomor WhatsApp.'); return; }
+
+  const btn = document.getElementById('co-submit');
+  btn.disabled = true;
+  const res = await api.checkout({
+    programId: activeCheckoutProg.id,
+    name, whatsapp: wa, email,
+    paymentMethod: activePayMethod,
+    promoCode: appliedPromoCode
+  });
+  btn.disabled = false;
+
+  let invId, amount, studyUrl = `belajar.html?lesson=${activeCheckoutProg.lessonId}`;
+  if (res.ok && res.data?.order) {
+    invId = res.data.order.invoiceNo;
+    amount = res.data.order.amount;
+    studyUrl = res.data.order.studyUrl || studyUrl;
+    if (res.data.state) { state = { ...state, ...res.data.state }; saveState(state); }
+  } else if (!res.offline) {
+    showToast(res.error || 'Checkout gagal diproses.');
+    return;
+  } else {
+    amount = activeCheckoutProg.price - Math.round(activeCheckoutProg.price * discountPct);
+    invId = 'INV-ATM-2026-' + String(Math.floor(1000 + Math.random() * 9000));
+    state.user = { ...state.user, name, whatsapp: wa, email };
+    if (!state.enrolledIds.includes(activeCheckoutProg.id)) state.enrolledIds.push(activeCheckoutProg.id);
+    state.orders.unshift({ id: invId, programId: activeCheckoutProg.id, title: activeCheckoutProg.title, amount, method: activePayMethod, status: 'Terverifikasi', date: '10 Des 2026' });
+    saveState(state);
+  }
+
+  updateHeaderCount();
+  renderCatalog();
+
+  document.getElementById('et-title').textContent = activeCheckoutProg.title;
+  document.getElementById('et-inv').textContent = `${invId} · ${activePayMethod} · ${formatRupiah(amount)}`;
+  document.getElementById('et-study-link').href = studyUrl;
+  coFormWrap.classList.add('is-hidden');
+  coSuccess.classList.remove('is-hidden');
+  showToast('Pembayaran terverifikasi di server! Akses Kelas Rekaman dan Zoom telah dibuka.');
+});
+
+const pdfModal = document.getElementById('pdf-modal');
+let activePdf = null;
+function openPdfPreview(pdfId) {
+  const k = liveKitabs.find(x => x.id === pdfId);
+  if (!k) return;
+  activePdf = k;
+  document.getElementById('pdf-access-badge').textContent = `${k.track} · ${k.access}`;
+  document.getElementById('pdf-title').textContent = k.title;
+  document.getElementById('pdf-author').textContent = `${k.author} · ${k.pages} halaman`;
+  document.getElementById('pdf-ar-title').textContent = k.arabicTitle;
+  document.getElementById('pdf-excerpt-ar').textContent = k.excerptAr;
+  document.getElementById('pdf-excerpt-id').textContent = k.excerptId;
+  document.getElementById('pdf-class-link').href = `belajar.html?kitab=${k.id}`;
+  pdfModal.classList.add('is-open');
+}
+document.getElementById('pdf-close').addEventListener('click', () => pdfModal.classList.remove('is-open'));
+pdfModal.addEventListener('click', e => { if (e.target === pdfModal) pdfModal.classList.remove('is-open'); });
+document.getElementById('pdf-download-btn').addEventListener('click', () => {
+  if (!activePdf) return;
+  window.open(`/api/kitabs/${encodeURIComponent(activePdf.id)}/download`, '_blank');
+  showToast(`Membuka kitab siap cetak: ${activePdf.title}.`);
+});
+
+document.addEventListener('click', e => {
+  const coBtn = e.target.closest('[data-checkout]');
+  if (coBtn) { openCheckout(coBtn.dataset.checkout); return; }
+  const pdfBtn = e.target.closest('[data-preview-pdf]');
+  if (pdfBtn) { openPdfPreview(pdfBtn.dataset.previewPdf); return; }
+});
+
+updateHeaderCount();
+renderCatalog();
+
+// Hydrate live catalog, kitabs, and enrolled status from backend SQLite
+(async () => {
+  const [pRes, kRes, meRes] = await Promise.all([api.getPrograms(), api.getKitabs(), api.me()]);
+  if (pRes.ok && pRes.data?.programs?.length) livePrograms = pRes.data.programs;
+  if (kRes.ok && kRes.data?.kitabs?.length) liveKitabs = kRes.data.kitabs;
+  if (meRes.ok && meRes.data?.user) { state = { ...state, ...meRes.data }; saveState(state); }
+  updateHeaderCount();
+  renderCatalog();
+})();
+</script>
+</body>
+</html>

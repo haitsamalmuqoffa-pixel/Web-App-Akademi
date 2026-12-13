@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="id" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kelas Saya — Akademi Taufiqul Mubtadiin</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="shared/logo-akademi-favicon.png" type="image/png">
+<script>
+  try { const t = localStorage.getItem('atm_theme_mode'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch {}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/theme.css">
+<link rel="stylesheet" href="shared/app-shell.css">
+<style>
+  .ks-head h1 {
+    margin: 0 0 6px;
+    font-family: var(--font-serif);
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 500;
+  }
+  .ks-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .ks-toolbar .stitch-tabs { border-bottom: 0; }
+  .ks-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+  .ks-card {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline);
+    border-radius: var(--r-xl);
+    padding: 20px;
+    display: grid;
+    gap: 14px;
+    align-content: space-between;
+    transition: border-color 160ms ease, transform 180ms var(--ease-out);
+  }
+  .ks-card:hover { border-color: var(--hairline-gold); transform: translateY(-2px); }
+  .ks-card h2 {
+    margin: 0 0 4px;
+    font-family: var(--font-serif);
+    font-size: 21px;
+    font-weight: 500;
+    line-height: 1.24;
+  }
+  .ks-context-box {
+    padding: 11px 13px;
+    border-radius: var(--r-md);
+    background: var(--surface-2);
+    border: 1px solid var(--hairline-soft);
+    font-size: 12.5px;
+    color: var(--ink-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .ks-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ks-cta-banner {
+    background: var(--surface-1);
+    border: 1px solid var(--hairline-gold);
+    border-radius: var(--r-xl);
+    padding: 20px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  @media (max-width: 900px) { .ks-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body class="is-app-shell">
+  <div class="app-layout">
+    <div id="atm-santri-sidebar"></div>
+
+    <div class="app-main">
+      <div id="atm-santri-topbar"></div>
+
+      <main class="app-content" style="display:grid;gap:22px">
+        <section class="ks-head">
+          <h1>Kelas Saya</h1>
+          <p class="f-caption" style="margin:0;font-size:14px">Daftar seluruh kajian kitab kuning yang sedang Anda ikuti maupun yang telah khatam.</p>
+        </section>
+
+        <section class="ks-toolbar">
+          <div class="stitch-tabs" id="ks-tabs" role="tablist">
+            <button type="button" class="stitch-tab is-active" data-tab="all">Semua (<span id="cnt-all">0</span>)</button>
+            <button type="button" class="stitch-tab" data-tab="active">Sedang Berjalan (<span id="cnt-active">0</span>)</button>
+            <button type="button" class="stitch-tab" data-tab="khatam">Khatam (<span id="cnt-khatam">0</span>)</button>
+          </div>
+          <div style="position:relative;min-width:240px;flex:0 1 300px;padding-bottom:8px">
+            <input class="f-input" id="ks-search" type="search" placeholder="Cari judul kitab atau pengarang..." style="width:100%">
+          </div>
+        </section>
+
+        <section class="ks-grid" id="ks-grid"></section>
+
+        <section class="ks-cta-banner">
+          <div>
+            <strong style="font-size:15px;display:block;margin-bottom:3px">Ingin menambah kajian kitab baru?</strong>
+            <span class="f-caption">Jelajahi kurikulum Ta'sis, Tatwir, dan Tematik yang sedang membuka pendaftaran.</span>
+          </div>
+          <a class="f-btn f-btn--primary" href="katalog.html">
+            <span>Jelajahi Katalog Kelas</span>
+            <span data-icon="arrow-right" data-icon-size="15"></span>
+          </a>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="atm-santri-bottom-nav"></div>
+
+  <script type="module">
+    import { api, escapeHtml } from './shared/api.js';
+    import { PROGRAMS, ACADEMY_META } from './shared/data.js';
+    import { iconSvg, hydrateIcons } from './shared/icons.js';
+    import { mountSantriShell, fetchCurrentUser } from './shared/shell.js';
+
+    let items = [];
+    let filterTab = 'all';
+    let searchQuery = '';
+
+    function render() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = items.filter(it => {
+        if (filterTab === 'active' && it.isKhatam) return false;
+        if (filterTab === 'khatam' && !it.isKhatam) return false;
+        if (q && !`${it.title} ${it.author} ${it.trackLabel}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const grid = document.getElementById('ks-grid');
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="f-card" style="grid-column:1/-1;text-align:center;padding:44px 20px">
+            <p class="f-caption" style="margin:0 0 12px">Belum ada kelas pada kategori ini.</p>
+            <a class="f-btn f-btn--primary f-btn--sm" href="katalog.html">Eksplorasi Katalog</a>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(it => {
+        const studyHref = `belajar.html?lesson=${encodeURIComponent(it.lessonId || 'lsn_risalah_jamiah_01')}`;
+        const detailHref = `detail-kelas.html?slug=${encodeURIComponent(it.slug)}`;
+        const certHref = it.certificateNo ? `/api/certificates/${encodeURIComponent(it.certificateNo)}` : null;
+        return `
+          <article class="ks-card">
+            <div style="display:grid;gap:12px">
+              <div class="co-row">
+                <span class="f-badge f-badge--gold">${escapeHtml(it.trackLabel)}</span>
+                <span class="f-badge ${it.isKhatam ? 'f-badge--success' : 'f-badge--warn'}">
+                  ${it.isKhatam ? iconSvg('check-circle', 12) + ' Khatam' : '● Sedang Berjalan'}
+                </span>
+              </div>
+              <div>
+                <h2>${escapeHtml(it.title)}</h2>
+                <span class="f-caption" style="display:inline-flex;align-items:center;gap:5px">
+                  ${iconSvg('user', 13)} ${escapeHtml(it.author)}
+                </span>
+              </div>
+              <div style="display:grid;gap:6px">
+                <div class="co-row" style="font-size:12.5px">
+                  <span class="f-caption">${it.doneSessions} dari ${it.totalSessions} Sesi</span>
+                  <strong style="color:var(--brand-gold)">${it.progressPct}% Selesai</strong>
+                </div>
+                <div class="atm-progress"><i style="width:${it.progressPct}%"></i></div>
+              </div>
+              <div class="ks-context-box">
+                <span style="color:var(--brand-gold)">${iconSvg(it.isKhatam ? 'award' : 'clock', 14)}</span>
+                <span>${escapeHtml(it.contextText)}</span>
+              </div>
+            </div>
+
+            <div class="ks-actions">
+              <a class="f-btn ${it.isKhatam ? 'f-btn--secondary' : 'f-btn--primary'} f-btn--sm" href="${studyHref}">
+                <span>${it.isKhatam ? 'Tonton Ulang' : 'Buka Ruang Belajar'}</span>
+                ${iconSvg('arrow-right', 13)}
+              </a>
+              <a class="f-btn f-btn--secondary f-btn--sm" href="${detailHref}">Silabus</a>
+              ${certHref
+                ? `<a class="f-btn f-btn--secondary f-btn--sm" href="${certHref}" target="_blank">${iconSvg('download', 13)}<span>Unduh Sertifikat</span></a>`
+                : `<a class="f-btn f-btn--ghost f-btn--sm" href="${escapeHtml(it.waLink)}" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="11" fill="#25D366"/><path fill="#FFFFFF" d="M16.95 14.37c-.27-.14-1.6-.79-1.85-.88-.25-.09-.43-.14-.61.14-.18.27-.7.88-.86 1.06-.16.18-.32.2-.59.07-.27-.14-1.15-.42-2.19-1.35-.81-.72-1.36-1.61-1.52-1.88-.16-.27-.02-.42.12-.55.12-.12.27-.32.41-.48.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.48-.07-.14-.61-1.47-.84-2.01-.22-.53-.45-.46-.61-.47h-.52c-.18 0-.48.07-.73.34-.25.27-.95.93-.95 2.27s.98 2.63 1.11 2.81c.14.18 1.92 2.93 4.65 4.11.65.28 1.16.45 1.55.57.65.21 1.24.18 1.71.11.52-.08 1.6-.65 1.83-1.29.23-.63.23-1.18.16-1.29-.07-.11-.25-.18-.52-.32z"/></svg><span>Grup WA</span></a>`
+              }
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function boot() {
+      const user = await fetchCurrentUser();
+      mountSantriShell({ activeTab: 'kelas-saya', pageTitle: 'Kelas Saya', user });
+
+      const res = await api.getSantriDashboard();
+      const progs = res.ok && res.data?.enrolledPrograms?.length
+        ? res.data.enrolledPrograms
+        : PROGRAMS.slice(0, 4);
+      const certs = res.ok && Array.isArray(res.data?.certificates) ? res.data.certificates : [];
+      const cw = res.ok ? res.data?.continueWatching : null;
+      const waFallback = res.data?.settings?.community_links?.whatsapp || ACADEMY_META.community.whatsapp;
+
+      items = progs.map((p, idx) => {
+        const cert = certs.find(c => c.title === p.title);
+        const isKhatam = Boolean(cert);
+        const lessonId = p.lessonId || p.lesson_id || 'lsn_risalah_jamiah_01';
+        let pct = isKhatam ? 100 : 0;
+        if (!isKhatam && cw && cw.lesson_id === lessonId && cw.duration_sec) {
+          pct = Math.min(95, Math.max(8, Math.round((cw.position_sec / cw.duration_sec) * 100)));
+        } else if (!isKhatam) {
+          pct = idx === 0 ? 35 : 15;
+        }
+        const total = Number(p.sessions || p.sessions_count || 6);
+        const done = isKhatam ? total : Math.max(1, Math.round((pct / 100) * total));
+        return {
+          ...p,
+          trackLabel: p.trackLabel || p.track_label || "Ta'sis",
+          lessonId,
+          isKhatam,
+          progressPct: pct,
+          totalSessions: total,
+          doneSessions: done,
+          certificateNo: cert?.certificate_no || '',
+          waLink: p.wa_group_link || waFallback,
+          contextText: isKhatam
+            ? 'Alhamdulillah telah khatam · E-Sertifikat Syahadah siap diunduh'
+            : (p.schedule ? `Jadwal: ${p.schedule}` : `Sesi aktif: Sesi ${done} dari ${total}`)
+        };
+      });
+
+      document.getElementById('cnt-all').textContent = items.length;
+      document.getElementById('cnt-active').textContent = items.filter(i => !i.isKhatam).length;
+      document.getElementById('cnt-khatam').textContent = items.filter(i => i.isKhatam).length;
+
+      render();
+      hydrateIcons();
+
+      document.getElementById('ks-tabs').addEventListener('click', e => {
+        const btn = e.target.closest('[data-tab]');
+        if (!btn) return;
+        filterTab = btn.dataset.tab;
+        document.querySelectorAll('#ks-tabs .stitch-tab').forEach(b => b.classList.toggle('is-active', b === btn));
+        render();
+      });
+      document.getElementById('ks-search').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        render();
+      });
+    }
+
+    boot();
+  </script>
+</body>
+</html>
